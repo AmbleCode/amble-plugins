@@ -2,5 +2,9 @@
   "amble-design": {
     "repository": "https://github.com/AmbleCode/amble-design",
     "featured": true
+  },
+  "video-editor": {
+    "repository": "https://github.com/AmbleCode/amble-video-editor",
+    "featured": true
   }
 }

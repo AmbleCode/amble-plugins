@@ -10,13 +10,13 @@ You can browse the same list inside Amble under **Settings > Plugins**.
 | Plugin | What it does | Licence | Version | Source |
 | --- | --- | --- | --- | --- |
 | **Amble Design** | Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts. Ships with the Amble desktop app. | MIT | 0.1.0 | [AmbleCode/amble-design](https://github.com/AmbleCode/amble-design) |
-| **Video editor** | Edit footage in a workspace panel while your Amble agents edit the same project. Ships with the Amble desktop app. | MIT | 0.1.0 | In the Amble repository |
+| **Video editor** | Edit footage in a workspace panel while your Amble agents edit the same project. Ships with the Amble desktop app. | MIT | 0.1.0 | [AmbleCode/amble-video-editor](https://github.com/AmbleCode/amble-video-editor) |
 | **Amble Teams** | Coordinate agents and people in one workspace panel. | MIT | 0.1.0-preview.6 | In the Amble repository |
 | **Terminal Appearance** | Customise terminal fonts and colours, preview changes and import a Ghostty appearance. | Apache-2.0 | 0.1.0-preview.2 | In the Amble repository |
 | **GitHub panel** | Worktree changes, history, branches, compare and Git tools in the workspace Explorer. | MIT | 0.1.0-preview.1 | In the Amble repository |
 | **VSCodium** | The VSCodium IDE surface in the workspace launcher and file routing. | MIT | 0.1.0-preview.1 | In the Amble repository |
 | **Amble Notebooks** | Write local Markdown notes in a workspace panel and reference them from your Amble agents. | MIT | 0.1.0-preview.1 | In the Amble repository |
-| **Amble Craft Anything** | Study how a website, app or game works with real inspection tools, then have your connected agent build your own version. | MIT | 0.1.0 | In the Amble repository |
+| **Amble Craft Anything** | Study how a website, app or game works with real inspection tools, then have your connected agent build your own version. | MIT | 0.1.0 | [AmbleCode/amble-video-editor](https://github.com/AmbleCode/amble-video-editor) |
 | **Amble Organization** | Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets. | MIT | 0.1.0-preview.1 | In the Amble repository |
 
 Release packages are published on

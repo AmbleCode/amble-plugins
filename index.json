@@ -12,6 +12,7 @@
     }
   ],
   "featured": [
+    "amble/video-editor",
     "amble/amble-design"
   ],
   "plugins": [
@@ -132,13 +133,19 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-releases"
+        "url": "https://github.com/AmbleCode/amble-video-editor"
       },
       "artifact": {
         "kind": "release",
         "version": "0.1.0",
         "tag": "video-editor-v0.1.0"
       },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-video-editor"
+        }
+      ],
       "media": [],
       "submittedAt": "2026-11-17T00:00:00.000Z",
       "reviewedAt": "2026-11-17T00:00:00.000Z",
