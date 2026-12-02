@@ -1,0 +1,27 @@
+{
+  "id": "amble/amble-teams",
+  "name": "Amble Teams",
+  "description": "Coordinate agents and people in one workspace panel.",
+  "license": "MIT",
+  "categories": [
+    "amble"
+  ],
+  "author": {
+    "github": "AmbleCode",
+    "name": "Amble"
+  },
+  "repository": {
+    "url": "https://github.com/AmbleCode/amble-releases"
+  },
+  "artifact": {
+    "kind": "release",
+    "version": "0.1.0-preview.6",
+    "tag": "amble-teams-v0.1.0-preview.6"
+  },
+  "media": [],
+  "submittedAt": "2026-11-17T00:00:00.000Z",
+  "reviewedAt": "2026-11-17T00:00:00.000Z",
+  "updatedAt": "2026-11-17T00:00:00.000Z",
+  "publishedAt": "2026-11-17T00:00:00.000Z",
+  "readme": "# Amble Teams\n\nCoordinate agents and people in one workspace panel.\n\n- **Author:** Amble\n- **License:** MIT\n- **Version:** 0.1.0-preview.6\n\n## Requirements\n\n- Published preview.3 requires Amble >=0.1.6 <0.2.0 and teams-storage-v1 on both client and host. Its product range excludes 0.1.8-test.\n- People preview.5 also targets the specific 0.1.8-test and 0.2.0-test prereleases and stable 0.2.x, and requires teams-people-v1, the client capability and the deployed account service. Changing a version label does not add support.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+}

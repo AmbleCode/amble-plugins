@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "registry": {
+    "name": "Amble plugins",
+    "url": "https://github.com/AmbleCode/amble-plugins"
+  },
+  "categories": [
+    {
+      "slug": "amble",
+      "label": "Amble",
+      "description": "Plugins built, reviewed and released by Amble."
+    }
+  ],
+  "featured": [
+    "amble/amble-design"
+  ],
+  "plugins": [
+    {
+      "id": "amble/amble-teams",
+      "name": "Amble Teams",
+      "description": "Coordinate agents and people in one workspace panel.",
+      "license": "MIT",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-releases"
+      },
+      "artifact": {
+        "kind": "release",
+        "version": "0.1.0-preview.6",
+        "tag": "amble-teams-v0.1.0-preview.6"
+      },
+      "media": [],
+      "submittedAt": "2026-11-17T00:00:00.000Z",
+      "reviewedAt": "2026-11-17T00:00:00.000Z",
+      "updatedAt": "2026-11-17T00:00:00.000Z",
+      "publishedAt": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "id": "amble/terminal-appearance",
+      "name": "Terminal Appearance",
+      "description": "Customize terminal fonts and colors, preview changes and import a Ghostty appearance.",
+      "license": "Apache-2.0",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-releases"
+      },
+      "artifact": {
+        "kind": "release",
+        "version": "0.1.0-preview.2",
+        "tag": "terminal-appearance-v0.1.0-preview.2"
+      },
+      "media": [],
+      "submittedAt": "2026-11-17T00:00:00.000Z",
+      "reviewedAt": "2026-11-17T00:00:00.000Z",
+      "updatedAt": "2026-11-17T00:00:00.000Z",
+      "publishedAt": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "id": "amble/github-panel",
+      "name": "GitHub panel",
+      "description": "Worktree changes, history, branches, compare and Git tools in the workspace Explorer.",
+      "license": "MIT",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-releases"
+      },
+      "artifact": {
+        "kind": "release",
+        "version": "0.1.0-preview.1",
+        "tag": "github-panel-v0.1.0-preview.1"
+      },
+      "media": [],
+      "submittedAt": "2026-11-17T00:00:00.000Z",
+      "reviewedAt": "2026-11-17T00:00:00.000Z",
+      "updatedAt": "2026-11-17T00:00:00.000Z",
+      "publishedAt": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "id": "amble/vscodium-ide",
+      "name": "VSCodium",
+      "description": "The VSCodium IDE surface in the workspace launcher and file routing.",
+      "license": "MIT",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-releases"
+      },
+      "artifact": {
+        "kind": "release",
+        "version": "0.1.0-preview.1",
+        "tag": "vscodium-ide-v0.1.0-preview.1"
+      },
+      "media": [],
+      "submittedAt": "2026-11-17T00:00:00.000Z",
+      "reviewedAt": "2026-11-17T00:00:00.000Z",
+      "updatedAt": "2026-11-17T00:00:00.000Z",
+      "publishedAt": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "id": "amble/video-editor",
+      "name": "Video editor",
+      "description": "Edit footage in a main workspace panel while your Amble agents edit the same project.",
+      "license": "MIT",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-releases"
+      },
+      "artifact": {
+        "kind": "release",
+        "version": "0.1.0",
+        "tag": "video-editor-v0.1.0"
+      },
+      "media": [],
+      "submittedAt": "2026-11-17T00:00:00.000Z",
+      "reviewedAt": "2026-11-17T00:00:00.000Z",
+      "updatedAt": "2026-11-17T00:00:00.000Z",
+      "publishedAt": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "id": "amble/amble-design",
+      "name": "Amble Design",
+      "description": "Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts.",
+      "license": "MIT",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-design"
+      },
+      "artifact": {
+        "kind": "release",
+        "version": "0.1.0",
+        "tag": "amble-design-v0.1.0"
+      },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-design"
+        }
+      ],
+      "media": [],
+      "submittedAt": "2026-11-17T00:00:00.000Z",
+      "reviewedAt": "2026-11-17T00:00:00.000Z",
+      "updatedAt": "2026-11-17T00:00:00.000Z",
+      "publishedAt": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "id": "amble/amble-notebooks",
+      "name": "Amble Notebooks",
+      "description": "Write local Markdown notes in a workspace panel and reference them from your Amble agents.",
+      "license": "MIT",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-releases"
+      },
+      "artifact": {
+        "kind": "release",
+        "version": "0.1.0-preview.1",
+        "tag": "amble-notebooks-v0.1.0-preview.1"
+      },
+      "media": [],
+      "submittedAt": "2026-11-17T00:00:00.000Z",
+      "reviewedAt": "2026-11-17T00:00:00.000Z",
+      "updatedAt": "2026-11-17T00:00:00.000Z",
+      "publishedAt": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "id": "amble/craft-anything",
+      "name": "Amble Craft Anything",
+      "description": "Study how a website, app or game works with real inspection tools, then have your connected agent build your own version.",
+      "license": "MIT",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-releases"
+      },
+      "artifact": {
+        "kind": "release",
+        "version": "0.1.0",
+        "tag": "craft-anything-v0.1.0"
+      },
+      "media": [],
+      "submittedAt": "2026-11-17T00:00:00.000Z",
+      "reviewedAt": "2026-11-17T00:00:00.000Z",
+      "updatedAt": "2026-11-17T00:00:00.000Z",
+      "publishedAt": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "id": "amble/amble-organization",
+      "name": "Amble Organization",
+      "description": "Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.",
+      "license": "MIT",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-releases"
+      },
+      "artifact": {
+        "kind": "release",
+        "version": "0.1.0-preview.1",
+        "tag": "amble-organization-v0.1.0-preview.1"
+      },
+      "media": [],
+      "submittedAt": "2026-11-17T00:00:00.000Z",
+      "reviewedAt": "2026-11-17T00:00:00.000Z",
+      "updatedAt": "2026-11-17T00:00:00.000Z",
+      "publishedAt": "2026-11-17T00:00:00.000Z"
+    }
+  ],
+  "generatedAt": "2026-11-17T00:00:00.000Z"
+}

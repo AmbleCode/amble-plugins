@@ -1,0 +1,27 @@
+{
+  "id": "amble/vscodium-ide",
+  "name": "VSCodium",
+  "description": "The VSCodium IDE surface in the workspace launcher and file routing.",
+  "license": "MIT",
+  "categories": [
+    "amble"
+  ],
+  "author": {
+    "github": "AmbleCode",
+    "name": "Amble"
+  },
+  "repository": {
+    "url": "https://github.com/AmbleCode/amble-releases"
+  },
+  "artifact": {
+    "kind": "release",
+    "version": "0.1.0-preview.1",
+    "tag": "vscodium-ide-v0.1.0-preview.1"
+  },
+  "media": [],
+  "submittedAt": "2026-11-17T00:00:00.000Z",
+  "reviewedAt": "2026-11-17T00:00:00.000Z",
+  "updatedAt": "2026-11-17T00:00:00.000Z",
+  "publishedAt": "2026-11-17T00:00:00.000Z",
+  "readme": "# VSCodium\n\nThe VSCodium IDE surface in the workspace launcher and file routing.\n\n- **Author:** Amble\n- **License:** MIT\n- **Version:** 0.1.0-preview.1\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease and a host that supports plugin management and source installation.\n- Plugins must be enabled on the selected computer. Install, enable and trust review use Settings > Plugins.\n- The VSCodium desktop IDE must be installed on the selected computer before the panel can open it.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+}

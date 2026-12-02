@@ -1,0 +1,27 @@
+{
+  "id": "amble/amble-notebooks",
+  "name": "Amble Notebooks",
+  "description": "Write local Markdown notes in a workspace panel and reference them from your Amble agents.",
+  "license": "MIT",
+  "categories": [
+    "amble"
+  ],
+  "author": {
+    "github": "AmbleCode",
+    "name": "Amble"
+  },
+  "repository": {
+    "url": "https://github.com/AmbleCode/amble-releases"
+  },
+  "artifact": {
+    "kind": "release",
+    "version": "0.1.0-preview.1",
+    "tag": "amble-notebooks-v0.1.0-preview.1"
+  },
+  "media": [],
+  "submittedAt": "2026-11-17T00:00:00.000Z",
+  "reviewedAt": "2026-11-17T00:00:00.000Z",
+  "updatedAt": "2026-11-17T00:00:00.000Z",
+  "publishedAt": "2026-11-17T00:00:00.000Z",
+  "readme": "# Amble Notebooks\n\nWrite local Markdown notes in a workspace panel and reference them from your Amble agents.\n\n- **Author:** Amble\n- **License:** MIT\n- **Version:** 0.1.0-preview.1\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools.\n- Owner access to the selected host is required to install, enable and use it. Notes stay on the selected computer, project and workspace.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+}
