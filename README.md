@@ -9,20 +9,19 @@ You can browse the same list inside Amble under **Settings > Plugins**.
 
 | Plugin | What it does | Licence | Version | Source |
 | --- | --- | --- | --- | --- |
-| **Amble Design** | Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts. Ships with the Amble desktop app. | MIT | 0.1.0 | [AmbleCode/amble-design](https://github.com/AmbleCode/amble-design) |
-| **Video editor** | Edit footage in a workspace panel while your Amble agents edit the same project. Ships with the Amble desktop app. | MIT | 0.1.0 | [AmbleCode/amble-video-editor](https://github.com/AmbleCode/amble-video-editor) |
-| **Amble Teams** | Coordinate agents and people in one workspace panel. | MIT | 0.1.0-preview.6 | In the Amble repository |
-| **Terminal Appearance** | Customise terminal fonts and colours, preview changes and import a Ghostty appearance. | Apache-2.0 | 0.1.0-preview.2 | In the Amble repository |
-| **GitHub panel** | Worktree changes, history, branches, compare and Git tools in the workspace Explorer. | MIT | 0.1.0-preview.1 | In the Amble repository |
-| **VSCodium** | The VSCodium IDE surface in the workspace launcher and file routing. | MIT | 0.1.0-preview.1 | In the Amble repository |
-| **Amble Notebooks** | Write local Markdown notes in a workspace panel and reference them from your Amble agents. | MIT | 0.1.0-preview.1 | In the Amble repository |
-| **Amble Craft Anything** | Study how a website, app or game works with real inspection tools, then have your connected agent build your own version. | MIT | 0.1.0 | [AmbleCode/amble-video-editor](https://github.com/AmbleCode/amble-video-editor) |
-| **Amble Organization** | Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets. | MIT | 0.1.0-preview.1 | In the Amble repository |
+| **Amble Design** | Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts. Download it in Amble's first-run add-on menu or from Settings > Plugins. | Apache-2.0 | 0.1.0 | [AmbleCode/amble-design](https://github.com/AmbleCode/amble-design) |
+| **Video editor** | Edit footage in a workspace panel while your Amble agents edit the same project. Download it in Amble's first-run add-on menu or from Settings > Plugins. | Apache-2.0 | 0.1.0 | [AmbleCode/amble-video-editor](https://github.com/AmbleCode/amble-video-editor) |
+| **Amble Teams** | Coordinate agents and people in one workspace panel. | Apache-2.0 | 0.1.0-preview.6 | [AmbleCode/amble-teams](https://github.com/AmbleCode/amble-teams) |
+| **Terminal Appearance** | Customise terminal fonts and colours, preview changes and import a Ghostty appearance. | Apache-2.0 | 0.1.0-preview.2 | [AmbleCode/amble-terminal-appearance](https://github.com/AmbleCode/amble-terminal-appearance) |
+| **GitHub panel** | Worktree changes, history, branches, compare and Git tools in the workspace Explorer. | Apache-2.0 | 0.1.0-preview.1 | [AmbleCode/amble-github-panel](https://github.com/AmbleCode/amble-github-panel) |
+| **VSCodium** | The VSCodium IDE surface in the workspace launcher and file routing. | MIT | 0.1.0-preview.1 | [AmbleCode/amble-vscodium-ide](https://github.com/AmbleCode/amble-vscodium-ide) |
+| **Amble Notebooks** | Write local Markdown notes in a workspace panel and reference them from your Amble agents. | Apache-2.0 | 0.1.0-preview.1 | [AmbleCode/amble-notebooks](https://github.com/AmbleCode/amble-notebooks) |
+| **Amble Craft Anything** | Study how a website, app or game works with real inspection tools, then have your connected agent build your own version. | Apache-2.0 | 0.1.0 | [AmbleCode/amble-craft-anything](https://github.com/AmbleCode/amble-craft-anything) |
+| **Amble Organization** | Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets. | Apache-2.0 | 0.1.0-preview.1 | [AmbleCode/amble-organization](https://github.com/AmbleCode/amble-organization) |
+| **marimo Notebooks** | Find reactive Python notebooks and open the marimo editor on the host desktop. | Apache-2.0 | 0.1.1 | [AmbleCode/amble-research-marimo](https://github.com/AmbleCode/amble-research-marimo) |
 
 Release packages are published on
 [AmbleCode/amble-releases](https://github.com/AmbleCode/amble-releases), one tag per version.
-`addons.json` also carries **marimo Notebooks**, which is under the Amble EULA. The app does not
-list it in the plugin gallery, so it is left out of `index.json`.
 
 ## Install
 

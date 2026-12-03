@@ -2,7 +2,7 @@
   "id": "amble/github-panel",
   "name": "GitHub panel",
   "description": "Worktree changes, history, branches, compare and Git tools in the workspace Explorer.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "categories": [
     "amble"
   ],
@@ -11,17 +11,23 @@
     "name": "Amble"
   },
   "repository": {
-    "url": "https://github.com/AmbleCode/amble-releases"
+    "url": "https://github.com/AmbleCode/amble-github-panel"
   },
   "artifact": {
     "kind": "release",
     "version": "0.1.0-preview.1",
     "tag": "github-panel-v0.1.0-preview.1"
   },
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/AmbleCode/amble-github-panel"
+    }
+  ],
   "media": [],
   "submittedAt": "2026-11-17T00:00:00.000Z",
   "reviewedAt": "2026-11-17T00:00:00.000Z",
   "updatedAt": "2026-11-17T00:00:00.000Z",
   "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# GitHub panel\n\nWorktree changes, history, branches, compare and Git tools in the workspace Explorer.\n\n- **Author:** Amble\n- **License:** MIT\n- **Version:** 0.1.0-preview.1\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease and a host that supports plugin management and source installation.\n- Plugins must be enabled on the selected computer. Install, enable and trust review use Settings > Plugins.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "readme": "# GitHub panel\n\nWorktree changes, history, branches, compare and Git tools in the workspace Explorer.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.1\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease and a host that supports plugin management and source installation.\n- Plugins must be enabled on the selected computer. Install, enable and trust review use Settings > Plugins.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
 }

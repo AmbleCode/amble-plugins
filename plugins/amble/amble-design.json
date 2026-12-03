@@ -2,7 +2,7 @@
   "id": "amble/amble-design",
   "name": "Amble Design",
   "description": "Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "categories": [
     "amble"
   ],
@@ -29,5 +29,5 @@
   "reviewedAt": "2026-11-17T00:00:00.000Z",
   "updatedAt": "2026-11-17T00:00:00.000Z",
   "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# Amble Design\n\nTurn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts.\n\n- **Author:** Amble\n- **License:** MIT\n- **Version:** 0.1.0\n\n## Requirements\n\n- Requires foundation >=0.11.2 and Amble >=0.1.9 <0.3.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools.\n- Owner access to the selected host is required to install, enable and use it. The sandboxed live preview runs in Amble desktop or a browser; phones show an availability state instead.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "readme": "# Amble Design\n\nTurn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0\n\n## Requirements\n\n- Requires foundation >=0.11.2 and Amble >=0.1.9 <0.3.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools.\n- Owner access to the selected host is required to install, enable and use it. The sandboxed live preview runs in Amble desktop or a browser; phones show an availability state instead.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
 }

@@ -1,0 +1,33 @@
+{
+  "id": "amble/research-marimo",
+  "name": "marimo Notebooks",
+  "description": "Find reactive Python notebooks and open the marimo editor on the host desktop.",
+  "license": "Apache-2.0",
+  "categories": [
+    "amble"
+  ],
+  "author": {
+    "github": "AmbleCode",
+    "name": "Amble"
+  },
+  "repository": {
+    "url": "https://github.com/AmbleCode/amble-research-marimo"
+  },
+  "artifact": {
+    "kind": "release",
+    "version": "0.1.1",
+    "tag": "research-marimo-v0.1.1"
+  },
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/AmbleCode/amble-research-marimo"
+    }
+  ],
+  "media": [],
+  "submittedAt": "2026-11-17T00:00:00.000Z",
+  "reviewedAt": "2026-11-17T00:00:00.000Z",
+  "updatedAt": "2026-11-17T00:00:00.000Z",
+  "publishedAt": "2026-11-17T00:00:00.000Z",
+  "readme": "# marimo Notebooks\n\nFind reactive Python notebooks and open the marimo editor on the host desktop.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.1\n\n## Requirements\n\n- Requires foundation >=0.11.2 <0.12.0, the public workspace-files API and Owner access.\n- Install a compatible Python and marimo on the host yourself. The plugin neither installs them nor changes PATH. Paired phones can control notebooks but cannot open this editor.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+}
