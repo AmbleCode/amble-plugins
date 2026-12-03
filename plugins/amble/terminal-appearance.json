@@ -11,13 +11,19 @@
     "name": "Amble"
   },
   "repository": {
-    "url": "https://github.com/AmbleCode/amble-releases"
+    "url": "https://github.com/AmbleCode/amble-terminal-appearance"
   },
   "artifact": {
     "kind": "release",
     "version": "0.1.0-preview.2",
     "tag": "terminal-appearance-v0.1.0-preview.2"
   },
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/AmbleCode/amble-terminal-appearance"
+    }
+  ],
   "media": [],
   "submittedAt": "2026-11-17T00:00:00.000Z",
   "reviewedAt": "2026-11-17T00:00:00.000Z",

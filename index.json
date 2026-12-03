@@ -20,7 +20,7 @@
       "id": "amble/amble-teams",
       "name": "Amble Teams",
       "description": "Coordinate agents and people in one workspace panel.",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "categories": [
         "amble"
       ],
@@ -29,13 +29,19 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-releases"
+        "url": "https://github.com/AmbleCode/amble-teams"
       },
       "artifact": {
         "kind": "release",
         "version": "0.1.0-preview.6",
         "tag": "amble-teams-v0.1.0-preview.6"
       },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-teams"
+        }
+      ],
       "media": [],
       "submittedAt": "2026-11-17T00:00:00.000Z",
       "reviewedAt": "2026-11-17T00:00:00.000Z",
@@ -55,13 +61,19 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-releases"
+        "url": "https://github.com/AmbleCode/amble-terminal-appearance"
       },
       "artifact": {
         "kind": "release",
         "version": "0.1.0-preview.2",
         "tag": "terminal-appearance-v0.1.0-preview.2"
       },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-terminal-appearance"
+        }
+      ],
       "media": [],
       "submittedAt": "2026-11-17T00:00:00.000Z",
       "reviewedAt": "2026-11-17T00:00:00.000Z",
@@ -72,7 +84,7 @@
       "id": "amble/github-panel",
       "name": "GitHub panel",
       "description": "Worktree changes, history, branches, compare and Git tools in the workspace Explorer.",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "categories": [
         "amble"
       ],
@@ -81,13 +93,19 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-releases"
+        "url": "https://github.com/AmbleCode/amble-github-panel"
       },
       "artifact": {
         "kind": "release",
         "version": "0.1.0-preview.1",
         "tag": "github-panel-v0.1.0-preview.1"
       },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-github-panel"
+        }
+      ],
       "media": [],
       "submittedAt": "2026-11-17T00:00:00.000Z",
       "reviewedAt": "2026-11-17T00:00:00.000Z",
@@ -107,13 +125,51 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-releases"
+        "url": "https://github.com/AmbleCode/amble-vscodium-ide"
       },
       "artifact": {
         "kind": "release",
         "version": "0.1.0-preview.1",
         "tag": "vscodium-ide-v0.1.0-preview.1"
       },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-vscodium-ide"
+        }
+      ],
+      "media": [],
+      "submittedAt": "2026-11-17T00:00:00.000Z",
+      "reviewedAt": "2026-11-17T00:00:00.000Z",
+      "updatedAt": "2026-11-17T00:00:00.000Z",
+      "publishedAt": "2026-11-17T00:00:00.000Z"
+    },
+    {
+      "id": "amble/research-marimo",
+      "name": "marimo Notebooks",
+      "description": "Find reactive Python notebooks and open the marimo editor on the host desktop.",
+      "license": "Apache-2.0",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-research-marimo"
+      },
+      "artifact": {
+        "kind": "release",
+        "version": "0.1.1",
+        "tag": "research-marimo-v0.1.1"
+      },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-research-marimo"
+        }
+      ],
       "media": [],
       "submittedAt": "2026-11-17T00:00:00.000Z",
       "reviewedAt": "2026-11-17T00:00:00.000Z",
@@ -124,7 +180,7 @@
       "id": "amble/video-editor",
       "name": "Video editor",
       "description": "Edit footage in a main workspace panel while your Amble agents edit the same project.",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "categories": [
         "amble"
       ],
@@ -156,7 +212,7 @@
       "id": "amble/amble-design",
       "name": "Amble Design",
       "description": "Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts.",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "categories": [
         "amble"
       ],
@@ -188,7 +244,7 @@
       "id": "amble/amble-notebooks",
       "name": "Amble Notebooks",
       "description": "Write local Markdown notes in a workspace panel and reference them from your Amble agents.",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "categories": [
         "amble"
       ],
@@ -197,13 +253,19 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-releases"
+        "url": "https://github.com/AmbleCode/amble-notebooks"
       },
       "artifact": {
         "kind": "release",
         "version": "0.1.0-preview.1",
         "tag": "amble-notebooks-v0.1.0-preview.1"
       },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-notebooks"
+        }
+      ],
       "media": [],
       "submittedAt": "2026-11-17T00:00:00.000Z",
       "reviewedAt": "2026-11-17T00:00:00.000Z",
@@ -214,7 +276,7 @@
       "id": "amble/craft-anything",
       "name": "Amble Craft Anything",
       "description": "Study how a website, app or game works with real inspection tools, then have your connected agent build your own version.",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "categories": [
         "amble"
       ],
@@ -223,13 +285,19 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-releases"
+        "url": "https://github.com/AmbleCode/amble-craft-anything"
       },
       "artifact": {
         "kind": "release",
         "version": "0.1.0",
         "tag": "craft-anything-v0.1.0"
       },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-craft-anything"
+        }
+      ],
       "media": [],
       "submittedAt": "2026-11-17T00:00:00.000Z",
       "reviewedAt": "2026-11-17T00:00:00.000Z",
@@ -240,7 +308,7 @@
       "id": "amble/amble-organization",
       "name": "Amble Organization",
       "description": "Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "categories": [
         "amble"
       ],
@@ -249,13 +317,19 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-releases"
+        "url": "https://github.com/AmbleCode/amble-organization"
       },
       "artifact": {
         "kind": "release",
         "version": "0.1.0-preview.1",
         "tag": "amble-organization-v0.1.0-preview.1"
       },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-organization"
+        }
+      ],
       "media": [],
       "submittedAt": "2026-11-17T00:00:00.000Z",
       "reviewedAt": "2026-11-17T00:00:00.000Z",

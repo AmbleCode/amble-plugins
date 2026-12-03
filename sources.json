@@ -6,5 +6,29 @@
   "video-editor": {
     "repository": "https://github.com/AmbleCode/amble-video-editor",
     "featured": true
+  },
+  "amble-teams": {
+    "repository": "https://github.com/AmbleCode/amble-teams"
+  },
+  "terminal-appearance": {
+    "repository": "https://github.com/AmbleCode/amble-terminal-appearance"
+  },
+  "github-panel": {
+    "repository": "https://github.com/AmbleCode/amble-github-panel"
+  },
+  "vscodium-ide": {
+    "repository": "https://github.com/AmbleCode/amble-vscodium-ide"
+  },
+  "amble-notebooks": {
+    "repository": "https://github.com/AmbleCode/amble-notebooks"
+  },
+  "craft-anything": {
+    "repository": "https://github.com/AmbleCode/amble-craft-anything"
+  },
+  "amble-organization": {
+    "repository": "https://github.com/AmbleCode/amble-organization"
+  },
+  "research-marimo": {
+    "repository": "https://github.com/AmbleCode/amble-research-marimo"
   }
 }
