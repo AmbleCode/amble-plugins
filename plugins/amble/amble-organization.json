@@ -15,8 +15,8 @@
   },
   "artifact": {
     "kind": "release",
-    "version": "0.1.0-preview.1",
-    "tag": "amble-organization-v0.1.0-preview.1"
+    "version": "0.1.0-preview.2",
+    "tag": "amble-organization-v0.1.0-preview.2"
   },
   "links": [
     {
@@ -29,5 +29,5 @@
   "reviewedAt": "2026-11-17T00:00:00.000Z",
   "updatedAt": "2026-11-17T00:00:00.000Z",
   "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# Amble Organization\n\nGive your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.1\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools and a provider with Amble tools enabled.\n- Owner access to the selected host is required to install, enable and use it. Roles and goals stay on that computer and grant no permissions.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "readme": "# Amble Organization\n\nGive your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.2\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools and a provider with Amble tools enabled.\n- Owner access to the selected host is required to install, enable and use it. Roles and goals stay on that computer and grant no permissions.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
 }

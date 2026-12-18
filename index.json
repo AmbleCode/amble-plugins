@@ -321,8 +321,8 @@
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0-preview.1",
-        "tag": "amble-organization-v0.1.0-preview.1"
+        "version": "0.1.0-preview.2",
+        "tag": "amble-organization-v0.1.0-preview.2"
       },
       "links": [
         {

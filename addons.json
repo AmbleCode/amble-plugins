@@ -16,7 +16,9 @@
       "Teams keeps its records locally on the computer doing the work. It reads the status of the conversations you link to a team.",
       "People tasks need the Amble account service, which enforces membership and roles, and a host and client that both advertise the people capability. Plugins are trusted, unsandboxed code, so review the source first."
     ],
-    "credits": ["Built by Amble. Original Amble code under the Apache-2.0 licence."],
+    "credits": [
+      "Built by Amble. Original Amble code under the Apache-2.0 licence."
+    ],
     "status": "source",
     "reason": "People tasks preview.6 and agent Teams preview.3 are published. The package download is available; installed-build and service acceptance remain pending.",
     "requirements": [
@@ -114,7 +116,9 @@
     "dataAccess": [
       "Git and GitHub operations keep their existing owners and approvals; this plugin adds no separate access of its own. Plugins must be enabled on the selected computer, and installing, enabling and trust review happen in Settings > Plugins."
     ],
-    "credits": ["Built by Amble."],
+    "credits": [
+      "Built by Amble."
+    ],
     "status": "source",
     "manualSteps": 2,
     "reason": "Activation plugin: the panel code is bundled in the Amble client until plugin panel hosting ships. The package is prepared as github-panel-v0.1.0-preview.1 and ready to publish; installed-build acceptance is pending.",
@@ -677,9 +681,9 @@
     "demoUnavailable": "No demo available yet",
     "id": "amble-organization",
     "name": "Amble Organization",
-    "version": "0.1.0-preview.1",
+    "version": "0.1.0-preview.2",
     "directory": "extensions/amble-organization",
-    "releaseTag": "amble-organization-v0.1.0-preview.1",
+    "releaseTag": "amble-organization-v0.1.0-preview.2",
     "summary": "Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.",
     "overview": [
       "Gives your Bots a company structure: one CEO, coordinators under it and workers under them. Each role is an existing Bot, with goals and an advisory monthly token budget per role.",
@@ -689,8 +693,10 @@
       "Roles grant nothing. A Bot keeps its own computer, tools, projects and permissions, and delegation still goes through the host-enforced hand-off limits.",
       "Budgets are advisory: usage comes from each provider's reported usage after a turn, a missing cost shows as unpriced rather than zero, and a limit warns without stopping a Bot. The plugin stores one organizations.json file on the computer and cannot edit Bots or Bots projects."
     ],
-    "credits": ["Built by Amble. See ADR-0158 for the design."],
-    "reason": "Download published as the amble-organization-v0.1.0-preview.1 release with a ZIP and checksum. The ZIP has no dependencies and was installed and run from an extracted copy with no node_modules; the add-on's own 26 tests pass. Tools were verified on Claude; OpenCode, a real scheduled wake, live usage recording and compact-layout acceptance are pending.",
+    "credits": [
+      "Built by Amble. See ADR-0158 for the design."
+    ],
+    "reason": "Release 0.1.0-preview.2 is prepared from the current source. Tools were verified on Claude; OpenCode, a real scheduled wake, live usage recording and compact-layout acceptance are pending.",
     "requirements": [
       "Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools and a provider with Amble tools enabled.",
       "Owner access to the selected host is required to install, enable and use it. Roles and goals stay on that computer and grant no permissions."
