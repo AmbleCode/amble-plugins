@@ -11,12 +11,17 @@
     "name": "Amble"
   },
   "repository": {
-    "url": "https://github.com/AmbleCode/amble-notebooks"
+    "url": "https://github.com/AmbleCode/amble-notebooks",
+    "commit": "9fc5f0946d2b8abc8e779074317497aa07d4dcb1"
   },
   "artifact": {
     "kind": "release",
-    "version": "0.1.0-preview.1",
-    "tag": "amble-notebooks-v0.1.0-preview.1"
+    "repository": "https://github.com/AmbleCode/amble-notebooks",
+    "version": "0.1.0-preview.2",
+    "tag": "v0.1.0-preview.2",
+    "asset": "amble-notebooks-0.1.0-preview.2.zip",
+    "checksums": "SHA256SUMS-amble-notebooks.txt",
+    "sha256": "201fc65380b1f111ed15afbf4f56cd25e9604120c75b8bf80f23dc6555bdbb2a"
   },
   "links": [
     {
@@ -25,9 +30,9 @@
     }
   ],
   "media": [],
-  "submittedAt": "2026-11-17T00:00:00.000Z",
-  "reviewedAt": "2026-11-17T00:00:00.000Z",
-  "updatedAt": "2026-11-17T00:00:00.000Z",
-  "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# Amble Notebooks\n\nWrite local Markdown notes in a workspace panel and reference them from your Amble agents.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.1\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools.\n- Owner access to the selected host is required to install, enable and use it. Notes stay on the selected computer, project and workspace.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "submittedAt": "2026-12-18T21:39:32Z",
+  "reviewedAt": "2026-12-18T21:39:32Z",
+  "updatedAt": "2026-12-18T21:39:32Z",
+  "publishedAt": "2026-12-18T21:39:32Z",
+  "readme": "# Amble Notebooks\n\nWrite local Markdown notes in a workspace panel and reference them from your Amble agents.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.2\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools.\n- Owner access to the selected host is required to install, enable and use it. Notes stay on the selected computer, project and workspace.\n\nInstalls from https://github.com/AmbleCode/amble-notebooks/releases/tag/v0.1.0-preview.2; Amble verifies the published SHA-256 and the reviewed registry pin before it installs."
 }

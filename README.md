@@ -20,8 +20,8 @@ You can browse the same list inside Amble under **Settings > Plugins**.
 | **Amble Organization** | Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets. | Apache-2.0 | 0.1.0-preview.1 | [AmbleCode/amble-organization](https://github.com/AmbleCode/amble-organization) |
 | **marimo Notebooks** | Find reactive Python notebooks and open the marimo editor on the host desktop. | Apache-2.0 | 0.1.1 | [AmbleCode/amble-research-marimo](https://github.com/AmbleCode/amble-research-marimo) |
 
-Release packages are published on
-[AmbleCode/amble-releases](https://github.com/AmbleCode/amble-releases), one tag per version.
+Each release package is published from the plugin's own repository, one `v<version>` release per
+version. Amble reads this repository as its plugin registry; the same records are the install pins.
 
 ## Install
 
@@ -34,8 +34,8 @@ computer.
 
 | File | What it is |
 | --- | --- |
-| `addons.json` | The add-on catalogue in the format the Amble app reads: summary, overview, data access, credits, requirements, setup steps, agent operations and demo for each plugin. Edit this file. |
-| `sources.json` | Source repository and featured flag for plugins that have their own repository. |
+| `addons.json` | The add-on catalogue text: summary, overview, data access, credits, requirements, setup steps, agent operations and demo for each plugin. Edit this file. |
+| `sources.json` | Source repository, featured flag and the exact published release pin for each plugin. |
 | `categories.json` | Gallery categories. |
 | `index.json` | Generated directory document: every listable plugin, in the plugin registry protocol v1 format. |
 | `plugins/amble/<id>.json` | Generated detail document for one plugin, with its overview. |
@@ -51,23 +51,36 @@ and `node scripts/build.mjs --check` to confirm the generated files are current.
 directory at `index.json` and one detail document per plugin at `plugins/<owner>/<slug>.json`.
 IDs are `amble/<id>`, as in the app.
 
-Amble's own plugins use one artifact kind the protocol does not define:
+Amble's own plugins use one artifact kind the Paseo protocol does not define. It pins the release in
+the plugin's own repository:
 
 ```json
-{ "kind": "release", "version": "0.1.0", "tag": "amble-design-v0.1.0" }
+{
+  "kind": "release",
+  "repository": "https://github.com/AmbleCode/amble-design",
+  "version": "0.2.0",
+  "tag": "v0.2.0",
+  "asset": "amble-design-0.2.0.zip",
+  "checksums": "SHA256SUMS-amble-design.txt",
+  "sha256": "<the archive SHA-256>"
+}
 ```
 
-The Amble host resolves it to the ZIP named `<id>-<version>.zip` on that
-`AmbleCode/amble-releases` tag, checks the published SHA-256 and then installs it. Clients that
-only know the `npm` and `git` kinds can still list these plugins but cannot install them.
+The Amble host resolves it to
+`<repository>/releases/download/<tag>/<asset>`, checks the published SHA-256 and the reviewed pin,
+and then installs it. Clients that only know the `npm` and `git` kinds can still list these plugins
+but cannot install them.
 
 Only MIT, Apache-2.0, BSD and ISC plugins with a published release tag are listed. A plugin whose
 status is `held` is left out.
 
 ## Changes and reviews
 
-The Amble team maintains this list. To suggest a change, open an issue or pull request. Report a
-security problem privately as described in [SECURITY.md](SECURITY.md).
+The Amble team maintains this registry. To suggest a change, open an issue or pull request.
+Report a security problem privately as described in [SECURITY.md](SECURITY.md). The default
+registry base is `https://raw.githubusercontent.com/AmbleCode/amble-plugins/main`; publish this
+repository publicly (or serve the same files from a public HTTPS static host) for apps and the CLI
+to read it without credentials.
 
 ## Licence
 

@@ -11,12 +11,17 @@
     "name": "Amble"
   },
   "repository": {
-    "url": "https://github.com/AmbleCode/amble-craft-anything"
+    "url": "https://github.com/AmbleCode/amble-craft-anything",
+    "commit": "b54fcff6609eee4df55d5409427c6284bf5f98f3"
   },
   "artifact": {
     "kind": "release",
-    "version": "0.1.0",
-    "tag": "craft-anything-v0.1.0"
+    "repository": "https://github.com/AmbleCode/amble-craft-anything",
+    "version": "0.1.1",
+    "tag": "v0.1.1",
+    "asset": "craft-anything-0.1.1.zip",
+    "checksums": "SHA256SUMS-craft-anything.txt",
+    "sha256": "4f0e0a01ef61a641107e1fae9e776c29d7566d84c0f2430ae6854794e60dace3"
   },
   "links": [
     {
@@ -25,9 +30,9 @@
     }
   ],
   "media": [],
-  "submittedAt": "2026-11-17T00:00:00.000Z",
-  "reviewedAt": "2026-11-17T00:00:00.000Z",
-  "updatedAt": "2026-11-17T00:00:00.000Z",
-  "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# Amble Craft Anything\n\nStudy how a website, app or game works with real inspection tools, then have your connected agent build your own version.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0\n\n## Requirements\n\n- Requires foundation >=0.11.2 and a host advertising Amble extension tools.\n- Owner access to the selected host is required. The add-on downloads the pinned Craft Anything release for this computer and checks its SHA-256 only when you press Install.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "submittedAt": "2026-12-18T21:43:19Z",
+  "reviewedAt": "2026-12-18T21:43:19Z",
+  "updatedAt": "2026-12-18T21:43:19Z",
+  "publishedAt": "2026-12-18T21:43:19Z",
+  "readme": "# Amble Craft Anything\n\nStudy how a website, app or game works with real inspection tools, then have your connected agent build your own version.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.1\n\n## Requirements\n\n- Requires foundation >=0.11.2 and a host advertising Amble extension tools.\n- Owner access to the selected host is required. The add-on downloads the pinned Craft Anything release for this computer and checks its SHA-256 only when you press Install.\n\nInstalls from https://github.com/AmbleCode/amble-craft-anything/releases/tag/v0.1.1; Amble verifies the published SHA-256 and the reviewed registry pin before it installs."
 }

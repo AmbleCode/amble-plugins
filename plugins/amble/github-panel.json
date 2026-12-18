@@ -11,12 +11,17 @@
     "name": "Amble"
   },
   "repository": {
-    "url": "https://github.com/AmbleCode/amble-github-panel"
+    "url": "https://github.com/AmbleCode/amble-github-panel",
+    "commit": "f1c9c44eb200b9d46109aba89999eae6a7464b22"
   },
   "artifact": {
     "kind": "release",
-    "version": "0.1.0-preview.1",
-    "tag": "github-panel-v0.1.0-preview.1"
+    "repository": "https://github.com/AmbleCode/amble-github-panel",
+    "version": "0.1.0-preview.2",
+    "tag": "v0.1.0-preview.2",
+    "asset": "github-panel-0.1.0-preview.2.zip",
+    "checksums": "SHA256SUMS-github-panel.txt",
+    "sha256": "7e8de0321c5edffd89e03193e2d4afa7dcbdc8421209aa2116a60d015781cde0"
   },
   "links": [
     {
@@ -25,9 +30,9 @@
     }
   ],
   "media": [],
-  "submittedAt": "2026-11-17T00:00:00.000Z",
-  "reviewedAt": "2026-11-17T00:00:00.000Z",
-  "updatedAt": "2026-11-17T00:00:00.000Z",
-  "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# GitHub panel\n\nWorktree changes, history, branches, compare and Git tools in the workspace Explorer.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.1\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease and a host that supports plugin management and source installation.\n- Plugins must be enabled on the selected computer. Install, enable and trust review use Settings > Plugins.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "submittedAt": "2026-12-18T21:35:52Z",
+  "reviewedAt": "2026-12-18T21:35:52Z",
+  "updatedAt": "2026-12-18T21:35:52Z",
+  "publishedAt": "2026-12-18T21:35:52Z",
+  "readme": "# GitHub panel\n\nWorktree changes, history, branches, compare and Git tools in the workspace Explorer.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.2\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease and a host that supports plugin management and source installation.\n- Plugins must be enabled on the selected computer. Install, enable and trust review use Settings > Plugins.\n\nInstalls from https://github.com/AmbleCode/amble-github-panel/releases/tag/v0.1.0-preview.2; Amble verifies the published SHA-256 and the reviewed registry pin before it installs."
 }

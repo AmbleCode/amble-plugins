@@ -16,7 +16,9 @@
       "Teams keeps its records locally on the computer doing the work. It reads the status of the conversations you link to a team.",
       "People tasks need the Amble account service, which enforces membership and roles, and a host and client that both advertise the people capability. Plugins are trusted, unsandboxed code, so review the source first."
     ],
-    "credits": ["Built by Amble. Original Amble code under the Apache-2.0 licence."],
+    "credits": [
+      "Built by Amble. Original Amble code under the Apache-2.0 licence."
+    ],
     "status": "source",
     "reason": "People tasks preview.6 and agent Teams preview.3 are published. The package download is available; installed-build and service acceptance remain pending.",
     "requirements": [
@@ -51,9 +53,9 @@
     "id": "terminal-appearance",
     "category": "plugin",
     "name": "Terminal Appearance",
-    "version": "0.1.0-preview.2",
+    "version": "0.1.0-preview.3",
     "directory": "extensions/terminal-appearance",
-    "releaseTag": "terminal-appearance-v0.1.0-preview.2",
+    "releaseTag": "v0.1.0-preview.3",
     "license": "Apache-2.0",
     "summary": "Customize terminal fonts and colors, preview changes and import a Ghostty appearance.",
     "overview": [
@@ -102,9 +104,9 @@
     "id": "github-panel",
     "category": "plugin",
     "name": "GitHub panel",
-    "version": "0.1.0-preview.1",
+    "version": "0.1.0-preview.2",
     "directory": "extensions/github-panel",
-    "releaseTag": "github-panel-v0.1.0-preview.1",
+    "releaseTag": "v0.1.0-preview.2",
     "license": "Apache-2.0",
     "summary": "Worktree changes, history, branches, compare and Git tools in the workspace Explorer.",
     "overview": [
@@ -114,7 +116,9 @@
     "dataAccess": [
       "Git and GitHub operations keep their existing owners and approvals; this plugin adds no separate access of its own. Plugins must be enabled on the selected computer, and installing, enabling and trust review happen in Settings > Plugins."
     ],
-    "credits": ["Built by Amble."],
+    "credits": [
+      "Built by Amble."
+    ],
     "status": "source",
     "manualSteps": 2,
     "reason": "Activation plugin: the panel code is bundled in the Amble client until plugin panel hosting ships. The package is prepared as github-panel-v0.1.0-preview.1 and ready to publish; installed-build acceptance is pending.",
@@ -135,7 +139,7 @@
     "name": "VSCodium",
     "version": "0.1.0-preview.1",
     "directory": "extensions/vscodium-ide",
-    "releaseTag": "vscodium-ide-v0.1.0-preview.1",
+    "releaseTag": "v0.1.0-preview.1",
     "license": "MIT",
     "summary": "The VSCodium IDE surface in the workspace launcher and file routing.",
     "overview": [
@@ -167,9 +171,9 @@
     "id": "research-marimo",
     "category": "plugin",
     "name": "marimo Notebooks",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "directory": "plugin-examples/research-marimo",
-    "releaseTag": "research-marimo-v0.1.1",
+    "releaseTag": "v0.1.2",
     "license": "Apache-2.0",
     "summary": "Find reactive Python notebooks and open the marimo editor on the host desktop.",
     "overview": [
@@ -201,9 +205,9 @@
     "id": "video-editor",
     "category": "addon",
     "name": "Video editor",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "directory": "extensions/video-editor",
-    "releaseTag": "video-editor-v0.1.0",
+    "releaseTag": "v0.2.0",
     "license": "Apache-2.0",
     "summary": "Edit footage in a main workspace panel while your Amble agents edit the same project.",
     "overview": [
@@ -366,9 +370,9 @@
     "id": "amble-design",
     "category": "addon",
     "name": "Amble Design",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "directory": "extensions/amble-design",
-    "releaseTag": "amble-design-v0.1.0",
+    "releaseTag": "v0.2.0",
     "license": "Apache-2.0",
     "summary": "Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts.",
     "overview": [
@@ -584,9 +588,9 @@
     "demoUnavailable": "No demo available yet",
     "id": "amble-notebooks",
     "name": "Amble Notebooks",
-    "version": "0.1.0-preview.1",
+    "version": "0.1.0-preview.2",
     "directory": "extensions/amble-notebooks",
-    "releaseTag": "amble-notebooks-v0.1.0-preview.1",
+    "releaseTag": "v0.1.0-preview.2",
     "summary": "Write local Markdown notes in a workspace panel and reference them from your Amble agents.",
     "overview": [
       "A local notebook for thoughts, plans and reference material you want your Amble agents to read. Open it from a workspace's panel picker or Command Center, or use /notebooks in the composer, and keep it beside a conversation.",
@@ -644,9 +648,9 @@
     "demoUnavailable": "No demo available yet",
     "id": "craft-anything",
     "name": "Amble Craft Anything",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "directory": "extensions/craft-anything",
-    "releaseTag": "craft-anything-v0.1.0",
+    "releaseTag": "v0.1.1",
     "summary": "Study how a website, app or game works with real inspection tools, then have your connected agent build your own version.",
     "overview": [
       "Study how a website, app or game works with real inspection tools, then have the agent you already connected build your own version. Pick an agent, a kind, a target and a request; the panel starts a conversation with a Study, Build, Check, Ready prompt.",
@@ -677,9 +681,9 @@
     "demoUnavailable": "No demo available yet",
     "id": "amble-organization",
     "name": "Amble Organization",
-    "version": "0.1.0-preview.1",
+    "version": "0.1.0-preview.2",
     "directory": "extensions/amble-organization",
-    "releaseTag": "amble-organization-v0.1.0-preview.1",
+    "releaseTag": "v0.1.0-preview.2",
     "summary": "Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.",
     "overview": [
       "Gives your Bots a company structure: one CEO, coordinators under it and workers under them. Each role is an existing Bot, with goals and an advisory monthly token budget per role.",
@@ -689,7 +693,9 @@
       "Roles grant nothing. A Bot keeps its own computer, tools, projects and permissions, and delegation still goes through the host-enforced hand-off limits.",
       "Budgets are advisory: usage comes from each provider's reported usage after a turn, a missing cost shows as unpriced rather than zero, and a limit warns without stopping a Bot. The plugin stores one organizations.json file on the computer and cannot edit Bots or Bots projects."
     ],
-    "credits": ["Built by Amble. See ADR-0158 for the design."],
+    "credits": [
+      "Built by Amble. See ADR-0158 for the design."
+    ],
     "reason": "Download published as the amble-organization-v0.1.0-preview.1 release with a ZIP and checksum. The ZIP has no dependencies and was installed and run from an extracted copy with no node_modules; the add-on's own 26 tests pass. Tools were verified on Claude; OpenCode, a real scheduled wake, live usage recording and compact-layout acceptance are pending.",
     "requirements": [
       "Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools and a provider with Amble tools enabled.",

@@ -11,12 +11,17 @@
     "name": "Amble"
   },
   "repository": {
-    "url": "https://github.com/AmbleCode/amble-vscodium-ide"
+    "url": "https://github.com/AmbleCode/amble-vscodium-ide",
+    "commit": "2343858be11409e5344619ce30c0fa6013019e03"
   },
   "artifact": {
     "kind": "release",
+    "repository": "https://github.com/AmbleCode/amble-vscodium-ide",
     "version": "0.1.0-preview.1",
-    "tag": "vscodium-ide-v0.1.0-preview.1"
+    "tag": "v0.1.0-preview.1",
+    "asset": "vscodium-ide-0.1.0-preview.1.zip",
+    "checksums": "SHA256SUMS-vscodium-ide.txt",
+    "sha256": "3bd66df0e4a9fcb04122f8695dc0f891aad31733279a6ff087a7991338f5704d"
   },
   "links": [
     {
@@ -25,9 +30,9 @@
     }
   ],
   "media": [],
-  "submittedAt": "2026-11-17T00:00:00.000Z",
-  "reviewedAt": "2026-11-17T00:00:00.000Z",
-  "updatedAt": "2026-11-17T00:00:00.000Z",
-  "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# VSCodium\n\nThe VSCodium IDE surface in the workspace launcher and file routing.\n\n- **Author:** Amble\n- **License:** MIT\n- **Version:** 0.1.0-preview.1\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease and a host that supports plugin management and source installation.\n- Plugins must be enabled on the selected computer. Install, enable and trust review use Settings > Plugins.\n- The VSCodium desktop IDE must be installed on the selected computer before the panel can open it.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "submittedAt": "2026-12-18T22:47:00Z",
+  "reviewedAt": "2026-12-18T22:47:00Z",
+  "updatedAt": "2026-12-18T22:47:00Z",
+  "publishedAt": "2026-12-18T22:47:00Z",
+  "readme": "# VSCodium\n\nThe VSCodium IDE surface in the workspace launcher and file routing.\n\n- **Author:** Amble\n- **License:** MIT\n- **Version:** 0.1.0-preview.1\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease and a host that supports plugin management and source installation.\n- Plugins must be enabled on the selected computer. Install, enable and trust review use Settings > Plugins.\n- The VSCodium desktop IDE must be installed on the selected computer before the panel can open it.\n\nInstalls from https://github.com/AmbleCode/amble-vscodium-ide/releases/tag/v0.1.0-preview.1; Amble verifies the published SHA-256 and the reviewed registry pin before it installs."
 }

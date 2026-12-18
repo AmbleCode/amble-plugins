@@ -11,12 +11,17 @@
     "name": "Amble"
   },
   "repository": {
-    "url": "https://github.com/AmbleCode/amble-organization"
+    "url": "https://github.com/AmbleCode/amble-organization",
+    "commit": "cbd4fa4d0fc0cbc9e83f59bd3e9a527602cacd71"
   },
   "artifact": {
     "kind": "release",
-    "version": "0.1.0-preview.1",
-    "tag": "amble-organization-v0.1.0-preview.1"
+    "repository": "https://github.com/AmbleCode/amble-organization",
+    "version": "0.1.0-preview.2",
+    "tag": "v0.1.0-preview.2",
+    "asset": "amble-organization-0.1.0-preview.2.zip",
+    "checksums": "SHA256SUMS-amble-organization.txt",
+    "sha256": "4fb3301fdbfb1c33bef946c083b214b3a3e05f7d96030a80f37bac85cf581222"
   },
   "links": [
     {
@@ -25,9 +30,9 @@
     }
   ],
   "media": [],
-  "submittedAt": "2026-11-17T00:00:00.000Z",
-  "reviewedAt": "2026-11-17T00:00:00.000Z",
-  "updatedAt": "2026-11-17T00:00:00.000Z",
-  "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# Amble Organization\n\nGive your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.1\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools and a provider with Amble tools enabled.\n- Owner access to the selected host is required to install, enable and use it. Roles and goals stay on that computer and grant no permissions.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "submittedAt": "2026-12-18T21:46:54Z",
+  "reviewedAt": "2026-12-18T21:46:54Z",
+  "updatedAt": "2026-12-18T21:46:54Z",
+  "publishedAt": "2026-12-18T21:46:54Z",
+  "readme": "# Amble Organization\n\nGive your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.2\n\n## Requirements\n\n- Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools and a provider with Amble tools enabled.\n- Owner access to the selected host is required to install, enable and use it. Roles and goals stay on that computer and grant no permissions.\n\nInstalls from https://github.com/AmbleCode/amble-organization/releases/tag/v0.1.0-preview.2; Amble verifies the published SHA-256 and the reviewed registry pin before it installs."
 }

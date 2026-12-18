@@ -11,12 +11,17 @@
     "name": "Amble"
   },
   "repository": {
-    "url": "https://github.com/AmbleCode/amble-terminal-appearance"
+    "url": "https://github.com/AmbleCode/amble-terminal-appearance",
+    "commit": "560cbc21389fc7330e7e288f243740097ca2324f"
   },
   "artifact": {
     "kind": "release",
-    "version": "0.1.0-preview.2",
-    "tag": "terminal-appearance-v0.1.0-preview.2"
+    "repository": "https://github.com/AmbleCode/amble-terminal-appearance",
+    "version": "0.1.0-preview.3",
+    "tag": "v0.1.0-preview.3",
+    "asset": "terminal-appearance-0.1.0-preview.3.zip",
+    "checksums": "SHA256SUMS-terminal-appearance.txt",
+    "sha256": "d55f587d3c6e87dedb82a1c7602fb25397cd39d4caac5bd1a18c80ca5a16c7b0"
   },
   "links": [
     {
@@ -25,9 +30,9 @@
     }
   ],
   "media": [],
-  "submittedAt": "2026-11-17T00:00:00.000Z",
-  "reviewedAt": "2026-11-17T00:00:00.000Z",
-  "updatedAt": "2026-11-17T00:00:00.000Z",
-  "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# Terminal Appearance\n\nCustomize terminal fonts and colors, preview changes and import a Ghostty appearance.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.2\n\n## Requirements\n\n- Requires Amble >=0.1.8-test <0.3.0 or the 0.2.0-test prerelease, foundation >=0.11.2 <0.12.0 and terminal-appearance-v1 on both client and host.\n- Appearance changes apply to this viewing device, even when the extension is installed on another computer.\n- Earlier builds with the same test version may lack this capability. Existing saved terminal appearance continues to apply.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "submittedAt": "2026-12-18T21:31:39Z",
+  "reviewedAt": "2026-12-18T21:31:39Z",
+  "updatedAt": "2026-12-18T21:31:39Z",
+  "publishedAt": "2026-12-18T21:31:39Z",
+  "readme": "# Terminal Appearance\n\nCustomize terminal fonts and colors, preview changes and import a Ghostty appearance.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.3\n\n## Requirements\n\n- Requires Amble >=0.1.8-test <0.3.0 or the 0.2.0-test prerelease, foundation >=0.11.2 <0.12.0 and terminal-appearance-v1 on both client and host.\n- Appearance changes apply to this viewing device, even when the extension is installed on another computer.\n- Earlier builds with the same test version may lack this capability. Existing saved terminal appearance continues to apply.\n\nInstalls from https://github.com/AmbleCode/amble-terminal-appearance/releases/tag/v0.1.0-preview.3; Amble verifies the published SHA-256 and the reviewed registry pin before it installs."
 }

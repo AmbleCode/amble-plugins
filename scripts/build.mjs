@@ -21,17 +21,27 @@ const addons = JSON.parse(readFileSync(join(root, "addons.json"), "utf8"));
 const sources = JSON.parse(readFileSync(join(root, "sources.json"), "utf8"));
 const categories = JSON.parse(readFileSync(join(root, "categories.json"), "utf8"));
 
-const listable = addons.filter(
-  (entry) =>
+function hasRelease(entry) {
+  const source = sources[entry.id];
+  const release = source?.release;
+  return Boolean(
     ID.test(entry.id) &&
-    entry.status !== "held" &&
-    typeof entry.releaseTag === "string" &&
-    entry.releaseTag.length > 0 &&
-    PERMISSIVE.has(entry.license),
-);
+      entry.status !== "held" &&
+      PERMISSIVE.has(entry.license) &&
+      release &&
+      release.version === entry.version &&
+      release.asset === `${entry.id}-${entry.version}.zip` &&
+      release.checksums === `SHA256SUMS-${entry.id}.txt` &&
+      typeof source.repository === "string" &&
+      /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/u.test(source.repository),
+  );
+}
+const listable = addons.filter(hasRelease);
 
 function listing(entry) {
   const source = sources[entry.id];
+  const release = source.release;
+  const date = release.publishedAt ?? DATE;
   return {
     id: `${OWNER}/${entry.id}`,
     name: entry.name,
@@ -39,18 +49,28 @@ function listing(entry) {
     license: entry.license,
     categories: ["amble"],
     author: { github: "AmbleCode", name: "Amble" },
-    repository: { url: source?.repository ?? "https://github.com/AmbleCode/amble-releases" },
-    artifact: { kind: "release", version: entry.version, tag: entry.releaseTag },
-    ...(source ? { links: [{ label: "Source", url: source.repository }] } : {}),
+    repository: { url: source.repository, commit: release.commit },
+    artifact: {
+      kind: "release",
+      repository: source.repository,
+      version: release.version,
+      tag: release.tag,
+      asset: release.asset,
+      checksums: release.checksums,
+      sha256: release.sha256,
+    },
+    links: [{ label: "Source", url: source.repository }],
     media: [],
-    submittedAt: DATE,
-    reviewedAt: DATE,
-    updatedAt: DATE,
-    publishedAt: DATE,
+    submittedAt: date,
+    reviewedAt: date,
+    updatedAt: date,
+    publishedAt: date,
   };
 }
 
 function readme(entry) {
+  const source = sources[entry.id];
+  const release = source.release;
   const requirements = entry.requirements ?? [];
   return [
     `# ${entry.name}`,
@@ -64,7 +84,7 @@ function readme(entry) {
     ...(requirements.length > 0
       ? ["## Requirements", "", ...requirements.map((line) => `- ${line}`), ""]
       : []),
-    "Installs from a checksummed Amble release; Amble verifies the download before it installs.",
+    `Installs from ${source.repository}/releases/tag/${release.tag}; Amble verifies the published SHA-256 and the reviewed registry pin before it installs.`,
   ].join("\n");
 }
 
@@ -73,7 +93,7 @@ outputs.set(
   "index.json",
   {
     schemaVersion: 1,
-    registry: { name: "Amble plugins", url: "https://github.com/AmbleCode/amble-plugins" },
+    registry: { name: "Amble plugins", url: "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main" },
     categories,
     featured: listable.filter((entry) => sources[entry.id]?.featured).map((entry) => `${OWNER}/${entry.id}`),
     plugins: listable.map(listing),
