@@ -211,7 +211,7 @@
     {
       "id": "amble/amble-design",
       "name": "Amble Design",
-      "description": "Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts.",
+      "description": "Turn a brief into an editable HTML design in the workspace panel while Amble agents edit the same artifacts.",
       "license": "Apache-2.0",
       "categories": [
         "amble"
@@ -225,8 +225,8 @@
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0",
-        "tag": "amble-design-v0.1.0"
+        "version": "0.2.0",
+        "tag": "amble-design-v0.2.0"
       },
       "links": [
         {
