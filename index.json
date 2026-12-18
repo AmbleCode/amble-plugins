@@ -161,8 +161,8 @@
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.1",
-        "tag": "research-marimo-v0.1.1"
+        "version": "0.1.2",
+        "tag": "research-marimo-v0.1.2"
       },
       "links": [
         {
