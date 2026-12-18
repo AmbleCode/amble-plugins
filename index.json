@@ -179,7 +179,7 @@
     {
       "id": "amble/video-editor",
       "name": "Video editor",
-      "description": "Edit footage in a main workspace panel while your Amble agents edit the same project.",
+      "description": "Edit imported footage in the workspace panel, with Amble agents operating the same project.",
       "license": "Apache-2.0",
       "categories": [
         "amble"
@@ -193,8 +193,8 @@
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0",
-        "tag": "video-editor-v0.1.0"
+        "version": "0.2.0",
+        "tag": "video-editor-v0.2.0"
       },
       "links": [
         {

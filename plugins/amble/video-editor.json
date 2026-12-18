@@ -1,7 +1,7 @@
 {
   "id": "amble/video-editor",
   "name": "Video editor",
-  "description": "Edit footage in a main workspace panel while your Amble agents edit the same project.",
+  "description": "Edit imported footage in the workspace panel, with Amble agents operating the same project.",
   "license": "Apache-2.0",
   "categories": [
     "amble"
@@ -15,8 +15,8 @@
   },
   "artifact": {
     "kind": "release",
-    "version": "0.1.0",
-    "tag": "video-editor-v0.1.0"
+    "version": "0.2.0",
+    "tag": "video-editor-v0.2.0"
   },
   "links": [
     {
@@ -29,5 +29,5 @@
   "reviewedAt": "2026-11-17T00:00:00.000Z",
   "updatedAt": "2026-11-17T00:00:00.000Z",
   "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# Video editor\n\nEdit footage in a main workspace panel while your Amble agents edit the same project.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0\n\n## Requirements\n\n- Requires foundation >=0.11.2 and Amble >=0.1.9 <0.3.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools.\n- Owner access to the selected host is required to install, enable and use it. The canvas editor and export run in Amble desktop or a browser; phones show an availability state instead.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "readme": "# Video editor\n\nEdit imported footage in the workspace panel, with Amble agents operating the same project.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.2.0\n\n## Requirements\n\n- Requires foundation >=0.11.2 <1.0.0 and Amble >=0.1.9 <1.0.0. The full editor interface needs a desktop app that serves add-on interfaces; browsers, phones and older desktop apps keep the previous editor.\n- Owner access to the selected computer is required to install, enable and use it. The add-on carries its caption and segmentation models (about 80 MB download, 150 MB archive limit).\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
 }
