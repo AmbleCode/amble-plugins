@@ -97,8 +97,8 @@
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0-preview.1",
-        "tag": "github-panel-v0.1.0-preview.1"
+        "version": "0.1.0-preview.2",
+        "tag": "github-panel-v0.1.0-preview.2"
       },
       "links": [
         {
