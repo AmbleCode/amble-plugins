@@ -16,7 +16,9 @@
       "Teams keeps its records locally on the computer doing the work. It reads the status of the conversations you link to a team.",
       "People tasks need the Amble account service, which enforces membership and roles, and a host and client that both advertise the people capability. Plugins are trusted, unsandboxed code, so review the source first."
     ],
-    "credits": ["Built by Amble. Original Amble code under the Apache-2.0 licence."],
+    "credits": [
+      "Built by Amble. Original Amble code under the Apache-2.0 licence."
+    ],
     "status": "source",
     "reason": "People tasks preview.6 and agent Teams preview.3 are published. The package download is available; installed-build and service acceptance remain pending.",
     "requirements": [
@@ -51,9 +53,9 @@
     "id": "terminal-appearance",
     "category": "plugin",
     "name": "Terminal Appearance",
-    "version": "0.1.0-preview.2",
+    "version": "0.1.0-preview.3",
     "directory": "extensions/terminal-appearance",
-    "releaseTag": "terminal-appearance-v0.1.0-preview.2",
+    "releaseTag": "terminal-appearance-v0.1.0-preview.3",
     "license": "Apache-2.0",
     "summary": "Customize terminal fonts and colors, preview changes and import a Ghostty appearance.",
     "overview": [
@@ -65,10 +67,10 @@
       "Ghostty import reads only text you paste or a file you select, up to 64 KiB. You review the supported values before applying them, and unsupported settings are reported without showing their values."
     ],
     "credits": [
-      "Includes material adapted from SilentHacks/paseo-plus (Silent Hacks, Apache-2.0), commit fa27c2d: the Ghostty import and the appearance preview. Amble adds bounded, reviewed imports, strict color and font validation, device-local persistence, searchable font selectors and cross-platform rendering."
+      "Includes material adapted from SilentHacks/paseo-plus (Silent Hacks, Apache-2.0): the Ghostty import and the appearance preview. Amble adds bounded, reviewed imports, strict color and font validation, device-local persistence, searchable font selectors and cross-platform rendering."
     ],
     "status": "source",
-    "reason": "The package download is published; installed-build acceptance is pending.",
+    "reason": "Release 0.1.0-preview.3 is prepared from the current source; the plugin release lane provides its package and checksum. Installed-build acceptance is pending.",
     "requirements": [
       "Requires Amble >=0.1.8-test <0.3.0 or the 0.2.0-test prerelease, foundation >=0.11.2 <0.12.0 and terminal-appearance-v1 on both client and host.",
       "Appearance changes apply to this viewing device, even when the extension is installed on another computer.",
@@ -114,7 +116,9 @@
     "dataAccess": [
       "Git and GitHub operations keep their existing owners and approvals; this plugin adds no separate access of its own. Plugins must be enabled on the selected computer, and installing, enabling and trust review happen in Settings > Plugins."
     ],
-    "credits": ["Built by Amble."],
+    "credits": [
+      "Built by Amble."
+    ],
     "status": "source",
     "manualSteps": 2,
     "reason": "Activation plugin: the panel code is bundled in the Amble client until plugin panel hosting ships. The package is prepared as github-panel-v0.1.0-preview.1 and ready to publish; installed-build acceptance is pending.",
@@ -689,7 +693,9 @@
       "Roles grant nothing. A Bot keeps its own computer, tools, projects and permissions, and delegation still goes through the host-enforced hand-off limits.",
       "Budgets are advisory: usage comes from each provider's reported usage after a turn, a missing cost shows as unpriced rather than zero, and a limit warns without stopping a Bot. The plugin stores one organizations.json file on the computer and cannot edit Bots or Bots projects."
     ],
-    "credits": ["Built by Amble. See ADR-0158 for the design."],
+    "credits": [
+      "Built by Amble. See ADR-0158 for the design."
+    ],
     "reason": "Download published as the amble-organization-v0.1.0-preview.1 release with a ZIP and checksum. The ZIP has no dependencies and was installed and run from an extracted copy with no node_modules; the add-on's own 26 tests pass. Tools were verified on Claude; OpenCode, a real scheduled wake, live usage recording and compact-layout acceptance are pending.",
     "requirements": [
       "Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools and a provider with Amble tools enabled.",
