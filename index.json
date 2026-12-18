@@ -289,8 +289,8 @@
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0",
-        "tag": "craft-anything-v0.1.0"
+        "version": "0.1.1",
+        "tag": "craft-anything-v0.1.1"
       },
       "links": [
         {

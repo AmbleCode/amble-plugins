@@ -15,8 +15,8 @@
   },
   "artifact": {
     "kind": "release",
-    "version": "0.1.0",
-    "tag": "craft-anything-v0.1.0"
+    "version": "0.1.1",
+    "tag": "craft-anything-v0.1.1"
   },
   "links": [
     {
@@ -29,5 +29,5 @@
   "reviewedAt": "2026-11-17T00:00:00.000Z",
   "updatedAt": "2026-11-17T00:00:00.000Z",
   "publishedAt": "2026-11-17T00:00:00.000Z",
-  "readme": "# Amble Craft Anything\n\nStudy how a website, app or game works with real inspection tools, then have your connected agent build your own version.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0\n\n## Requirements\n\n- Requires foundation >=0.11.2 and a host advertising Amble extension tools.\n- Owner access to the selected host is required. The add-on downloads the pinned Craft Anything release for this computer and checks its SHA-256 only when you press Install.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
+  "readme": "# Amble Craft Anything\n\nStudy how a website, app or game works with real inspection tools, then have your connected agent build your own version.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.1\n\n## Requirements\n\n- Requires foundation >=0.11.2 and a host advertising Amble extension tools.\n- Owner access to the selected host is required. The add-on downloads the pinned Craft Anything release for this computer and checks its SHA-256 only when you press Install.\n\nInstalls from a checksummed Amble release; Amble verifies the download before it installs."
 }
