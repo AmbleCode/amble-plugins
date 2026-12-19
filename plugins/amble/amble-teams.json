@@ -1,0 +1,38 @@
+{
+  "id": "amble/amble-teams",
+  "name": "Amble Teams",
+  "description": "Coordinate agents and people in one workspace panel.",
+  "license": "Apache-2.0",
+  "categories": [
+    "amble"
+  ],
+  "author": {
+    "github": "AmbleCode",
+    "name": "Amble"
+  },
+  "repository": {
+    "url": "https://github.com/AmbleCode/amble-teams",
+    "commit": "a24d972229964b7cfab534fe156e36c535a8bdee"
+  },
+  "artifact": {
+    "kind": "release",
+    "repository": "https://github.com/AmbleCode/amble-teams",
+    "version": "0.1.0-preview.6",
+    "tag": "v0.1.0-preview.6",
+    "asset": "amble-teams-0.1.0-preview.6.zip",
+    "checksums": "SHA256SUMS-amble-teams.txt",
+    "sha256": "babc45f6a88e64a07dba2a68f6b24d5b69231696d9df0be290d030855aaf76fe"
+  },
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/AmbleCode/amble-teams"
+    }
+  ],
+  "media": [],
+  "submittedAt": "2026-12-19T07:41:55Z",
+  "reviewedAt": "2026-12-19T07:41:55Z",
+  "updatedAt": "2026-12-19T07:41:55Z",
+  "publishedAt": "2026-12-19T07:41:55Z",
+  "readme": "# Amble Teams\n\nCoordinate agents and people in one workspace panel.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.1.0-preview.6\n\n## Requirements\n\n- Requires Amble >=0.1.6 <1.0.0 (or the 0.1.8-test or 0.2.0-test prerelease) and foundation >=0.11.0-beta.3 <1.0.0, with teams-storage-v1 on both client and host.\n- People tasks require teams-people-v1 on the host and viewing client and the deployed account service. Changing a version label alone does not add support.\n\nInstalls from https://github.com/AmbleCode/amble-teams/releases/tag/v0.1.0-preview.6; Amble verifies the published SHA-256 and the reviewed registry pin before it installs."
+}

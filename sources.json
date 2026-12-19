@@ -28,7 +28,17 @@
     }
   },
   "amble-teams": {
-    "repository": "https://github.com/AmbleCode/amble-teams"
+    "repository": "https://github.com/AmbleCode/amble-teams",
+    "release": {
+      "version": "0.1.0-preview.6",
+      "tag": "v0.1.0-preview.6",
+      "asset": "amble-teams-0.1.0-preview.6.zip",
+      "checksums": "SHA256SUMS-amble-teams.txt",
+      "sha256": "babc45f6a88e64a07dba2a68f6b24d5b69231696d9df0be290d030855aaf76fe",
+      "bytes": 227426,
+      "commit": "a24d972229964b7cfab534fe156e36c535a8bdee",
+      "publishedAt": "2026-12-19T07:41:55Z"
+    }
   },
   "terminal-appearance": {
     "repository": "https://github.com/AmbleCode/amble-terminal-appearance",
