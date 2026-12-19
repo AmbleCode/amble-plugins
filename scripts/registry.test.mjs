@@ -1,0 +1,86 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { recordProblems } from "./lib/records.mjs";
+import { AuthorError, parseSource, parseSubmissionIssue } from "./lib/source.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const categories = JSON.parse(readFileSync(join(root, "categories.json"), "utf8"));
+
+test("reads GitHub and npm sources", () => {
+  const repository = { kind: "git", source: "https://github.com/acme/review" };
+  for (const input of ["https://github.com/acme/review", "https://github.com/acme/review.git", "git:acme/review", "github:acme/review", "git@github.com:acme/review.git"])
+    assert.deepEqual(parseSource(input), repository, input);
+  assert.deepEqual(parseSource("https://github.com/acme/mono/tree/v1/plugins/review"), {
+    kind: "git", source: "https://github.com/acme/mono", ref: "v1", pluginPath: "plugins/review",
+  });
+  assert.deepEqual(parseSource("acme/mono:plugins/review#v2"), {
+    kind: "git", source: "https://github.com/acme/mono", ref: "v2", pluginPath: "plugins/review",
+  });
+  assert.deepEqual(parseSource("@acme/review@1.2.0"), { kind: "npm", package: "@acme/review", version: "1.2.0" });
+  assert.deepEqual(parseSource("https://www.npmjs.com/package/amble-review"), { kind: "npm", package: "amble-review" });
+});
+
+test("refuses sources that cannot be installed", () => {
+  for (const input of ["acme/review", "./local", "C:\\plugins\\review", "https://example.com/repo", "acme/mono:../x", "https://github.com/acme/review#-u"])
+    assert.throws(() => parseSource(input), AuthorError, input);
+});
+
+test("reads the issue form", () => {
+  const body = "### Source\n\n[repo](https://github.com/acme/review)\n\n### Categories\n\n- [x] Git\n- [ ] Utils\n- [X] Themes\n";
+  assert.deepEqual(parseSubmissionIssue(body, categories), {
+    source: { kind: "git", source: "https://github.com/acme/review" },
+    categories: ["git", "themes"],
+  });
+  assert.throws(() => parseSubmissionIssue("### Source\n\n_No response_\n", categories), AuthorError);
+});
+
+test("the form offers every community category", () => {
+  const form = readFileSync(join(root, ".github/ISSUE_TEMPLATE/submit-plugin.yml"), "utf8");
+  for (const { slug, label } of categories)
+    assert.equal(form.includes(`- label: ${label}\n`) || form.includes(`- label: ${label}\r\n`), slug !== "amble", label);
+});
+
+const record = {
+  id: "acme/review",
+  artifact: { kind: "git", remote: "https://github.com/acme/review.git", commit: "a".repeat(40), tag: "v1" },
+  repository: { url: "https://github.com/acme/review" },
+  license: "MIT",
+  categories: ["git"],
+  listing: { name: "Review", description: "Reviews changes." },
+  submittedAt: "2027-01-01T00:00:00Z",
+  publishedAt: "2027-01-01T00:00:00Z",
+  reviewedAt: "2027-01-01T00:00:00Z",
+};
+
+test("a community record is published beside Amble's plugins without changing their pins", () => {
+  const copy = mkdtempSync(join(tmpdir(), "registry-"));
+  try {
+    for (const name of ["addons.json", "sources.json", "categories.json", "index.json", "plugins", "scripts"])
+      cpSync(join(root, name), join(copy, name), { recursive: true });
+    const before = JSON.parse(readFileSync(join(copy, "index.json"), "utf8"));
+    mkdirSync(join(copy, "community/acme"), { recursive: true });
+    writeFileSync(join(copy, "community/acme/review.json"), JSON.stringify(record));
+    execFileSync(process.execPath, [join(copy, "scripts/build.mjs")]);
+    const after = JSON.parse(readFileSync(join(copy, "index.json"), "utf8"));
+    const added = after.plugins.find((plugin) => plugin.id === "acme/review");
+    assert.equal(added.artifact.commit, record.artifact.commit);
+    assert.equal(added.artifact.tag, undefined);
+    assert.deepEqual(after.plugins.filter((plugin) => plugin !== added), before.plugins.filter((plugin) => plugin.id !== "acme/review"));
+    assert.match(readFileSync(join(copy, "plugins/acme/review.json"), "utf8"), /# Review/u);
+  } finally {
+    rmSync(copy, { recursive: true, force: true });
+  }
+});
+
+test("reserved namespaces and unpinned artifacts are refused", () => {
+  assert.deepEqual(recordProblems({ id: "acme/review", record }, categories), []);
+  const taken = { ...record, id: "amble/review" };
+  assert.equal(recordProblems({ id: "amble/review", record: taken }, categories).length, 1);
+  const unpinned = { ...record, artifact: { ...record.artifact, commit: "main" } };
+  assert.equal(recordProblems({ id: "acme/review", record: unpinned }, categories).length, 1);
+});

@@ -1,0 +1,32 @@
+name: Submit a plugin
+description: List your plugin in the Amble plugin registry.
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: Use your plugin's name as the issue title. A review pull request is opened from this issue, and you are told the outcome.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: >-
+        Where does your plugin live? Paste a public GitHub repository URL (a folder inside one is fine),
+        an npm package, or a `git:`, `github:` or `npm:` source.
+      placeholder: "https://github.com/acme/amble-review"
+    validations:
+      required: true
+  - type: checkboxes
+    id: categories
+    attributes:
+      label: Categories
+      description: What does it do? Tick everything that fits. The first tick is the main one.
+      options:
+        - label: Daemon management
+        - label: Themes
+        - label: Providers
+        - label: Orchestration
+        - label: Git
+        - label: Workspaces
+        - label: Sidebar
+        - label: Extras
+        - label: Utils

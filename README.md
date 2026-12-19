@@ -1,11 +1,35 @@
 # Amble plugins
 
-This is the list of plugins that Amble builds, reviews and releases. Each entry pins one release,
-and Amble verifies that release's checksum before it installs anything.
+The Amble plugin registry: the plugins Amble builds and releases, and community plugins that have
+been reviewed. Each entry pins one exact artifact, and Amble verifies it before it installs anything.
 
-You can browse the same list inside Amble under **Settings > Plugins**.
+**[Submit a plugin](https://github.com/AmbleCode/amble-plugins/issues/new?template=submit-plugin.yml)**
+· [Request a plugin](https://github.com/AmbleCode/amble-plugins/issues/new?template=request-plugin.yml)
 
-## Plugins
+## Submit a plugin
+
+1. Open the [submission form](https://github.com/AmbleCode/amble-plugins/issues/new?template=submit-plugin.yml)
+   and use your plugin's name as the issue title.
+2. In **Source**, paste its public GitHub repository or folder URL, or its npm package, then tick its
+   categories. Your repository or package needs an `amble-plugin.json` manifest.
+3. A review pull request is opened from your issue. A tag or commit is optional; without one the
+   reviewer pins the current default branch, or the latest npm version.
+4. A reviewer checks the artifact under [REVIEW.md](REVIEW.md), completes the listing and tells you
+   the outcome.
+
+Edit the issue to correct anything. npm updates are proposed automatically; to update a Git plugin,
+submit it again. To remove your listing, open a blank issue naming the plugin.
+
+You do not have to wait for a review to share a plugin: a public repository with the `amble-plugin`
+topic and an `amble-plugin.json` at its root also shows under **Settings > Plugins > Community** in
+Amble, marked as not reviewed.
+
+## Request a plugin
+
+Want something that does not exist yet? Open a
+[plugin request](https://github.com/AmbleCode/amble-plugins/issues/new?template=request-plugin.yml).
+
+## Amble's plugins
 
 | Plugin | What it does | Licence | Version | Source |
 | --- | --- | --- | --- | --- |
@@ -25,7 +49,9 @@ version. Amble reads this repository as its plugin registry; the same records ar
 
 ## Install
 
-In Amble, open **Settings > Plugins**, choose a plugin, review its source and trust notice, and
+Amble includes its own plugins under **Settings > Plugins**. To also browse the community listings
+here, start the Amble host with
+`AMBLE_PLUGIN_REGISTRY=https://raw.githubusercontent.com/AmbleCode/amble-plugins/main`. Choose a plugin, review its source and trust notice, and
 install it on the computer that will run it. Plugins run trusted code with the host user's access.
 Listing a plugin installs nothing: nothing is downloaded, enabled or run until you confirm on that
 computer.
@@ -37,9 +63,12 @@ computer.
 | `addons.json` | The add-on catalogue text: summary, overview, data access, credits, requirements, setup steps, agent operations and demo for each plugin. Edit this file. |
 | `sources.json` | Source repository, featured flag and the exact published release pin for each plugin. |
 | `categories.json` | Gallery categories. |
+| `community/<owner>/<slug>.json` | Reviewed community records, each with an optional `<slug>.md` overview. |
+| `submissions/<issue>.json` | A submission waiting for review. Never published. |
 | `index.json` | Generated directory document: every listable plugin, in the plugin registry protocol v1 format. |
-| `plugins/amble/<id>.json` | Generated detail document for one plugin, with its overview. |
+| `plugins/<owner>/<slug>.json` | Generated detail document for one plugin, with its overview. |
 | `scripts/build.mjs` | Regenerates `index.json` and `plugins/` from the files above. |
+| `scripts/add.mjs`, `submit.mjs`, `validate.mjs`, `bump.mjs` | Review pin, issue intake, record checks and npm update proposals. |
 
 Run `node scripts/build.mjs` after you change `addons.json`, `sources.json` or `categories.json`,
 and `node scripts/build.mjs --check` to confirm the generated files are current.
@@ -71,18 +100,19 @@ The Amble host resolves it to
 and then installs it. Clients that only know the `npm` and `git` kinds can still list these plugins
 but cannot install them.
 
-Only MIT, Apache-2.0, BSD and ISC plugins with a published release tag are listed. A plugin whose
-status is `held` is left out.
+Community entries use the protocol's `npm` and `git` artifact kinds.
+
+Amble's own entries are listed when they are MIT, Apache-2.0, BSD or ISC and have a published release
+tag; one whose status is `held` is left out. Amble's gallery shows community plugins that are MIT,
+Apache-2.0 or declare no licence.
 
 ## Changes and reviews
 
-The Amble team maintains this registry. To suggest a change, open an issue or pull request.
-Report a security problem privately as described in [SECURITY.md](SECURITY.md). The default
-registry base is `https://raw.githubusercontent.com/AmbleCode/amble-plugins/main`; publish this
-repository publicly (or serve the same files from a public HTTPS static host) for apps and the CLI
-to read it without credentials.
+The Amble team maintains this registry. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Report a security problem privately as described in [SECURITY.md](SECURITY.md). The registry base is
+`https://raw.githubusercontent.com/AmbleCode/amble-plugins/main`.
 
 ## Licence
 
-The list and scripts are released under the [MIT License](LICENSE). Each plugin has its own
-licence, shown in the table above and in its release.
+The list and scripts are released under the [MIT License](LICENSE); adapted files are credited in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Each plugin has its own licence.

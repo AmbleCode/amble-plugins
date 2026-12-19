@@ -1,0 +1,17 @@
+name: Request a plugin
+description: Ask for a plugin you would like to exist. No code needed.
+title: "Plugin request: "
+labels: ["plugin-request"]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What should the plugin do?
+      description: A sentence or two is enough.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Related link
+      description: Optional. The tool or service it connects to, or something that already does this.

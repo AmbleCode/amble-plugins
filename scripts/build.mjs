@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerates index.json and plugins/amble/<id>.json from addons.json.
+// Regenerates index.json and plugins/<owner>/<id>.json from addons.json and community/.
 // The output follows the plugin registry protocol v1 directory and detail documents, with the
 // `release` artifact kind Amble uses for its own checksummed packages. It mirrors the listing the
 // Amble host builds from the same file, so the app and this list agree.
@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readCommunity, recordProblems } from "./lib/records.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -88,15 +89,50 @@ function readme(entry) {
   ].join("\n");
 }
 
+// Community entries are pinned npm or Git artifacts that a reviewer approved. See REVIEW.md.
+const community = readCommunity(root);
+const problems = community.flatMap((entry) => recordProblems(entry, categories));
+if (problems.length > 0) {
+  for (const problem of problems) console.error(problem);
+  process.exit(1);
+}
+
+function communityListing({ id, record }) {
+  const { tag: _tag, ...artifact } = record.artifact;
+  const owner = id.split("/")[0];
+  return {
+    id,
+    name: record.listing.name,
+    description: record.listing.description,
+    ...(record.listing.translations ? { translations: record.listing.translations } : {}),
+    ...(record.license ? { license: record.license } : {}),
+    categories: record.categories,
+    author: record.author ?? { github: owner },
+    repository: record.repository,
+    artifact,
+    ...(record.listing.icon ? { icon: record.listing.icon } : {}),
+    media: record.listing.media ?? [],
+    links: [{ label: "Source", url: record.repository.url }],
+    submittedAt: record.submittedAt,
+    reviewedAt: record.reviewedAt,
+    updatedAt: record.reviewedAt,
+    publishedAt: record.publishedAt,
+  };
+}
+
 const outputs = new Map();
 outputs.set(
   "index.json",
   {
     schemaVersion: 1,
-    registry: { name: "Amble plugins", url: "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main" },
+    registry: {
+      name: "Amble plugins",
+      url: "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main",
+      reviewPolicyUrl: "https://github.com/AmbleCode/amble-plugins/blob/main/REVIEW.md",
+    },
     categories,
     featured: listable.filter((entry) => sources[entry.id]?.featured).map((entry) => `${OWNER}/${entry.id}`),
-    plugins: listable.map(listing),
+    plugins: [...listable.map(listing), ...community.map(communityListing)],
     generatedAt: DATE,
   },
 );
@@ -104,17 +140,24 @@ for (const entry of listable) {
   outputs.set(`plugins/${OWNER}/${entry.id}.json`, { ...listing(entry), readme: readme(entry) });
 }
 
+for (const entry of community) {
+  const published = communityListing(entry);
+  outputs.set(`plugins/${entry.id}.json`, {
+    ...published,
+    ...(entry.record.review ? { review: entry.record.review } : {}),
+    readme: entry.overview ?? `# ${published.name}\n\n${published.description}`,
+  });
+}
+
 let stale = 0;
-const dir = join(root, "plugins", OWNER);
-const expected = new Set([...outputs.keys()].filter((p) => p.startsWith("plugins/")));
-if (existsSync(dir)) {
-  for (const file of readdirSync(dir)) {
-    const rel = `plugins/${OWNER}/${file}`;
-    if (!expected.has(rel)) {
-      stale += 1;
-      if (check) console.error(`unexpected ${rel}`);
-      else rmSync(join(root, rel));
-    }
+const pluginsDir = join(root, "plugins");
+for (const owner of existsSync(pluginsDir) ? readdirSync(pluginsDir) : []) {
+  for (const file of readdirSync(join(pluginsDir, owner))) {
+    const rel = `plugins/${owner}/${file}`;
+    if (outputs.has(rel)) continue;
+    stale += 1;
+    if (check) console.error(`unexpected ${rel}`);
+    else rmSync(join(root, rel));
   }
 }
 for (const [rel, value] of outputs) {
@@ -130,4 +173,4 @@ for (const [rel, value] of outputs) {
   }
 }
 if (check && stale > 0) process.exit(1);
-console.log(`${listable.length} listed of ${addons.length} add-ons${check ? ", up to date" : ""}`);
+console.log(`${community.length} community, ${listable.length} listed of ${addons.length} add-ons${check ? ", up to date" : ""}`);
