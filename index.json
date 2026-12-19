@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "registry": {
     "name": "Amble plugins",
-    "url": "https://github.com/AmbleCode/amble-plugins"
+    "url": "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main"
   },
   "categories": [
     {
@@ -17,38 +17,6 @@
   ],
   "plugins": [
     {
-      "id": "amble/amble-teams",
-      "name": "Amble Teams",
-      "description": "Coordinate agents and people in one workspace panel.",
-      "license": "Apache-2.0",
-      "categories": [
-        "amble"
-      ],
-      "author": {
-        "github": "AmbleCode",
-        "name": "Amble"
-      },
-      "repository": {
-        "url": "https://github.com/AmbleCode/amble-teams"
-      },
-      "artifact": {
-        "kind": "release",
-        "version": "0.1.0-preview.6",
-        "tag": "amble-teams-v0.1.0-preview.6"
-      },
-      "links": [
-        {
-          "label": "Source",
-          "url": "https://github.com/AmbleCode/amble-teams"
-        }
-      ],
-      "media": [],
-      "submittedAt": "2026-11-17T00:00:00.000Z",
-      "reviewedAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-11-17T00:00:00.000Z",
-      "publishedAt": "2026-11-17T00:00:00.000Z"
-    },
-    {
       "id": "amble/terminal-appearance",
       "name": "Terminal Appearance",
       "description": "Customize terminal fonts and colors, preview changes and import a Ghostty appearance.",
@@ -61,12 +29,17 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-terminal-appearance"
+        "url": "https://github.com/AmbleCode/amble-terminal-appearance",
+        "commit": "560cbc21389fc7330e7e288f243740097ca2324f"
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0-preview.2",
-        "tag": "terminal-appearance-v0.1.0-preview.2"
+        "repository": "https://github.com/AmbleCode/amble-terminal-appearance",
+        "version": "0.1.0-preview.3",
+        "tag": "v0.1.0-preview.3",
+        "asset": "terminal-appearance-0.1.0-preview.3.zip",
+        "checksums": "SHA256SUMS-terminal-appearance.txt",
+        "sha256": "d55f587d3c6e87dedb82a1c7602fb25397cd39d4caac5bd1a18c80ca5a16c7b0"
       },
       "links": [
         {
@@ -75,10 +48,10 @@
         }
       ],
       "media": [],
-      "submittedAt": "2026-11-17T00:00:00.000Z",
-      "reviewedAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-11-17T00:00:00.000Z",
-      "publishedAt": "2026-11-17T00:00:00.000Z"
+      "submittedAt": "2026-12-18T21:31:39Z",
+      "reviewedAt": "2026-12-18T21:31:39Z",
+      "updatedAt": "2026-12-18T21:31:39Z",
+      "publishedAt": "2026-12-18T21:31:39Z"
     },
     {
       "id": "amble/github-panel",
@@ -93,12 +66,17 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-github-panel"
+        "url": "https://github.com/AmbleCode/amble-github-panel",
+        "commit": "f1c9c44eb200b9d46109aba89999eae6a7464b22"
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0-preview.1",
-        "tag": "github-panel-v0.1.0-preview.1"
+        "repository": "https://github.com/AmbleCode/amble-github-panel",
+        "version": "0.1.0-preview.2",
+        "tag": "v0.1.0-preview.2",
+        "asset": "github-panel-0.1.0-preview.2.zip",
+        "checksums": "SHA256SUMS-github-panel.txt",
+        "sha256": "7e8de0321c5edffd89e03193e2d4afa7dcbdc8421209aa2116a60d015781cde0"
       },
       "links": [
         {
@@ -107,10 +85,10 @@
         }
       ],
       "media": [],
-      "submittedAt": "2026-11-17T00:00:00.000Z",
-      "reviewedAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-11-17T00:00:00.000Z",
-      "publishedAt": "2026-11-17T00:00:00.000Z"
+      "submittedAt": "2026-12-18T21:35:52Z",
+      "reviewedAt": "2026-12-18T21:35:52Z",
+      "updatedAt": "2026-12-18T21:35:52Z",
+      "publishedAt": "2026-12-18T21:35:52Z"
     },
     {
       "id": "amble/vscodium-ide",
@@ -125,12 +103,17 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-vscodium-ide"
+        "url": "https://github.com/AmbleCode/amble-vscodium-ide",
+        "commit": "2343858be11409e5344619ce30c0fa6013019e03"
       },
       "artifact": {
         "kind": "release",
+        "repository": "https://github.com/AmbleCode/amble-vscodium-ide",
         "version": "0.1.0-preview.1",
-        "tag": "vscodium-ide-v0.1.0-preview.1"
+        "tag": "v0.1.0-preview.1",
+        "asset": "vscodium-ide-0.1.0-preview.1.zip",
+        "checksums": "SHA256SUMS-vscodium-ide.txt",
+        "sha256": "3bd66df0e4a9fcb04122f8695dc0f891aad31733279a6ff087a7991338f5704d"
       },
       "links": [
         {
@@ -139,10 +122,10 @@
         }
       ],
       "media": [],
-      "submittedAt": "2026-11-17T00:00:00.000Z",
-      "reviewedAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-11-17T00:00:00.000Z",
-      "publishedAt": "2026-11-17T00:00:00.000Z"
+      "submittedAt": "2026-12-18T22:47:00Z",
+      "reviewedAt": "2026-12-18T22:47:00Z",
+      "updatedAt": "2026-12-18T22:47:00Z",
+      "publishedAt": "2026-12-18T22:47:00Z"
     },
     {
       "id": "amble/research-marimo",
@@ -157,12 +140,17 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-research-marimo"
+        "url": "https://github.com/AmbleCode/amble-research-marimo",
+        "commit": "ec9da72572910c70facbc045b0688971615732d0"
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.1",
-        "tag": "research-marimo-v0.1.1"
+        "repository": "https://github.com/AmbleCode/amble-research-marimo",
+        "version": "0.1.2",
+        "tag": "v0.1.2",
+        "asset": "research-marimo-0.1.2.zip",
+        "checksums": "SHA256SUMS-research-marimo.txt",
+        "sha256": "01e1b486b903bea7bf359da556feeacde380ea2ee8f165414c85756edbf3be38"
       },
       "links": [
         {
@@ -171,10 +159,10 @@
         }
       ],
       "media": [],
-      "submittedAt": "2026-11-17T00:00:00.000Z",
-      "reviewedAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-11-17T00:00:00.000Z",
-      "publishedAt": "2026-11-17T00:00:00.000Z"
+      "submittedAt": "2026-12-18T21:27:26Z",
+      "reviewedAt": "2026-12-18T21:27:26Z",
+      "updatedAt": "2026-12-18T21:27:26Z",
+      "publishedAt": "2026-12-18T21:27:26Z"
     },
     {
       "id": "amble/video-editor",
@@ -189,12 +177,17 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-video-editor"
+        "url": "https://github.com/AmbleCode/amble-video-editor",
+        "commit": "eed87f4fecc0038e662a0d92cc34dbeeaf7c1cd2"
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0",
-        "tag": "video-editor-v0.1.0"
+        "repository": "https://github.com/AmbleCode/amble-video-editor",
+        "version": "0.2.0",
+        "tag": "v0.2.0",
+        "asset": "video-editor-0.2.0.zip",
+        "checksums": "SHA256SUMS-video-editor.txt",
+        "sha256": "f69a1dc5128d7b31d2f528523026e71ed05014730e8bd734ce3fdefe91e54d0e"
       },
       "links": [
         {
@@ -203,10 +196,10 @@
         }
       ],
       "media": [],
-      "submittedAt": "2026-11-17T00:00:00.000Z",
-      "reviewedAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-11-17T00:00:00.000Z",
-      "publishedAt": "2026-11-17T00:00:00.000Z"
+      "submittedAt": "2026-12-18T22:13:42Z",
+      "reviewedAt": "2026-12-18T22:13:42Z",
+      "updatedAt": "2026-12-18T22:13:42Z",
+      "publishedAt": "2026-12-18T22:13:42Z"
     },
     {
       "id": "amble/amble-design",
@@ -221,12 +214,17 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-design"
+        "url": "https://github.com/AmbleCode/amble-design",
+        "commit": "7c66f5c022572a755c8d06cb2675ccd5b425efa5"
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0",
-        "tag": "amble-design-v0.1.0"
+        "repository": "https://github.com/AmbleCode/amble-design",
+        "version": "0.2.0",
+        "tag": "v0.2.0",
+        "asset": "amble-design-0.2.0.zip",
+        "checksums": "SHA256SUMS-amble-design.txt",
+        "sha256": "d03d3ed7b0be834cdcdfd396cf5dd7b0d531a14aad88ca23cb1684427ac472fc"
       },
       "links": [
         {
@@ -235,10 +233,10 @@
         }
       ],
       "media": [],
-      "submittedAt": "2026-11-17T00:00:00.000Z",
-      "reviewedAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-11-17T00:00:00.000Z",
-      "publishedAt": "2026-11-17T00:00:00.000Z"
+      "submittedAt": "2026-12-18T21:44:58Z",
+      "reviewedAt": "2026-12-18T21:44:58Z",
+      "updatedAt": "2026-12-18T21:44:58Z",
+      "publishedAt": "2026-12-18T21:44:58Z"
     },
     {
       "id": "amble/amble-notebooks",
@@ -253,12 +251,17 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-notebooks"
+        "url": "https://github.com/AmbleCode/amble-notebooks",
+        "commit": "9fc5f0946d2b8abc8e779074317497aa07d4dcb1"
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0-preview.1",
-        "tag": "amble-notebooks-v0.1.0-preview.1"
+        "repository": "https://github.com/AmbleCode/amble-notebooks",
+        "version": "0.1.0-preview.2",
+        "tag": "v0.1.0-preview.2",
+        "asset": "amble-notebooks-0.1.0-preview.2.zip",
+        "checksums": "SHA256SUMS-amble-notebooks.txt",
+        "sha256": "201fc65380b1f111ed15afbf4f56cd25e9604120c75b8bf80f23dc6555bdbb2a"
       },
       "links": [
         {
@@ -267,10 +270,10 @@
         }
       ],
       "media": [],
-      "submittedAt": "2026-11-17T00:00:00.000Z",
-      "reviewedAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-11-17T00:00:00.000Z",
-      "publishedAt": "2026-11-17T00:00:00.000Z"
+      "submittedAt": "2026-12-18T21:39:32Z",
+      "reviewedAt": "2026-12-18T21:39:32Z",
+      "updatedAt": "2026-12-18T21:39:32Z",
+      "publishedAt": "2026-12-18T21:39:32Z"
     },
     {
       "id": "amble/craft-anything",
@@ -285,12 +288,17 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-craft-anything"
+        "url": "https://github.com/AmbleCode/amble-craft-anything",
+        "commit": "b54fcff6609eee4df55d5409427c6284bf5f98f3"
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0",
-        "tag": "craft-anything-v0.1.0"
+        "repository": "https://github.com/AmbleCode/amble-craft-anything",
+        "version": "0.1.1",
+        "tag": "v0.1.1",
+        "asset": "craft-anything-0.1.1.zip",
+        "checksums": "SHA256SUMS-craft-anything.txt",
+        "sha256": "4f0e0a01ef61a641107e1fae9e776c29d7566d84c0f2430ae6854794e60dace3"
       },
       "links": [
         {
@@ -299,10 +307,10 @@
         }
       ],
       "media": [],
-      "submittedAt": "2026-11-17T00:00:00.000Z",
-      "reviewedAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-11-17T00:00:00.000Z",
-      "publishedAt": "2026-11-17T00:00:00.000Z"
+      "submittedAt": "2026-12-18T21:43:19Z",
+      "reviewedAt": "2026-12-18T21:43:19Z",
+      "updatedAt": "2026-12-18T21:43:19Z",
+      "publishedAt": "2026-12-18T21:43:19Z"
     },
     {
       "id": "amble/amble-organization",
@@ -317,12 +325,17 @@
         "name": "Amble"
       },
       "repository": {
-        "url": "https://github.com/AmbleCode/amble-organization"
+        "url": "https://github.com/AmbleCode/amble-organization",
+        "commit": "cbd4fa4d0fc0cbc9e83f59bd3e9a527602cacd71"
       },
       "artifact": {
         "kind": "release",
-        "version": "0.1.0-preview.1",
-        "tag": "amble-organization-v0.1.0-preview.1"
+        "repository": "https://github.com/AmbleCode/amble-organization",
+        "version": "0.1.0-preview.2",
+        "tag": "v0.1.0-preview.2",
+        "asset": "amble-organization-0.1.0-preview.2.zip",
+        "checksums": "SHA256SUMS-amble-organization.txt",
+        "sha256": "4fb3301fdbfb1c33bef946c083b214b3a3e05f7d96030a80f37bac85cf581222"
       },
       "links": [
         {
@@ -331,10 +344,10 @@
         }
       ],
       "media": [],
-      "submittedAt": "2026-11-17T00:00:00.000Z",
-      "reviewedAt": "2026-11-17T00:00:00.000Z",
-      "updatedAt": "2026-11-17T00:00:00.000Z",
-      "publishedAt": "2026-11-17T00:00:00.000Z"
+      "submittedAt": "2026-12-18T21:46:54Z",
+      "reviewedAt": "2026-12-18T21:46:54Z",
+      "updatedAt": "2026-12-18T21:46:54Z",
+      "publishedAt": "2026-12-18T21:46:54Z"
     }
   ],
   "generatedAt": "2026-11-17T00:00:00.000Z"
