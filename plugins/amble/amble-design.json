@@ -12,16 +12,16 @@
   },
   "repository": {
     "url": "https://github.com/AmbleCode/amble-design",
-    "commit": "7c66f5c022572a755c8d06cb2675ccd5b425efa5"
+    "commit": "4637fe891220090f5f2d951665c9acde0702eddc"
   },
   "artifact": {
     "kind": "release",
     "repository": "https://github.com/AmbleCode/amble-design",
-    "version": "0.2.0",
-    "tag": "v0.2.0",
-    "asset": "amble-design-0.2.0.zip",
+    "version": "0.2.1",
+    "tag": "v0.2.1",
+    "asset": "amble-design-0.2.1.zip",
     "checksums": "SHA256SUMS-amble-design.txt",
-    "sha256": "d03d3ed7b0be834cdcdfd396cf5dd7b0d531a14aad88ca23cb1684427ac472fc"
+    "sha256": "4da8c98d824ceabddb8c02ea434bf99e07c04f4d37e202898772ba5c10902a7f"
   },
   "links": [
     {
@@ -30,9 +30,9 @@
     }
   ],
   "media": [],
-  "submittedAt": "2026-12-18T21:44:58Z",
-  "reviewedAt": "2026-12-18T21:44:58Z",
-  "updatedAt": "2026-12-18T21:44:58Z",
-  "publishedAt": "2026-12-18T21:44:58Z",
-  "readme": "# Amble Design\n\nTurn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.2.0\n\n## Requirements\n\n- Requires foundation >=0.11.2 and Amble >=0.1.9 <0.3.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools.\n- Owner access to the selected host is required to install, enable and use it. The sandboxed live preview runs in Amble desktop or a browser; phones show an availability state instead.\n\nInstalls from https://github.com/AmbleCode/amble-design/releases/tag/v0.2.0; Amble verifies the published SHA-256 and the reviewed registry pin before it installs."
+  "submittedAt": "2026-12-19T04:54:42Z",
+  "reviewedAt": "2026-12-19T04:54:42Z",
+  "updatedAt": "2026-12-19T04:54:42Z",
+  "publishedAt": "2026-12-19T04:54:42Z",
+  "readme": "# Amble Design\n\nTurn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts.\n\n- **Author:** Amble\n- **License:** Apache-2.0\n- **Version:** 0.2.1\n\n## Requirements\n\n- Requires foundation >=0.11.2 and Amble >=0.1.9 <0.3.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools.\n- Owner access to the selected host is required to install, enable and use it. The sandboxed live preview runs in Amble desktop or a browser; phones show an availability state instead.\n\nInstalls from https://github.com/AmbleCode/amble-design/releases/tag/v0.2.1; Amble verifies the published SHA-256 and the reviewed registry pin before it installs."
 }

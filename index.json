@@ -215,16 +215,16 @@
       },
       "repository": {
         "url": "https://github.com/AmbleCode/amble-design",
-        "commit": "7c66f5c022572a755c8d06cb2675ccd5b425efa5"
+        "commit": "4637fe891220090f5f2d951665c9acde0702eddc"
       },
       "artifact": {
         "kind": "release",
         "repository": "https://github.com/AmbleCode/amble-design",
-        "version": "0.2.0",
-        "tag": "v0.2.0",
-        "asset": "amble-design-0.2.0.zip",
+        "version": "0.2.1",
+        "tag": "v0.2.1",
+        "asset": "amble-design-0.2.1.zip",
         "checksums": "SHA256SUMS-amble-design.txt",
-        "sha256": "d03d3ed7b0be834cdcdfd396cf5dd7b0d531a14aad88ca23cb1684427ac472fc"
+        "sha256": "4da8c98d824ceabddb8c02ea434bf99e07c04f4d37e202898772ba5c10902a7f"
       },
       "links": [
         {
@@ -233,10 +233,10 @@
         }
       ],
       "media": [],
-      "submittedAt": "2026-12-18T21:44:58Z",
-      "reviewedAt": "2026-12-18T21:44:58Z",
-      "updatedAt": "2026-12-18T21:44:58Z",
-      "publishedAt": "2026-12-18T21:44:58Z"
+      "submittedAt": "2026-12-19T04:54:42Z",
+      "reviewedAt": "2026-12-19T04:54:42Z",
+      "updatedAt": "2026-12-19T04:54:42Z",
+      "publishedAt": "2026-12-19T04:54:42Z"
     },
     {
       "id": "amble/amble-notebooks",
