@@ -171,9 +171,9 @@
     "id": "research-marimo",
     "category": "plugin",
     "name": "marimo Notebooks",
-    "version": "0.1.2",
+    "version": "0.1.4",
     "directory": "plugin-examples/research-marimo",
-    "releaseTag": "v0.1.2",
+    "releaseTag": "v0.1.4",
     "license": "Apache-2.0",
     "summary": "Find reactive Python notebooks and open the marimo editor on the host desktop.",
     "overview": [
@@ -191,7 +191,7 @@
     "status": "source",
     "reason": "The package download is published; installed Amble acceptance is pending. The editor is limited to the same computer's desktop.",
     "requirements": [
-      "Requires foundation >=0.11.2 <0.12.0, the public workspace-files API and Owner access.",
+      "Requires foundation >=0.11.2 <1.0.0, the public workspace-files API and Owner access.",
       "Install a compatible Python and marimo on the host yourself. The plugin neither installs them nor changes PATH. Paired phones can control notebooks but cannot open this editor."
     ],
     "setup": [
