@@ -9,7 +9,7 @@ Security tab, or by email to support@lyrestudio.net. Include the affected entry,
 and the impact you expect.
 
 In scope: a listing that points at the wrong release, tag or source, a pin that could install
-something other than the reviewed package, and the build script. Problems inside a plugin belong
+something other than the reviewed package, and the registry scripts and workflows. Problems inside a plugin belong
 to that plugin's repository or the Amble repository; send them to the same address if you are
 unsure.
 

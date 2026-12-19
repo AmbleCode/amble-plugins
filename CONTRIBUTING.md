@@ -2,6 +2,18 @@
 
 The Amble team maintains this list and reviews every entry before it is listed.
 
+## Community plugins
+
+Use the [submission form](https://github.com/AmbleCode/amble-plugins/issues/new?template=submit-plugin.yml).
+No pull request is needed. Reviewers follow [REVIEW.md](REVIEW.md). To ask for a plugin instead, use
+the [request form](https://github.com/AmbleCode/amble-plugins/issues/new?template=request-plugin.yml).
+
+## Changing the registry
+
+Run `node --test "scripts/*.test.mjs"` and `node scripts/validate.mjs` before you open a pull request.
+
+## Amble's own plugins
+
 - Edit `addons.json`, `sources.json` or `categories.json`, then run `node scripts/build.mjs` and
   commit the regenerated files. `node scripts/build.mjs --check` must pass.
 - A new entry needs a published, checksummed release on
