@@ -95,14 +95,14 @@
   "craft-anything": {
     "repository": "https://github.com/AmbleCode/amble-craft-anything",
     "release": {
-      "version": "0.1.1",
-      "tag": "v0.1.1",
-      "asset": "craft-anything-0.1.1.zip",
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "asset": "craft-anything-0.1.2.zip",
       "checksums": "SHA256SUMS-craft-anything.txt",
-      "sha256": "4f0e0a01ef61a641107e1fae9e776c29d7566d84c0f2430ae6854794e60dace3",
-      "bytes": 72002,
-      "commit": "b54fcff6609eee4df55d5409427c6284bf5f98f3",
-      "publishedAt": "2026-12-18T21:43:19Z"
+      "sha256": "24e07d0f4837b03d5f3a864ed60576b9b1d1bbebdd96966cc77ac9af8e248145",
+      "bytes": 31160,
+      "commit": "9f4c77fdab2fc29bb067b4943ebd2274e4a95215",
+      "publishedAt": "2026-12-22T08:18:54Z"
     }
   },
   "amble-organization": {
