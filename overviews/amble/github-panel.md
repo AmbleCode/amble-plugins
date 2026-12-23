@@ -9,3 +9,11 @@ Requires Amble 0.2.0 or later below 1.0.0, or the specific 0.2.0-test prerelease
 ## Data access and limits
 
 Git and GitHub operations keep their existing owners and approvals; this plugin adds no separate access, credential, data or permission of its own. The plugin package stores no records and reads no project files; the GitHub panel uses Amble's existing Git, GitHub and permission owners. Existing behaviour is unchanged. Plugins run as trusted, unsandboxed code with the host user's access.
+
+## Agent tools
+
+This plugin exposes no agent tool calls of its own. The GitHub panel and its Git tools use Amble's existing host tools and approvals.
+
+## Credits
+
+Built by Amble. The icon is derived from the [Lucide](https://github.com/lucide-icons/lucide) icon set (ISC licence).

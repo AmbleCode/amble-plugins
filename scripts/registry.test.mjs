@@ -96,6 +96,7 @@ test("download totals count package ZIPs in published releases", () => {
 
 test("listed plugins publish overviews, icons, media and download counts", () => {
   const index = JSON.parse(readFileSync(join(root, "index.json"), "utf8"));
+  const addons = JSON.parse(readFileSync(join(root, "addons.json"), "utf8"));
   const downloads = JSON.parse(readFileSync(join(root, "downloads.json"), "utf8"));
   for (const listing of index.plugins) {
     if (!listing.id.startsWith("amble/")) continue;
@@ -121,6 +122,28 @@ test("listed plugins publish overviews, icons, media and download counts", () =>
     assert.equal(detail.readme, readFileSync(join(root, "overviews", `${listing.id}.md`), "utf8").trim());
     assert.match(detail.readme, /## Setup and settings/u);
     assert.match(detail.readme, /## Data access and limits/u);
+    assert.match(detail.readme, /## Agent tools/u);
+    if (
+      [
+        "amble-design",
+        "video-editor",
+        "terminal-appearance",
+        "github-panel",
+        "vscodium-ide",
+        "amble-notebooks",
+        "craft-anything",
+        "research-marimo",
+      ].includes(listing.id.slice("amble/".length))
+    ) {
+      assert.match(detail.readme, /## Credits/u, `${listing.id} needs upstream credits`);
+    }
+    const addon = addons.find((entry) => `amble/${entry.id}` === listing.id);
+    for (const operation of addon?.agentOperations ?? []) {
+      assert.ok(
+        detail.readme.includes(`\`${operation.method}\``),
+        `${listing.id} overview is missing agent tool ${operation.method}`,
+      );
+    }
   }
 });
 

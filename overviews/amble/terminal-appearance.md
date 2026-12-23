@@ -9,3 +9,11 @@ Requires Amble 0.1.8-test or later below 0.3.0, including the specific 0.2.0-tes
 ## Data access and limits
 
 This plugin contains only a client entry. It starts no server process, terminal, listener or filesystem search, and makes no network requests. Its settings apply to the device showing the page, even when the plugin is installed on another computer. Reading a Ghostty configuration happens only from text you paste or a file you select, bounded to 64 KiB; unsupported settings are reported without their values. Disabling or removing the extension preserves the saved appearance values and running terminals. Default terminal rendering continues to follow the theme and code font when no overrides are saved. Plugins run trusted, unsandboxed code with the host user's access.
+
+## Agent tools
+
+This plugin exposes no agent tool calls. It is a client-only appearance panel for the device showing it.
+
+## Credits
+
+Includes material adapted from [SilentHacks/paseo-plus](https://github.com/SilentHacks/paseo-plus) by Silent Hacks under Apache-2.0: the Ghostty import and appearance preview. Amble added bounded, reviewed imports, strict colour and font validation, device-local persistence, searchable font selectors and cross-platform rendering.
