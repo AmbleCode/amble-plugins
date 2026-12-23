@@ -87,17 +87,21 @@
         "checksums": "SHA256SUMS-amble-teams.txt",
         "sha256": "babc45f6a88e64a07dba2a68f6b24d5b69231696d9df0be290d030855aaf76fe"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-teams/a24d972229964b7cfab534fe156e36c535a8bdee/assets/icon.png",
       "links": [
         {
           "label": "Source",
           "url": "https://github.com/AmbleCode/amble-teams"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-teams/a24d972229964b7cfab534fe156e36c535a8bdee/assets/demo/panel.png"
+      ],
       "submittedAt": "2026-12-19T07:41:55Z",
       "reviewedAt": "2026-12-19T07:41:55Z",
       "updatedAt": "2026-12-19T07:41:55Z",
-      "publishedAt": "2026-12-19T07:41:55Z"
+      "publishedAt": "2026-12-19T07:41:55Z",
+      "installs": 45
     },
     {
       "id": "amble/terminal-appearance",
@@ -124,17 +128,21 @@
         "checksums": "SHA256SUMS-terminal-appearance.txt",
         "sha256": "d55f587d3c6e87dedb82a1c7602fb25397cd39d4caac5bd1a18c80ca5a16c7b0"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-terminal-appearance/560cbc21389fc7330e7e288f243740097ca2324f/assets/icon.png",
       "links": [
         {
           "label": "Source",
           "url": "https://github.com/AmbleCode/amble-terminal-appearance"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-terminal-appearance/560cbc21389fc7330e7e288f243740097ca2324f/assets/demo/panel.png"
+      ],
       "submittedAt": "2026-12-18T21:31:39Z",
       "reviewedAt": "2026-12-18T21:31:39Z",
       "updatedAt": "2026-12-18T21:31:39Z",
-      "publishedAt": "2026-12-18T21:31:39Z"
+      "publishedAt": "2026-12-18T21:31:39Z",
+      "installs": 46
     },
     {
       "id": "amble/github-panel",
@@ -161,6 +169,7 @@
         "checksums": "SHA256SUMS-github-panel.txt",
         "sha256": "7e8de0321c5edffd89e03193e2d4afa7dcbdc8421209aa2116a60d015781cde0"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-github-panel/f1c9c44eb200b9d46109aba89999eae6a7464b22/assets/icon.png",
       "links": [
         {
           "label": "Source",
@@ -171,7 +180,8 @@
       "submittedAt": "2026-12-18T21:35:52Z",
       "reviewedAt": "2026-12-18T21:35:52Z",
       "updatedAt": "2026-12-18T21:35:52Z",
-      "publishedAt": "2026-12-18T21:35:52Z"
+      "publishedAt": "2026-12-18T21:35:52Z",
+      "installs": 45
     },
     {
       "id": "amble/vscodium-ide",
@@ -198,6 +208,7 @@
         "checksums": "SHA256SUMS-vscodium-ide.txt",
         "sha256": "3bd66df0e4a9fcb04122f8695dc0f891aad31733279a6ff087a7991338f5704d"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-vscodium-ide/2343858be11409e5344619ce30c0fa6013019e03/assets/icon.png",
       "links": [
         {
           "label": "Source",
@@ -208,7 +219,8 @@
       "submittedAt": "2026-12-18T22:47:00Z",
       "reviewedAt": "2026-12-18T22:47:00Z",
       "updatedAt": "2026-12-18T22:47:00Z",
-      "publishedAt": "2026-12-18T22:47:00Z"
+      "publishedAt": "2026-12-18T22:47:00Z",
+      "installs": 46
     },
     {
       "id": "amble/research-marimo",
@@ -235,6 +247,7 @@
         "checksums": "SHA256SUMS-research-marimo.txt",
         "sha256": "ab5aeeca3bf5a97181caa47a68e28a0375f0d0a7ed796be91272042096ad4e19"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-research-marimo/3229a17ff0bdbeb36c1c7c743ab514fb5ec75f0e/assets/icon.png",
       "links": [
         {
           "label": "Source",
@@ -245,7 +258,8 @@
       "submittedAt": "2026-12-19T01:21:05Z",
       "reviewedAt": "2026-12-19T01:21:05Z",
       "updatedAt": "2026-12-19T01:21:05Z",
-      "publishedAt": "2026-12-19T01:21:05Z"
+      "publishedAt": "2026-12-19T01:21:05Z",
+      "installs": 50
     },
     {
       "id": "amble/video-editor",
@@ -272,17 +286,21 @@
         "checksums": "SHA256SUMS-video-editor.txt",
         "sha256": "fe6356dd6fa3b6c9985b88c106110b80cf3d8a0f9f29d208aaa228eed2224549"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-video-editor/5c1f372be96b1ecfdbad25a52360d0ab51f713c2/assets/icon.png",
       "links": [
         {
           "label": "Source",
           "url": "https://github.com/AmbleCode/amble-video-editor"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-video-editor/5c1f372be96b1ecfdbad25a52360d0ab51f713c2/assets/demo/panel.png"
+      ],
       "submittedAt": "2026-12-19T06:03:37Z",
       "reviewedAt": "2026-12-19T06:03:37Z",
       "updatedAt": "2026-12-19T06:03:37Z",
-      "publishedAt": "2026-12-19T06:03:37Z"
+      "publishedAt": "2026-12-19T06:03:37Z",
+      "installs": 78
     },
     {
       "id": "amble/amble-design",
@@ -309,17 +327,21 @@
         "checksums": "SHA256SUMS-amble-design.txt",
         "sha256": "4da8c98d824ceabddb8c02ea434bf99e07c04f4d37e202898772ba5c10902a7f"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-design/4637fe891220090f5f2d951665c9acde0702eddc/assets/icon.png",
       "links": [
         {
           "label": "Source",
           "url": "https://github.com/AmbleCode/amble-design"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-design/4637fe891220090f5f2d951665c9acde0702eddc/assets/demo/panel.png"
+      ],
       "submittedAt": "2026-12-19T04:54:42Z",
       "reviewedAt": "2026-12-19T04:54:42Z",
       "updatedAt": "2026-12-19T04:54:42Z",
-      "publishedAt": "2026-12-19T04:54:42Z"
+      "publishedAt": "2026-12-19T04:54:42Z",
+      "installs": 77
     },
     {
       "id": "amble/amble-notebooks",
@@ -346,6 +368,7 @@
         "checksums": "SHA256SUMS-amble-notebooks.txt",
         "sha256": "201fc65380b1f111ed15afbf4f56cd25e9604120c75b8bf80f23dc6555bdbb2a"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-notebooks/9fc5f0946d2b8abc8e779074317497aa07d4dcb1/assets/icon.png",
       "links": [
         {
           "label": "Source",
@@ -356,7 +379,8 @@
       "submittedAt": "2026-12-18T21:39:32Z",
       "reviewedAt": "2026-12-18T21:39:32Z",
       "updatedAt": "2026-12-18T21:39:32Z",
-      "publishedAt": "2026-12-18T21:39:32Z"
+      "publishedAt": "2026-12-18T21:39:32Z",
+      "installs": 45
     },
     {
       "id": "amble/craft-anything",
@@ -383,6 +407,7 @@
         "checksums": "SHA256SUMS-craft-anything.txt",
         "sha256": "4f0e0a01ef61a641107e1fae9e776c29d7566d84c0f2430ae6854794e60dace3"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-craft-anything/b54fcff6609eee4df55d5409427c6284bf5f98f3/assets/icon.png",
       "links": [
         {
           "label": "Source",
@@ -393,7 +418,8 @@
       "submittedAt": "2026-12-18T21:43:19Z",
       "reviewedAt": "2026-12-18T21:43:19Z",
       "updatedAt": "2026-12-18T21:43:19Z",
-      "publishedAt": "2026-12-18T21:43:19Z"
+      "publishedAt": "2026-12-18T21:43:19Z",
+      "installs": 48
     },
     {
       "id": "amble/amble-organization",
@@ -420,6 +446,7 @@
         "checksums": "SHA256SUMS-amble-organization.txt",
         "sha256": "4fb3301fdbfb1c33bef946c083b214b3a3e05f7d96030a80f37bac85cf581222"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-organization/cbd4fa4d0fc0cbc9e83f59bd3e9a527602cacd71/assets/icon.png",
       "links": [
         {
           "label": "Source",
@@ -430,7 +457,8 @@
       "submittedAt": "2026-12-18T21:46:54Z",
       "reviewedAt": "2026-12-18T21:46:54Z",
       "updatedAt": "2026-12-18T21:46:54Z",
-      "publishedAt": "2026-12-18T21:46:54Z"
+      "publishedAt": "2026-12-18T21:46:54Z",
+      "installs": 45
     }
   ],
   "generatedAt": "2026-11-17T00:00:00.000Z"

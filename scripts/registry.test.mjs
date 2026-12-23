@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { recordProblems } from "./lib/records.mjs";
+import { buildDownloads, downloadTotal } from "./downloads.mjs";
 import { AuthorError, parseSource, parseSubmissionIssue } from "./lib/source.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -60,7 +61,7 @@ const record = {
 test("a community record is published beside Amble's plugins without changing their pins", () => {
   const copy = mkdtempSync(join(tmpdir(), "registry-"));
   try {
-    for (const name of ["addons.json", "sources.json", "categories.json", "index.json", "plugins", "scripts"])
+    for (const name of ["addons.json", "sources.json", "categories.json", "downloads.json", "index.json", "overviews", "plugins", "scripts"])
       cpSync(join(root, name), join(copy, name), { recursive: true });
     const before = JSON.parse(readFileSync(join(copy, "index.json"), "utf8"));
     mkdirSync(join(copy, "community/acme"), { recursive: true });
@@ -74,6 +75,40 @@ test("a community record is published beside Amble's plugins without changing th
     assert.match(readFileSync(join(copy, "plugins/acme/review.json"), "utf8"), /# Review/u);
   } finally {
     rmSync(copy, { recursive: true, force: true });
+  }
+});
+
+test("download totals count package ZIPs in published releases", () => {
+  const releases = [
+    { assets: [{ name: "plugin-1.0.0.zip", download_count: 5 }, { name: "SHA256SUMS-plugin.txt", download_count: 9 }] },
+    { draft: true, assets: [{ name: "plugin-0.9.0.zip", download_count: 100 }] },
+    { assets: [{ name: "plugin-0.9.0.zip", download_count: 7 }] },
+  ];
+  assert.equal(downloadTotal(releases), 12);
+  assert.deepEqual(
+    buildDownloads(
+      { plugin: { repository: "https://github.com/AmbleCode/plugin", release: {} } },
+      { plugin: releases },
+    ),
+    { "amble/plugin": 12 },
+  );
+});
+
+test("listed plugins publish overviews, icons, media and download counts", () => {
+  const index = JSON.parse(readFileSync(join(root, "index.json"), "utf8"));
+  const downloads = JSON.parse(readFileSync(join(root, "downloads.json"), "utf8"));
+  for (const listing of index.plugins) {
+    if (!listing.id.startsWith("amble/")) continue;
+    const detail = JSON.parse(readFileSync(join(root, "plugins", `${listing.id}.json`), "utf8"));
+    assert.match(
+      listing.icon,
+      /^https:\/\/raw\.githubusercontent\.com\/AmbleCode\/[^/]+\/[0-9a-f]{40}\/assets\/icon\.png$/u,
+    );
+    assert.ok(Array.isArray(listing.media));
+    assert.equal(listing.installs, downloads[listing.id]);
+    assert.equal(detail.readme, readFileSync(join(root, "overviews", `${listing.id}.md`), "utf8").trim());
+    assert.match(detail.readme, /## Setup and settings/u);
+    assert.match(detail.readme, /## Data access and limits/u);
   }
 });
 

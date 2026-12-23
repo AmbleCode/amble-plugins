@@ -61,17 +61,22 @@ computer.
 | File | What it is |
 | --- | --- |
 | `addons.json` | The add-on catalogue text: summary, overview, data access, credits, requirements, setup steps, agent operations and demo for each plugin. Edit this file. |
-| `sources.json` | Source repository, featured flag and the exact published release pin for each plugin. |
+| `sources.json` | Source repository, icon and media paths relative to the repository, featured flag and the exact published release pin for each plugin. |
+| `overviews/<owner>/<slug>.md` | Published overview for a plugin, used instead of the generated text when present. Amble's own plugins keep their page overviews under `overviews/amble/`. |
 | `categories.json` | Gallery categories. |
 | `community/<owner>/<slug>.json` | Reviewed community records, each with an optional `<slug>.md` overview. |
 | `submissions/<issue>.json` | A submission waiting for review. Never published. |
+| `downloads.json` | Package download totals per plugin, published as the listing's `installs` count. Refresh with `scripts/downloads.mjs`. |
 | `index.json` | Generated directory document: every listable plugin, in the plugin registry protocol v1 format. |
 | `plugins/<owner>/<slug>.json` | Generated detail document for one plugin, with its overview. |
 | `scripts/build.mjs` | Regenerates `index.json` and `plugins/` from the files above. |
-| `scripts/add.mjs`, `submit.mjs`, `validate.mjs`, `bump.mjs` | Review pin, issue intake, record checks and npm update proposals. |
+| `scripts/add.mjs`, `submit.mjs`, `validate.mjs`, `bump.mjs`, `downloads.mjs` | Review pin, issue intake, record checks, npm update proposals and download count refresh. |
 
-Run `node scripts/build.mjs` after you change `addons.json`, `sources.json` or `categories.json`,
-and `node scripts/build.mjs --check` to confirm the generated files are current.
+Run `node scripts/build.mjs` after you change `addons.json`, `sources.json`, `categories.json`,
+`overviews/` or `downloads.json`, and `node scripts/build.mjs --check` to confirm the generated
+files are current. Run `node scripts/downloads.mjs` to refresh `downloads.json` from the plugins'
+GitHub releases; the Downloads workflow does this daily and opens a pull request when counts
+change.
 
 ## Format
 
@@ -101,6 +106,12 @@ and then installs it. Clients that only know the `npm` and `git` kinds can still
 but cannot install them.
 
 Community entries use the protocol's `npm` and `git` artifact kinds.
+
+For Amble's own plugins, each `sources.json` entry names the `icon` and optional `media` files in
+the plugin's repository. The build pins those files to the release commit and publishes them as the
+listing's `icon` and `media` URLs, so the gallery shows the plugin's icon and demo images. A plugin
+with an `overviews/<owner>/<slug>.md` file publishes that Markdown as the overview on its page; a
+plugin without one gets an overview generated from `addons.json`.
 
 Amble's own entries are listed when they are MIT, Apache-2.0, BSD or ISC and have a published release
 tag; one whose status is `held` is left out. Amble's gallery shows community plugins that are MIT,
