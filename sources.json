@@ -153,25 +153,6 @@
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/projects.png"
     ]
   },
-  "amble-organization": {
-    "repository": "https://github.com/AmbleCode/amble-organization",
-    "icon": "assets/icon.png",
-    "release": {
-      "version": "0.1.0-preview.2",
-      "tag": "v0.1.0-preview.2",
-      "asset": "amble-organization-0.1.0-preview.2.zip",
-      "checksums": "SHA256SUMS-amble-organization.txt",
-      "sha256": "4fb3301fdbfb1c33bef946c083b214b3a3e05f7d96030a80f37bac85cf581222",
-      "bytes": 80593,
-      "commit": "cbd4fa4d0fc0cbc9e83f59bd3e9a527602cacd71",
-      "publishedAt": "2026-12-18T21:46:54Z"
-    },
-    "media": [
-      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/org-chart.png",
-      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/goals-budget.png",
-      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/org-chart-light.png"
-    ]
-  },
   "research-marimo": {
     "repository": "https://github.com/AmbleCode/amble-research-marimo",
     "icon": "assets/icon.png",
