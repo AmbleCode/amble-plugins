@@ -653,25 +653,25 @@
     "releaseTag": "v0.1.1",
     "summary": "Study how a website, app or game works with real inspection tools, then have your connected agent build your own version.",
     "overview": [
-      "Study how a website, app or game works with real inspection tools, then have the agent you already connected build your own version. Pick an agent, a kind, a target and a request; the panel starts a conversation with a Study, Build, Check, Ready prompt.",
-      "The agent you pick is the builder. Craft Anything's own builder and desktop app are not used."
+      "Study how a website, app or game works with real inspection tools, then have your Amble agent build your own version. The native Amble panel covers Home and pinned builds, Make, the project page with Study, Build, Check and Ready stages, approval cards and questions, Game files, Settings and an inspection workbench.",
+      "The Amble agent you pick is the builder. Craft Anything's upstream interface is embedded, but its own builder, AI settings and desktop app are not used."
     ],
     "dataAccess": [
-      "Nothing is downloaded until you press Install. The plugin then downloads the pinned Craft Anything release for this computer, checks its SHA-256 and unpacks it into the plugin's data folder. A craft-anything-cli already on your PATH is used when nothing is installed.",
-      "Clean room is the default and tools that run code or change a device stay off until you allow them. Clean room limits what the tools offer; it is not an operating-system sandbox, and the agent still acts with its own permissions. Use it only on software you own or may examine."
+      "The add-on downloads the pinned Craft Anything panel program for this computer only when you press Download and install, checks the archive's SHA-256 and unpacks it into the plugin's data folder. Projects and saved game files live inside the workspace; previews serve only on loopback.",
+      "Clean room is the default and Deep mode is explicit. Game files needs Deep mode and a confirmation once per game folder. Tools that run code or change a device stay off until you allow them; Clean room limits what the tools offer and is not an operating-system sandbox."
     ],
     "credits": [
-      "Wraps Craft Anything (storytold/craft-anything, Copyright (c) 2026 ArtCraft Team and the Craft Anything contributors; MIT or Apache-2.0). This add-on contains no Craft Anything code: it downloads an unmodified release on request. The ArtCraft name and logos are trademarks of the ArtCraft Team."
+      "Embeds Craft Anything (storytold/craft-anything, Copyright (c) 2026 ArtCraft Team and the Craft Anything contributors; MIT OR Apache-2.0) at pinned commit aa1e775e20ccd618ba176ff62dddbe74534615c4, with its own AI settings and first-run AI setup removed. The ArtCraft name and logos are trademarks of the ArtCraft Team and are not shown in Amble."
     ],
-    "reason": "Download published as the stable craft-anything-v0.1.0 release with a ZIP and checksum (SHA-256 b427747f9f37305d928f1c4d858e4ea5423fc18278b92be6129dc9a081f259ed). The add-on wraps Craft Anything (MIT OR Apache-2.0); its own installer downloads a pinned release only after you press Install. Installed-host and panel acceptance are pending.",
+    "reason": "Stable release with the native Amble panel, approval cards, game files, pins, pictures, preview/play and settings; content updates and listing images describe version 0.2.9.",
     "requirements": [
       "Requires foundation >=0.11.2 and a host advertising Amble extension tools.",
-      "Owner access to the selected host is required. The add-on downloads the pinned Craft Anything release for this computer and checks its SHA-256 only when you press Install."
+      "Owner access to the selected host is required. The add-on downloads the pinned Craft Anything panel for this computer and checks its SHA-256 only when you press Download and install."
     ],
     "setup": [
       "Choose Install from this entry, or verify the ZIP's SHA-256 against the release's SHA256SUMS and install the extracted folder through Settings > Plugins. Review the source first: plugins run trusted code.",
-      "Enable it, open its panel and press Install to fetch the Craft Anything runtime. Nothing is downloaded before that.",
-      "The agent you pick is the builder. Machine-acting tools stay off unless you allow them in the panel's settings."
+      "Enable it, open its panel and press Download and install to fetch the Craft Anything runtime. Nothing is downloaded before that.",
+      "Choose a ready Amble agent under Agent. Clean room is the default; Deep mode and tools that run code or change a device stay off until you choose them."
     ]
   }
 ]

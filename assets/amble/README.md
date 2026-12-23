@@ -17,5 +17,5 @@ A set has three images: the main screen first, then two other views or states.
 | GitHub panel | `changes-diff.png`, `history.png`, `changes-diff-light.png` | changed files with a diff, commit history, light-theme diff |
 | VSCodium | `editor.png`, `file-routing.png`, `install-offer.png` | VSCodium tab with a project file, file routing beside Amble Files, install offer when the IDE is absent |
 | Amble Notebooks | `editor.png`, `reading.png`, `search.png` | Markdown editor, reading view with checklist, full-text search |
-| Craft Anything | `welcome.png`, `new-project.png`, `projects.png` | start form, filled request, started projects list |
+| Craft Anything | `home.png`, `project.png`, `workbench.png` | home with projects and pinned builds, project page with approval and question cards, inspection workbench |
 | marimo Notebooks | `running.png`, `found.png`, `running-light.png` | notebook server running, notebook found, light-theme running |

@@ -148,9 +148,9 @@
       "publishedAt": "2026-12-18T21:43:19Z"
     },
     "media": [
-      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/welcome.png",
-      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/new-project.png",
-      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/projects.png"
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/home.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/project.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/workbench.png"
     ]
   },
   "research-marimo": {
