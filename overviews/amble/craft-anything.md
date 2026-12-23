@@ -9,3 +9,13 @@ Requires foundation 0.11.2 or later and a host that advertises Amble extension t
 ## Data access and limits
 
 The pinned Craft Anything release is unpacked into the plugin's host data directory. The `.cany` project lives in the workspace. The MCP server is offered only to enabled agents, with clean room and the workspace project path passed on each connection. Clean room limits which tools Craft Anything offers; it is not an operating-system sandbox, and the connected agent still acts with its own permissions. Use it only on software you own or may examine. The add-on contains no Craft Anything code and makes no network request beyond the pinned release download you explicitly start. Craft Anything's tools run on the selected computer through the connected agent and its permissions. Plugins run trusted, unsandboxed code with the host user's access.
+
+## Agent tools
+
+With Amble extension tools available to agents, the add-on exposes three operations against the workspace's shared project:
+
+- `get_craft_anything_project` — read the shared project record: session status, evidence, open unknowns and saved investigation memory.
+- `open_craft_anything_target` — open a web address as a visitor in Clean room, or with `mode: "deep"` (only for software the person owns or may examine) open a local file, folder or installed app.
+- `run_craft_anything_tool` — run one inspection engine tool with JSON `params` against the shared project; the default mode follows the project, and Deep mode is explicit.
+
+The add-on's `craft_anything` MCP bridge gives enabled agents the pinned CLI's inspection tools on the same project; it attaches only to agents started from the panel unless Offer to every agent is turned on. Permissions stay in the agent's Amble chat.

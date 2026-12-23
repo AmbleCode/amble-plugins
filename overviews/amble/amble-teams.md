@@ -11,3 +11,7 @@ Requires Amble 0.1.6 or later below 1.0.0, the 0.1.8-test or 0.2.0-test prerelea
 Teams keeps its records locally on the computer doing the work under the host's `plugin-data/amble-teams` directory and reads the status of conversations you link to the team. Closing the panel or disabling or removing the plugin stops Teams dispatch and its interface; host-owned conversations remain in Amble and do not stop automatically. Use Stop before removal to end work first. Records are retained on removal.
 
 A workspace supports up to 20 linked members and 100 retained tasks. People tasks support 20 joined teams, 20 members per team and 100 retained tasks per team. Uncertain sends keep their retry identity and typed input, and Teams never replays them automatically; inspect the conversation before retrying. Recorded answers are saved decisions, not proof of model delivery. Teams does not create agents, grant project access, provide autonomous delegation, coordinate across computers in the background or add a new permission system. People tasks send task data through the account service, which enforces membership and roles. Plugins run as trusted, unsandboxed code with the host user's access.
+
+## Agent tools
+
+This plugin exposes no agent tool calls. Its controls are in the Teams panel and Amble's existing agent and permission interfaces.

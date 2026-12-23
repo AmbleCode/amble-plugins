@@ -4,8 +4,9 @@ These are real captures of each plugin's interface inside Amble, with the synthe
 workspace and offline mock agents. They are not concept art and contain no live account data.
 They come from Amble's plugin release test runs.
 
-Files are 1440x900 PNGs (16:10) for the gallery media strip and featured card. A set has three
-images: the main screen first, then two other views or states.
+Files are 1440x900 PNGs (16:10) for the gallery media strip and featured card. Each image is
+cropped to the plugin interface without the surrounding workspace sidebar or project chrome.
+A set has three images: the main screen first, then two other views or states.
 
 | Plugin | Images | States |
 | --- | --- | --- |

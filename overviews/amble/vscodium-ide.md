@@ -9,3 +9,7 @@ Requires Amble 0.2.0 or later below 1.0.0, or the specific 0.2.0-test prerelease
 ## Data access and limits
 
 The IDE runs on the selected computer through the existing desktop bridge. This plugin adds no separate access, credential, data or permission. It stores no records, and the plugin itself makes no network requests. Plugins run as trusted, unsandboxed code with the host user's access.
+
+## Agent tools
+
+This plugin exposes no agent tool calls of its own. The VSCodium surface runs through Amble's existing desktop bridge.
