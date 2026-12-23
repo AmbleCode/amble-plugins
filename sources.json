@@ -3,7 +3,9 @@
     "repository": "https://github.com/AmbleCode/amble-design",
     "icon": "assets/icon.png",
     "media": [
-      "assets/demo/panel.png"
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/workspace.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/examples.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/export.png"
     ],
     "featured": true,
     "release": {
@@ -21,7 +23,9 @@
     "repository": "https://github.com/AmbleCode/amble-video-editor",
     "icon": "assets/icon.png",
     "media": [
-      "assets/demo/panel.png"
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/desktop-editor.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/desktop-export.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/browser-editor.png"
     ],
     "featured": true,
     "release": {
@@ -39,7 +43,9 @@
     "repository": "https://github.com/AmbleCode/amble-teams",
     "icon": "assets/icon.png",
     "media": [
-      "assets/demo/panel.png"
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-teams/tasks.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-teams/task-detail.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-teams/team-map.png"
     ],
     "release": {
       "version": "0.1.0-preview.6",
@@ -56,7 +62,9 @@
     "repository": "https://github.com/AmbleCode/amble-terminal-appearance",
     "icon": "assets/icon.png",
     "media": [
-      "assets/demo/panel.png"
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/font-settings.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/colors.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/applied-terminal.png"
     ],
     "release": {
       "version": "0.1.0-preview.3",
@@ -81,7 +89,12 @@
       "bytes": 17563,
       "commit": "f1c9c44eb200b9d46109aba89999eae6a7464b22",
       "publishedAt": "2026-12-18T21:35:52Z"
-    }
+    },
+    "media": [
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/changes-diff.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/history.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/changes-diff-light.png"
+    ]
   },
   "vscodium-ide": {
     "repository": "https://github.com/AmbleCode/amble-vscodium-ide",
@@ -95,7 +108,12 @@
       "bytes": 17082,
       "commit": "2343858be11409e5344619ce30c0fa6013019e03",
       "publishedAt": "2026-12-18T22:47:00Z"
-    }
+    },
+    "media": [
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/vscodium-ide/editor.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/vscodium-ide/file-routing.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/vscodium-ide/install-offer.png"
+    ]
   },
   "amble-notebooks": {
     "repository": "https://github.com/AmbleCode/amble-notebooks",
@@ -109,7 +127,12 @@
       "bytes": 198241,
       "commit": "9fc5f0946d2b8abc8e779074317497aa07d4dcb1",
       "publishedAt": "2026-12-18T21:39:32Z"
-    }
+    },
+    "media": [
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/editor.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/reading.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/search.png"
+    ]
   },
   "craft-anything": {
     "repository": "https://github.com/AmbleCode/amble-craft-anything",
@@ -123,7 +146,12 @@
       "bytes": 72002,
       "commit": "b54fcff6609eee4df55d5409427c6284bf5f98f3",
       "publishedAt": "2026-12-18T21:43:19Z"
-    }
+    },
+    "media": [
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/welcome.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/new-project.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/projects.png"
+    ]
   },
   "amble-organization": {
     "repository": "https://github.com/AmbleCode/amble-organization",
@@ -137,7 +165,12 @@
       "bytes": 80593,
       "commit": "cbd4fa4d0fc0cbc9e83f59bd3e9a527602cacd71",
       "publishedAt": "2026-12-18T21:46:54Z"
-    }
+    },
+    "media": [
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/org-chart.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/goals-budget.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/org-chart-light.png"
+    ]
   },
   "research-marimo": {
     "repository": "https://github.com/AmbleCode/amble-research-marimo",
@@ -151,6 +184,11 @@
       "bytes": 652891,
       "commit": "3229a17ff0bdbeb36c1c7c743ab514fb5ec75f0e",
       "publishedAt": "2026-12-19T01:21:05Z"
-    }
+    },
+    "media": [
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/running.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/found.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/running-light.png"
+    ]
   }
 }

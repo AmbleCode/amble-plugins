@@ -30,7 +30,11 @@
       "url": "https://github.com/AmbleCode/amble-research-marimo"
     }
   ],
-  "media": [],
+  "media": [
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/running.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/found.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/running-light.png"
+  ],
   "submittedAt": "2026-12-19T01:21:05Z",
   "reviewedAt": "2026-12-19T01:21:05Z",
   "updatedAt": "2026-12-19T01:21:05Z",

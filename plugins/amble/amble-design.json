@@ -31,7 +31,9 @@
     }
   ],
   "media": [
-    "https://raw.githubusercontent.com/AmbleCode/amble-design/4637fe891220090f5f2d951665c9acde0702eddc/assets/demo/panel.png"
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/workspace.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/examples.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/export.png"
   ],
   "submittedAt": "2026-12-19T04:54:42Z",
   "reviewedAt": "2026-12-19T04:54:42Z",

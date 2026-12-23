@@ -30,7 +30,11 @@
       "url": "https://github.com/AmbleCode/amble-craft-anything"
     }
   ],
-  "media": [],
+  "media": [
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/welcome.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/new-project.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/projects.png"
+  ],
   "submittedAt": "2026-12-18T21:43:19Z",
   "reviewedAt": "2026-12-18T21:43:19Z",
   "updatedAt": "2026-12-18T21:43:19Z",

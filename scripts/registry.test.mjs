@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -105,6 +105,18 @@ test("listed plugins publish overviews, icons, media and download counts", () =>
       /^https:\/\/raw\.githubusercontent\.com\/AmbleCode\/[^/]+\/[0-9a-f]{40}\/assets\/icon\.png$/u,
     );
     assert.ok(Array.isArray(listing.media));
+    assert.equal(listing.media.length, 3, `${listing.id} should have 3 listing images`);
+    for (const url of listing.media) {
+      assert.match(url, /^https:\/\//u);
+      const local = /^https:\/\/raw\.githubusercontent\.com\/AmbleCode\/amble-plugins\/main\/(.+)$/u.exec(url);
+      if (!local) continue;
+      const file = join(root, local[1]);
+      assert.ok(existsSync(file), `missing listing image ${local[1]}`);
+      const png = readFileSync(file);
+      assert.equal(png.toString("ascii", 1, 4), "PNG", `${local[1]} is not a PNG`);
+      assert.equal(png.readUInt32BE(16), 1440, `${local[1]} width`);
+      assert.equal(png.readUInt32BE(20), 900, `${local[1]} height`);
+    }
     assert.equal(listing.installs, downloads[listing.id]);
     assert.equal(detail.readme, readFileSync(join(root, "overviews", `${listing.id}.md`), "utf8").trim());
     assert.match(detail.readme, /## Setup and settings/u);

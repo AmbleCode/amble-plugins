@@ -61,7 +61,8 @@ computer.
 | File | What it is |
 | --- | --- |
 | `addons.json` | The add-on catalogue text: summary, overview, data access, credits, requirements, setup steps, agent operations and demo for each plugin. Edit this file. |
-| `sources.json` | Source repository, icon and media paths relative to the repository, featured flag and the exact published release pin for each plugin. |
+| `sources.json` | Source repository, icon path and listing media URLs, featured flag and the exact published release pin for each plugin. |
+| `assets/amble/<id>/*.png` | Listing screenshots for each plugin, served from this repository. They are real captures of the plugin interface with synthetic demo data. |
 | `overviews/<owner>/<slug>.md` | Published overview for a plugin, used instead of the generated text when present. Amble's own plugins keep their page overviews under `overviews/amble/`. |
 | `categories.json` | Gallery categories. |
 | `community/<owner>/<slug>.json` | Reviewed community records, each with an optional `<slug>.md` overview. |
@@ -107,11 +108,13 @@ but cannot install them.
 
 Community entries use the protocol's `npm` and `git` artifact kinds.
 
-For Amble's own plugins, each `sources.json` entry names the `icon` and optional `media` files in
-the plugin's repository. The build pins those files to the release commit and publishes them as the
-listing's `icon` and `media` URLs, so the gallery shows the plugin's icon and demo images. A plugin
-with an `overviews/<owner>/<slug>.md` file publishes that Markdown as the overview on its page; a
-plugin without one gets an overview generated from `addons.json`.
+For Amble's own plugins, each `sources.json` entry names the `icon` file in the plugin's repository
+and the `media` URLs. The build pins the icon to the release commit. A `media` entry may be a path
+relative to the plugin repository, which is pinned to the release commit, or an HTTPS URL such as
+the listing screenshots in `assets/amble/<id>/`. The gallery shows the plugin's icon and these
+screenshots as its demo images. A plugin with an `overviews/<owner>/<slug>.md` file publishes that
+Markdown as the overview on its page; a plugin without one gets an overview generated from
+`addons.json`.
 
 Amble's own entries are listed when they are MIT, Apache-2.0, BSD or ISC and have a published release
 tag; one whose status is `held` is left out. Amble's gallery shows community plugins that are MIT,
