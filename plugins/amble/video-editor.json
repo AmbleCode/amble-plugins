@@ -31,7 +31,9 @@
     }
   ],
   "media": [
-    "https://raw.githubusercontent.com/AmbleCode/amble-video-editor/5c1f372be96b1ecfdbad25a52360d0ab51f713c2/assets/demo/panel.png"
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/desktop-editor.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/desktop-export.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/browser-editor.png"
   ],
   "submittedAt": "2026-12-19T06:03:37Z",
   "reviewedAt": "2026-12-19T06:03:37Z",

@@ -30,7 +30,11 @@
       "url": "https://github.com/AmbleCode/amble-organization"
     }
   ],
-  "media": [],
+  "media": [
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/org-chart.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/goals-budget.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/org-chart-light.png"
+  ],
   "submittedAt": "2026-12-18T21:46:54Z",
   "reviewedAt": "2026-12-18T21:46:54Z",
   "updatedAt": "2026-12-18T21:46:54Z",

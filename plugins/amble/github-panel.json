@@ -30,7 +30,11 @@
       "url": "https://github.com/AmbleCode/amble-github-panel"
     }
   ],
-  "media": [],
+  "media": [
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/changes-diff.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/history.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/changes-diff-light.png"
+  ],
   "submittedAt": "2026-12-18T21:35:52Z",
   "reviewedAt": "2026-12-18T21:35:52Z",
   "updatedAt": "2026-12-18T21:35:52Z",

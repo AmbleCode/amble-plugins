@@ -31,7 +31,9 @@
     }
   ],
   "media": [
-    "https://raw.githubusercontent.com/AmbleCode/amble-terminal-appearance/560cbc21389fc7330e7e288f243740097ca2324f/assets/demo/panel.png"
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/font-settings.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/colors.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/applied-terminal.png"
   ],
   "submittedAt": "2026-12-18T21:31:39Z",
   "reviewedAt": "2026-12-18T21:31:39Z",

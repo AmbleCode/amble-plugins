@@ -30,7 +30,11 @@
       "url": "https://github.com/AmbleCode/amble-notebooks"
     }
   ],
-  "media": [],
+  "media": [
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/editor.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/reading.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/search.png"
+  ],
   "submittedAt": "2026-12-18T21:39:32Z",
   "reviewedAt": "2026-12-18T21:39:32Z",
   "updatedAt": "2026-12-18T21:39:32Z",

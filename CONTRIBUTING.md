@@ -18,8 +18,10 @@ Run `node --test "scripts/*.test.mjs"` and `node scripts/validate.mjs` before yo
   commit the regenerated files. `node scripts/build.mjs --check` must pass.
 - Edit a plugin's page overview in `overviews/amble/<id>.md` when its features, setup or data access
   change. Write for someone deciding whether to install: what it does, setup and settings, what it
-  reads or stores, and its limits. When a release changes the icon or demo images, update the `icon`
-  and `media` paths in `sources.json`; they resolve against the pinned release commit.
+  reads or stores, and its limits. When a release changes the icon or listing screenshots, update the
+  `icon` path and `media` URLs in `sources.json`. Listing screenshots live in `assets/amble/<id>/`
+  and are 1440x900 PNG captures of the real interface with synthetic demo data; avoid concept art or
+  third-party brand marks.
 - Run `node scripts/downloads.mjs` to refresh `downloads.json`, or let the Downloads workflow do it.
 - A new entry needs a published, checksummed release on
   [AmbleCode/amble-releases](https://github.com/AmbleCode/amble-releases) and an MIT, Apache-2.0,

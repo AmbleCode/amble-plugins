@@ -30,7 +30,11 @@
       "url": "https://github.com/AmbleCode/amble-vscodium-ide"
     }
   ],
-  "media": [],
+  "media": [
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/vscodium-ide/editor.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/vscodium-ide/file-routing.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/vscodium-ide/install-offer.png"
+  ],
   "submittedAt": "2026-12-18T22:47:00Z",
   "reviewedAt": "2026-12-18T22:47:00Z",
   "updatedAt": "2026-12-18T22:47:00Z",

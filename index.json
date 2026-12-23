@@ -95,7 +95,9 @@
         }
       ],
       "media": [
-        "https://raw.githubusercontent.com/AmbleCode/amble-teams/a24d972229964b7cfab534fe156e36c535a8bdee/assets/demo/panel.png"
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-teams/tasks.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-teams/task-detail.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-teams/team-map.png"
       ],
       "submittedAt": "2026-12-19T07:41:55Z",
       "reviewedAt": "2026-12-19T07:41:55Z",
@@ -136,7 +138,9 @@
         }
       ],
       "media": [
-        "https://raw.githubusercontent.com/AmbleCode/amble-terminal-appearance/560cbc21389fc7330e7e288f243740097ca2324f/assets/demo/panel.png"
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/font-settings.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/colors.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/applied-terminal.png"
       ],
       "submittedAt": "2026-12-18T21:31:39Z",
       "reviewedAt": "2026-12-18T21:31:39Z",
@@ -176,7 +180,11 @@
           "url": "https://github.com/AmbleCode/amble-github-panel"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/changes-diff.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/history.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/changes-diff-light.png"
+      ],
       "submittedAt": "2026-12-18T21:35:52Z",
       "reviewedAt": "2026-12-18T21:35:52Z",
       "updatedAt": "2026-12-18T21:35:52Z",
@@ -215,7 +223,11 @@
           "url": "https://github.com/AmbleCode/amble-vscodium-ide"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/vscodium-ide/editor.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/vscodium-ide/file-routing.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/vscodium-ide/install-offer.png"
+      ],
       "submittedAt": "2026-12-18T22:47:00Z",
       "reviewedAt": "2026-12-18T22:47:00Z",
       "updatedAt": "2026-12-18T22:47:00Z",
@@ -254,7 +266,11 @@
           "url": "https://github.com/AmbleCode/amble-research-marimo"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/running.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/found.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/running-light.png"
+      ],
       "submittedAt": "2026-12-19T01:21:05Z",
       "reviewedAt": "2026-12-19T01:21:05Z",
       "updatedAt": "2026-12-19T01:21:05Z",
@@ -294,7 +310,9 @@
         }
       ],
       "media": [
-        "https://raw.githubusercontent.com/AmbleCode/amble-video-editor/5c1f372be96b1ecfdbad25a52360d0ab51f713c2/assets/demo/panel.png"
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/desktop-editor.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/desktop-export.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/browser-editor.png"
       ],
       "submittedAt": "2026-12-19T06:03:37Z",
       "reviewedAt": "2026-12-19T06:03:37Z",
@@ -335,7 +353,9 @@
         }
       ],
       "media": [
-        "https://raw.githubusercontent.com/AmbleCode/amble-design/4637fe891220090f5f2d951665c9acde0702eddc/assets/demo/panel.png"
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/workspace.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/examples.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/export.png"
       ],
       "submittedAt": "2026-12-19T04:54:42Z",
       "reviewedAt": "2026-12-19T04:54:42Z",
@@ -375,7 +395,11 @@
           "url": "https://github.com/AmbleCode/amble-notebooks"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/editor.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/reading.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/search.png"
+      ],
       "submittedAt": "2026-12-18T21:39:32Z",
       "reviewedAt": "2026-12-18T21:39:32Z",
       "updatedAt": "2026-12-18T21:39:32Z",
@@ -414,7 +438,11 @@
           "url": "https://github.com/AmbleCode/amble-craft-anything"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/welcome.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/new-project.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/projects.png"
+      ],
       "submittedAt": "2026-12-18T21:43:19Z",
       "reviewedAt": "2026-12-18T21:43:19Z",
       "updatedAt": "2026-12-18T21:43:19Z",
@@ -453,7 +481,11 @@
           "url": "https://github.com/AmbleCode/amble-organization"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/org-chart.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/goals-budget.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/org-chart-light.png"
+      ],
       "submittedAt": "2026-12-18T21:46:54Z",
       "reviewedAt": "2026-12-18T21:46:54Z",
       "updatedAt": "2026-12-18T21:46:54Z",
