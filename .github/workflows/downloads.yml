@@ -1,0 +1,55 @@
+name: Downloads
+
+on:
+  schedule:
+    - cron: "43 4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: downloads
+  cancel-in-progress: false
+
+jobs:
+  downloads:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.PLUGINS_BOT_TOKEN || github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.PLUGINS_BOT_TOKEN || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh download totals
+        run: node scripts/downloads.mjs
+      - name: Rebuild the registry
+        run: node scripts/build.mjs
+      - name: Verify records and generated files
+        run: |
+          node scripts/validate.mjs
+          node scripts/build.mjs --check
+      - name: Open or update the download count pull request
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- downloads.json index.json plugins; then
+            echo "Download counts are unchanged."
+            exit 0
+          fi
+          git config user.name "amble-plugins[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B downloads/update origin/main
+          git add downloads.json index.json plugins
+          git commit --message "Update plugin download counts"
+          git push --force-with-lease --set-upstream origin downloads/update
+          gh label create downloads --color FBCA04 --description "Download count refresh" --force
+          if [ "$(gh pr list --head downloads/update --state open --json number --jq length)" -eq 0 ]; then
+            gh pr create --head downloads/update --base main --label downloads \
+              --title "Update plugin download counts" \
+              --body "Refreshed the package download totals in \`downloads.json\` and regenerated the registry listings. Counts are the GitHub release download totals for each plugin's package ZIPs."
+          fi

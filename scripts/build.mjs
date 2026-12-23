@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regenerates index.json and plugins/<owner>/<id>.json from addons.json and community/.
+// Regenerates index.json and plugins/<owner>/<id>.json from addons.json, overviews/ and community/.
 // The output follows the plugin registry protocol v1 directory and detail documents, with the
 // `release` artifact kind Amble uses for its own checksummed packages. It mirrors the listing the
 // Amble host builds from the same file, so the app and this list agree.
@@ -17,10 +17,54 @@ const OWNER = "amble";
 const DATE = "2026-11-17T00:00:00.000Z";
 const PERMISSIVE = new Set(["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"]);
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/u;
+const GITHUB_REPOSITORY =
+  /^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?\/?$/u;
+const ASSET_PATH = /^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/u;
 
 const addons = JSON.parse(readFileSync(join(root, "addons.json"), "utf8"));
 const sources = JSON.parse(readFileSync(join(root, "sources.json"), "utf8"));
 const categories = JSON.parse(readFileSync(join(root, "categories.json"), "utf8"));
+const downloads = readDownloads();
+
+function readDownloads() {
+  const path = join(root, "downloads.json");
+  if (!existsSync(path)) return {};
+  const value = JSON.parse(readFileSync(path, "utf8"));
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error("downloads.json must map plugin IDs to download counts");
+  }
+  for (const [id, count] of Object.entries(value)) {
+    if (!Number.isSafeInteger(count) || count < 0) {
+      throw new Error(`downloads.json has an invalid count for ${id}`);
+    }
+  }
+  return value;
+}
+
+function rawFileUrl(repository, commit, path) {
+  const repo = GITHUB_REPOSITORY.exec(repository);
+  if (!repo || !ASSET_PATH.test(path) || path.split("/").includes("..")) {
+    throw new Error(`Cannot resolve ${path} in ${repository}`);
+  }
+  return `https://raw.githubusercontent.com/${repo[1]}/${repo[2]}/${commit}/${path}`;
+}
+
+function assetUrl(repository, commit, asset) {
+  if (/^https:\/\/[^/\s]/u.test(asset)) return asset;
+  return rawFileUrl(repository, commit, asset);
+}
+
+function withDownloads(plugin) {
+  const count = downloads[plugin.id];
+  return count === undefined ? plugin : { ...plugin, installs: count };
+}
+
+/** A reviewed overview in overviews/<owner>/<slug>.md, or null when none was written. */
+function readOverview(id) {
+  const [owner, slug] = id.split("/");
+  const path = join(root, "overviews", owner, `${slug}.md`);
+  return existsSync(path) ? readFileSync(path, "utf8").replace(/\r\n/gu, "\n").trim() : null;
+}
 
 function hasRelease(entry) {
   const source = sources[entry.id];
@@ -43,6 +87,10 @@ function listing(entry) {
   const source = sources[entry.id];
   const release = source.release;
   const date = release.publishedAt ?? DATE;
+  const icon = source.icon ? assetUrl(source.repository, release.commit, source.icon) : undefined;
+  const media = (source.media ?? []).map((asset) =>
+    assetUrl(source.repository, release.commit, asset),
+  );
   return {
     id: `${OWNER}/${entry.id}`,
     name: entry.name,
@@ -60,8 +108,9 @@ function listing(entry) {
       checksums: release.checksums,
       sha256: release.sha256,
     },
+    ...(icon ? { icon } : {}),
     links: [{ label: "Source", url: source.repository }],
-    media: [],
+    media,
     submittedAt: date,
     reviewedAt: date,
     updatedAt: date,
@@ -69,24 +118,17 @@ function listing(entry) {
   };
 }
 
+/** Fallback overview when a plugin has no file in overviews/. */
 function readme(entry) {
-  const source = sources[entry.id];
-  const release = source.release;
-  const requirements = entry.requirements ?? [];
-  return [
-    `# ${entry.name}`,
-    "",
-    entry.summary,
-    "",
-    "- **Author:** Amble",
-    `- **License:** ${entry.license}`,
-    `- **Version:** ${entry.version}`,
-    "",
-    ...(requirements.length > 0
-      ? ["## Requirements", "", ...requirements.map((line) => `- ${line}`), ""]
-      : []),
-    `Installs from ${source.repository}/releases/tag/${release.tag}; Amble verifies the published SHA-256 and the reviewed registry pin before it installs.`,
-  ].join("\n");
+  const parts = [entry.summary, ...(entry.overview ?? [])];
+  const settings = [...(entry.requirements ?? []), ...(entry.setup ?? [])];
+  if (settings.length > 0) {
+    parts.push("## Setup and settings", ...settings.map((line) => `- ${line}`));
+  }
+  if ((entry.dataAccess ?? []).length > 0) {
+    parts.push("## Data access and limits", ...entry.dataAccess);
+  }
+  return parts.join("\n\n");
 }
 
 // Community entries are pinned npm or Git artifacts that a reviewer approved. See REVIEW.md.
@@ -132,20 +174,25 @@ outputs.set(
     },
     categories,
     featured: listable.filter((entry) => sources[entry.id]?.featured).map((entry) => `${OWNER}/${entry.id}`),
-    plugins: [...listable.map(listing), ...community.map(communityListing)],
+    plugins: [
+      ...listable.map((entry) => withDownloads(listing(entry))),
+      ...community.map((entry) => withDownloads(communityListing(entry))),
+    ],
     generatedAt: DATE,
   },
 );
 for (const entry of listable) {
-  outputs.set(`plugins/${OWNER}/${entry.id}.json`, { ...listing(entry), readme: readme(entry) });
+  const id = `${OWNER}/${entry.id}`;
+  const overview = readOverview(id) ?? readme(entry);
+  outputs.set(`plugins/${id}.json`, { ...withDownloads(listing(entry)), readme: overview });
 }
 
 for (const entry of community) {
-  const published = communityListing(entry);
+  const published = withDownloads(communityListing(entry));
   outputs.set(`plugins/${entry.id}.json`, {
     ...published,
     ...(entry.record.review ? { review: entry.record.review } : {}),
-    readme: entry.overview ?? `# ${published.name}\n\n${published.description}`,
+    readme: entry.overview ?? readOverview(entry.id) ?? `# ${published.name}\n\n${published.description}`,
   });
 }
 
