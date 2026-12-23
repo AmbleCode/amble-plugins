@@ -81,3 +81,7 @@ Agents discover these operations through Amble's extension tools and call them a
 - `export_design_tokens` — export a design's or pasted tokens as CSS custom properties, a Tailwind theme block or DTCG JSON.
 - `create_design_variant` — branch a design into a variant linked to its original.
 - `adopt_design_variant` — make a variant's HTML a new revision of its original design.
+
+## Credits
+
+Built from the MIT-licensed [Open CoDesign](https://github.com/OpenCoworkAI/open-codesign) and the Apache-2.0 [OpenDesign](https://github.com/nexu-io/open-design). Amble adapts Open CoDesign's artifact parser, design guidance and interface geometry, and bundles OpenDesign's design systems, craft rulebooks, templates and skills, with additional material from [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md), [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills), [Tom-Opencart/tom-modern-html-style-rule](https://github.com/Tom-Opencart/tom-modern-html-style-rule) and [Cloudflare Kumo](https://github.com/cloudflare/kumo). Templates also include MIT work from Start Bootstrap and other authors listed in the package's `NOTICE.md`. The panel, artifact store, revision history, agent tools and icon are original Amble code.

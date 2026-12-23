@@ -13,3 +13,7 @@ This plugin contains only a client entry. It starts no server process, terminal,
 ## Agent tools
 
 This plugin exposes no agent tool calls. It is a client-only appearance panel for the device showing it.
+
+## Credits
+
+Includes material adapted from [SilentHacks/paseo-plus](https://github.com/SilentHacks/paseo-plus) by Silent Hacks under Apache-2.0: the Ghostty import and appearance preview. Amble added bounded, reviewed imports, strict colour and font validation, device-local persistence, searchable font selectors and cross-platform rendering.

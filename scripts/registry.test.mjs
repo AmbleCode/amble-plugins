@@ -123,6 +123,20 @@ test("listed plugins publish overviews, icons, media and download counts", () =>
     assert.match(detail.readme, /## Setup and settings/u);
     assert.match(detail.readme, /## Data access and limits/u);
     assert.match(detail.readme, /## Agent tools/u);
+    if (
+      [
+        "amble-design",
+        "video-editor",
+        "terminal-appearance",
+        "github-panel",
+        "vscodium-ide",
+        "amble-notebooks",
+        "craft-anything",
+        "research-marimo",
+      ].includes(listing.id.slice("amble/".length))
+    ) {
+      assert.match(detail.readme, /## Credits/u, `${listing.id} needs upstream credits`);
+    }
     const addon = addons.find((entry) => `amble/${entry.id}` === listing.id);
     for (const operation of addon?.agentOperations ?? []) {
       assert.ok(

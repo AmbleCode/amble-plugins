@@ -15,3 +15,7 @@ Starting a notebook executes trusted Python on the selected computer with that a
 ## Agent tools
 
 This plugin exposes no agent tool calls. Notebook discovery, start, open and stop are panel controls only.
+
+## Credits
+
+Opens the [marimo](https://github.com/marimo-team/marimo) editor by the marimo team (Apache-2.0), which you install separately; no marimo or Python code is bundled. The integration inherits foundation material from [Paseo](https://github.com/getpaseo/paseo) under Apache-2.0, Copyright (c) 2025-present Mohamed Boudra; the Amble integration code is licensed under Apache-2.0.

@@ -44,3 +44,7 @@ Agents with access to Amble extension tools can call these operations for the se
 - `get_video_clip` — read one clip with its track, source asset, stored settings and resolved visual values.
 - `list_video_clips` — list clips as compact rows with optional track, kind and time-range filters.
 - `get_caption_status` — read whether the optional local auto-caption model is downloaded and the host can run it.
+
+## Credits
+
+Built from the MIT-licensed [OpenReel](https://github.com/Augani/openreel-video) editor by Augustus Otu and Contributors. The desktop editor is built from OpenReel 2.0.2 with Amble's bridge, and the previous browser editor adapts OpenReel's interface structure and styling. The engine, project model, history and agent tools are original Amble code. Local auto-captions use [Transformers.js](https://github.com/huggingface/transformers.js) (Apache-2.0), [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT) and the [Whisper tiny English model](https://github.com/openai/whisper) (Apache-2.0, converted by Xenova). Full third-party notices are in the package's `NOTICE.md`.

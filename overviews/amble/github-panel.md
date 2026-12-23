@@ -13,3 +13,7 @@ Git and GitHub operations keep their existing owners and approvals; this plugin 
 ## Agent tools
 
 This plugin exposes no agent tool calls of its own. The GitHub panel and its Git tools use Amble's existing host tools and approvals.
+
+## Credits
+
+Built by Amble. The icon is derived from the [Lucide](https://github.com/lucide-icons/lucide) icon set (ISC licence).

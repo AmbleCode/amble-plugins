@@ -23,3 +23,7 @@ Agents with access to Amble extension tools can use five workspace-scoped operat
 - `append_note` — append Markdown to a note using its `expectedRevision`; a conflict requires a fresh read.
 
 Editing, pinning, trash, restore and folder management remain panel-only operations.
+
+## Credits
+
+Original Amble code. Markdown parsing uses [Marked](https://github.com/markedjs/marked) 16.4.2 (MIT); the complete third-party notice is in the package's `THIRD_PARTY_NOTICES.md`.

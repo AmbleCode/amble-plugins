@@ -19,3 +19,7 @@ With Amble extension tools available to agents, the add-on exposes three operati
 - `run_craft_anything_tool` — run one inspection engine tool with JSON `params` against the shared project; the default mode follows the project, and Deep mode is explicit.
 
 The add-on's `craft_anything` MCP bridge gives enabled agents the pinned CLI's inspection tools on the same project; it attaches only to agents started from the panel unless Offer to every agent is turned on. Permissions stay in the agent's Amble chat.
+
+## Credits
+
+Wraps [Craft Anything](https://github.com/storytold/craft-anything) by the ArtCraft Team and contributors, licensed MIT OR Apache-2.0. The add-on contains no Craft Anything code; it downloads the pinned upstream release on request. The ArtCraft name and logos are trademarks of the ArtCraft Team.

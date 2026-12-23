@@ -13,3 +13,7 @@ The IDE runs on the selected computer through the existing desktop bridge. This 
 ## Agent tools
 
 This plugin exposes no agent tool calls of its own. The VSCodium surface runs through Amble's existing desktop bridge.
+
+## Credits
+
+Built for [VSCodium](https://github.com/VSCodium/vscodium) (MIT, Copyright (c) 2018-present The VSCodium contributors). The icon is VSCodium's official mark; the plugin adds the activation surface only and bundles no IDE code.
