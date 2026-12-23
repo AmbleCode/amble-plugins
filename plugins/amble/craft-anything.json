@@ -12,18 +12,18 @@
   },
   "repository": {
     "url": "https://github.com/AmbleCode/amble-craft-anything",
-    "commit": "b54fcff6609eee4df55d5409427c6284bf5f98f3"
+    "commit": "c1168d860a1a77a82fbd5c962b4a81ab21f75c6a"
   },
   "artifact": {
     "kind": "release",
     "repository": "https://github.com/AmbleCode/amble-craft-anything",
-    "version": "0.1.1",
-    "tag": "v0.1.1",
-    "asset": "craft-anything-0.1.1.zip",
+    "version": "0.2.9",
+    "tag": "v0.2.9",
+    "asset": "craft-anything-0.2.9.zip",
     "checksums": "SHA256SUMS-craft-anything.txt",
-    "sha256": "4f0e0a01ef61a641107e1fae9e776c29d7566d84c0f2430ae6854794e60dace3"
+    "sha256": "3d3564f2c9ea1de752847cf3e830fe543274ff5d2fec293e1154d4ff9771d96f"
   },
-  "icon": "https://raw.githubusercontent.com/AmbleCode/amble-craft-anything/b54fcff6609eee4df55d5409427c6284bf5f98f3/assets/icon.png",
+  "icon": "https://raw.githubusercontent.com/AmbleCode/amble-craft-anything/c1168d860a1a77a82fbd5c962b4a81ab21f75c6a/assets/icon.png",
   "links": [
     {
       "label": "Source",
@@ -35,10 +35,10 @@
     "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/project.png",
     "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/workbench.png"
   ],
-  "submittedAt": "2026-12-18T21:43:19Z",
-  "reviewedAt": "2026-12-18T21:43:19Z",
-  "updatedAt": "2026-12-18T21:43:19Z",
-  "publishedAt": "2026-12-18T21:43:19Z",
+  "submittedAt": "2026-12-23T11:34:46Z",
+  "reviewedAt": "2026-12-23T11:34:46Z",
+  "updatedAt": "2026-12-23T11:34:46Z",
+  "publishedAt": "2026-12-23T11:34:46Z",
   "installs": 48,
   "readme": "Amble Craft Anything brings Craft Anything's study, rebuild and inspection flow into a native Amble panel driven by the Amble agent you already connected. Open it from its workspace panel or Command Center, pick your agent and what to work on, and follow the project through Study, Build, Check and Ready. Questions and approval cards appear in the project page (Allow once, Always for this project, or Don't allow), while every permission request from the Amble agent stays in that agent chat. The panel replaces Craft Anything's own builder, chat and AI settings with Amble's agents and providers.\n\nThe add-on installs Craft Anything's pinned panel program and command-line tool on the computer you choose only when you press Download and install, after checking the release archive's SHA-256. Projects live under `craft-anything/` in the workspace. A `craft-anything.cany` project holds shared study evidence and unknowns; the panel RPCs use the installed tools with fixed read-only views, and `craft-anything-cli` sits beside the panel program for builds.\n\n## Setup and settings\n\nRequires foundation 0.11.2 or later and a host that advertises Amble extension tools, with Owner access to the selected host. Open Craft Anything from its workspace panel or Command Center and press Download and install to fetch the runtime; nothing is downloaded before that. Choose a ready Amble agent that takes MCP tools under Agent. Clean room is the default for Make and inspection; Deep mode is explicit and only for software you own or may examine. The Settings screen covers General, Safety (Auto mode, questions, runtime study), Engines (Ghidra and game engines), Builds (tuning, limits, generated art), Plugins (external MCP tools) and About. Tools that run code or change a device stay off until you allow them.\n\n## Data access and limits\n\nThe pinned panel program and command-line tool are unpacked into the plugin's host data directory. Build projects and their files live in the workspace under `craft-anything/`, or in a workspace folder you choose with Work on my project; saved game files, exported pictures, reference pictures and previews stay inside the workspace. Clean room never reads inside a target; Deep mode does, and Game files requires Deep mode plus a confirmation once per game folder. Previews are served only on loopback, and Play, pinned programs, engine installs and plugin refreshes run only after an explicit button or confirmation. This add-on embeds Craft Anything's source under MIT OR Apache-2.0 and includes its licence and notice files; it makes no network request except the pinned release download and explicit engine or plugin actions you start. Plugins run trusted, unsandboxed code with the host user's access, and the connected Amble agent still acts under its own permissions and provider.\n\n## Agent tools\n\nWith Amble extension tools available to agents, the add-on exposes three operations against the workspace's shared project:\n\n- `get_craft_anything_project` — read the shared project record: session status, evidence, open unknowns and saved investigation memory.\n- `open_craft_anything_target` — open a web address as a visitor in Clean room, or with `mode: \"deep\"` (only for software the person owns or may examine) open a local file, folder or installed app.\n- `run_craft_anything_tool` — run one inspection engine tool with JSON `params` against the shared project; the default mode follows the project, and Deep mode is explicit.\n\nThe add-on's `craft_anything` MCP bridge gives enabled agents the pinned CLI's inspection tools on the same project; it attaches only to agents started from the panel unless Offer to every agent is turned on. Permissions stay in the agent's Amble chat.\n\n## Credits\n\nEmbeds [Craft Anything](https://github.com/storytold/craft-anything) by the ArtCraft Team and contributors, licensed MIT OR Apache-2.0 (pinned at `aa1e775e20ccd618ba176ff62dddbe74534615c4`), with its own AI settings and first-run AI setup removed. The ArtCraft name and logos are trademarks of the ArtCraft Team and are not shown in Amble."
 }

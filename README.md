@@ -40,7 +40,7 @@ Want something that does not exist yet? Open a
 | **GitHub panel** | Worktree changes, history, branches, compare and Git tools in the workspace Explorer. | Apache-2.0 | 0.1.0-preview.1 | [AmbleCode/amble-github-panel](https://github.com/AmbleCode/amble-github-panel) |
 | **VSCodium** | The VSCodium IDE surface in the workspace launcher and file routing. | MIT | 0.1.0-preview.1 | [AmbleCode/amble-vscodium-ide](https://github.com/AmbleCode/amble-vscodium-ide) |
 | **Amble Notebooks** | Write local Markdown notes in a workspace panel and reference them from your Amble agents. | Apache-2.0 | 0.1.0-preview.1 | [AmbleCode/amble-notebooks](https://github.com/AmbleCode/amble-notebooks) |
-| **Amble Craft Anything** | Study how a website, app or game works with real inspection tools, then have your connected agent build your own version. | Apache-2.0 | 0.1.0 | [AmbleCode/amble-craft-anything](https://github.com/AmbleCode/amble-craft-anything) |
+| **Amble Craft Anything** | Study how a website, app or game works with real inspection tools, then have your connected agent build your own version. | Apache-2.0 | 0.2.9 | [AmbleCode/amble-craft-anything](https://github.com/AmbleCode/amble-craft-anything) |
 | **marimo Notebooks** | Find reactive Python notebooks and open the marimo editor on the host desktop. | Apache-2.0 | 0.1.1 | [AmbleCode/amble-research-marimo](https://github.com/AmbleCode/amble-research-marimo) |
 
 Each release package is published from the plugin's own repository, one `v<version>` release per
