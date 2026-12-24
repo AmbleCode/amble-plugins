@@ -119,14 +119,14 @@
     "repository": "https://github.com/AmbleCode/amble-notebooks",
     "icon": "assets/icon.png",
     "release": {
-      "version": "0.1.0-preview.2",
-      "tag": "v0.1.0-preview.2",
-      "asset": "amble-notebooks-0.1.0-preview.2.zip",
+      "version": "0.1.0-preview.4",
+      "tag": "v0.1.0-preview.4",
+      "asset": "amble-notebooks-0.1.0-preview.4.zip",
       "checksums": "SHA256SUMS-amble-notebooks.txt",
-      "sha256": "201fc65380b1f111ed15afbf4f56cd25e9604120c75b8bf80f23dc6555bdbb2a",
-      "bytes": 198241,
-      "commit": "9fc5f0946d2b8abc8e779074317497aa07d4dcb1",
-      "publishedAt": "2026-12-18T21:39:32Z"
+      "sha256": "0449ae1cad7f0446da790ce25a716361e2ea83033b2f0c2fa86453ec44cbddf8",
+      "bytes": 149874,
+      "commit": "d00e186b36644827b89d330db14939df4400eeb3",
+      "publishedAt": "2026-12-24T19:49:44Z"
     },
     "media": [
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/editor.png",
