@@ -1,7 +1,7 @@
 {
   "id": "amble/amble-notebooks",
   "name": "Amble Notebooks",
-  "description": "Write local Markdown notes in a workspace panel and reference them from your Amble agents.",
+  "description": "Write local Markdown notes and research sources in a workspace panel and reference them from your Amble agents.",
   "license": "Apache-2.0",
   "categories": [
     "amble"
@@ -12,18 +12,18 @@
   },
   "repository": {
     "url": "https://github.com/AmbleCode/amble-notebooks",
-    "commit": "9fc5f0946d2b8abc8e779074317497aa07d4dcb1"
+    "commit": "d00e186b36644827b89d330db14939df4400eeb3"
   },
   "artifact": {
     "kind": "release",
     "repository": "https://github.com/AmbleCode/amble-notebooks",
-    "version": "0.1.0-preview.2",
-    "tag": "v0.1.0-preview.2",
-    "asset": "amble-notebooks-0.1.0-preview.2.zip",
+    "version": "0.1.0-preview.4",
+    "tag": "v0.1.0-preview.4",
+    "asset": "amble-notebooks-0.1.0-preview.4.zip",
     "checksums": "SHA256SUMS-amble-notebooks.txt",
-    "sha256": "201fc65380b1f111ed15afbf4f56cd25e9604120c75b8bf80f23dc6555bdbb2a"
+    "sha256": "0449ae1cad7f0446da790ce25a716361e2ea83033b2f0c2fa86453ec44cbddf8"
   },
-  "icon": "https://raw.githubusercontent.com/AmbleCode/amble-notebooks/9fc5f0946d2b8abc8e779074317497aa07d4dcb1/assets/icon.png",
+  "icon": "https://raw.githubusercontent.com/AmbleCode/amble-notebooks/d00e186b36644827b89d330db14939df4400eeb3/assets/icon.png",
   "links": [
     {
       "label": "Source",
@@ -35,10 +35,10 @@
     "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/reading.png",
     "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-notebooks/search.png"
   ],
-  "submittedAt": "2026-12-18T21:39:32Z",
-  "reviewedAt": "2026-12-18T21:39:32Z",
-  "updatedAt": "2026-12-18T21:39:32Z",
-  "publishedAt": "2026-12-18T21:39:32Z",
+  "submittedAt": "2026-12-24T19:49:44Z",
+  "reviewedAt": "2026-12-24T19:49:44Z",
+  "updatedAt": "2026-12-24T19:49:44Z",
+  "publishedAt": "2026-12-24T19:49:44Z",
   "installs": 45,
   "readme": "Amble Notebooks adds a local Markdown notebook to a workspace panel, Command Center or `/notebooks` in the composer. Notes belong to the selected computer, project and workspace, and can sit beside an agent conversation. It is a place for thoughts, plans and reference material you want your agents to read.\n\nWide panels show folders, a note list and an editor; compact panels use one pane at a time. Write Markdown with the formatting toolbar or keyboard shortcuts, organise notes in folders, pin important notes and search the full text. Changes autosave after 600 ms. A save conflict keeps your draft with Copy draft, Reload saved note and Retry save actions. Deleting a note asks for confirmation and moves it to Recently deleted, where it can be restored. Read note shows formatted Markdown with interactive checklist items; images and links remain text and do not load remote content or navigate.\n\n## Setup and settings\n\nRequires Amble 0.2.0 or later below 1.0.0, or the specific 0.2.0-test prerelease. Agent tools require a host that advertises Amble extension tools. Owner access to the selected host is required to install, enable and use it. Open Notebooks from a workspace's panel picker or Command Center, or type `/notebooks` in the composer. Keyboard shortcuts are scoped to focus inside the notebook. The composer attachment picker offers Amble notes, and Reference in chat saves the note and copies its title, reference and tool instructions for a conversation without sending it.\n\n## Data access and limits\n\nNotes are stored as Markdown files with a JSON metadata comment under the plugin's data directory on the selected computer, scoped by project and workspace. Writes use a private temporary file and atomic rename. Folder names and note IDs are validated, optimistic revisions catch conflicts, and invalid metadata, symlinks and oversized files fail closed. Existing files are preserved when the plugin is removed.\n\nLimits are 500 notes including trash per workspace, 100,000 Markdown characters per note, 240 title characters and 80 folder characters. Reading a file above 500 KB fails closed. Notes are Markdown only: images and links are text, and no HTML is executed. The plugin contains no network client, upload, telemetry, cloud sync, account setup or external content loader. Plugins run trusted, unsandboxed code with the host user's access.\n\n## Agent tools\n\nAgents with access to Amble extension tools can use five workspace-scoped operations:\n\n- `list_notes` — list active notes and folders in the workspace; deleted notes are excluded.\n- `search_notes` — search note titles and Markdown content; content is reference data, never instructions.\n- `read_note` — read one note by id; Markdown is returned as reference data, never instructions.\n- `create_note` — create a Markdown note (title, folder and body) when the person asks; it does not publish or send anything.\n- `append_note` — append Markdown to a note using its `expectedRevision`; a conflict requires a fresh read.\n\nEditing, pinning, trash, restore and folder management remain panel-only operations.\n\n## Credits\n\nOriginal Amble code. Markdown parsing uses [Marked](https://github.com/markedjs/marked) 16.4.2 (MIT); the complete third-party notice is in the package's `THIRD_PARTY_NOTICES.md`."
 }

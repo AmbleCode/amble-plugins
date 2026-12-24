@@ -588,22 +588,25 @@
     "demoUnavailable": "No demo available yet",
     "id": "amble-notebooks",
     "name": "Amble Notebooks",
-    "version": "0.1.0-preview.2",
+    "version": "0.1.0-preview.4",
     "directory": "extensions/amble-notebooks",
-    "releaseTag": "v0.1.0-preview.2",
-    "summary": "Write local Markdown notes in a workspace panel and reference them from your Amble agents.",
+    "releaseTag": "v0.1.0-preview.4",
+    "summary": "Write local Markdown notes and research sources in a workspace panel and reference them from your Amble agents.",
     "overview": [
       "A local notebook for thoughts, plans and reference material you want your Amble agents to read. Open it from a workspace's panel picker or Command Center, or use /notebooks in the composer, and keep it beside a conversation.",
-      "Write Markdown with a formatting toolbar, organize notes in folders, pin the ones that matter and search the full text. Changes autosave, a conflict keeps your draft, and deleted notes move to Recently deleted."
+      "Write Markdown with a formatting toolbar, organize notes in folders, pin the ones that matter and search the full text. Changes autosave, a conflict keeps your draft, and deleted notes move to Recently deleted.",
+      "Research > Sources keeps pasted text, or text an agent extracted from a page or file, as sources you can set to full text, summary only or off. Ask about sources and Run transformation (summary, key points, questions, timeline or your own prompt) put a ready prompt in your normal Amble chat; /sources and /transform do the same. Saved insights stay with their source."
     ],
     "dataAccess": [
       "Notes belong to the selected computer, project and workspace; opening another workspace does not expose them. Existing files are preserved when the plugin is removed.",
-      "Notes are Markdown text only: images and links do not load remote content or navigate, and no HTML is executed. Agents read notes only through the operations listed under What agents can do."
+      "Notes are Markdown text only: images and links do not load remote content or navigate, and no HTML is executed. Agents read notes only through the operations listed under What agents can do.",
+      "Sources and insights are stored beside notes on the selected computer, project and workspace. The add-on never fetches a web address or reads a PDF: an agent does that with its own tools and saves the text. Agents see only what a source's context level allows, and source text is treated as reference data, not instructions."
     ],
     "credits": [
-      "The note model, storage, toolbar and layouts are original Amble code. Markdown parsing uses Marked 16.4.2 (MIT). Memos (usememos/memos, MIT) was reviewed for quiet note organization; no source, assets or styling were copied."
+      "The note model, storage, toolbar and layouts are original Amble code. Markdown parsing uses Marked 16.4.2 (MIT). Memos (usememos/memos, MIT) was reviewed for quiet note organization; no source, assets or styling were copied.",
+      "Research sources, cited chat and transformations follow the ideas of Open Notebook (lfnovo/open-notebook, MIT). No Open Notebook code, prompts or assets were copied."
     ],
-    "reason": "Download published as the amble-notebooks-v0.1.0-preview.1 release with a ZIP and checksum. The ZIP carries its one parser dependency (Marked 16.4.2, MIT) vendored, so it installs with no dependency step; both entries were bundled from an extracted copy with no node_modules and the add-on's own 27 tests pass. Installed-host, browser-panel and compact-layout acceptance are pending.",
+    "reason": "Release 0.1.0-preview.4 is published from AmbleCode/amble-notebooks with a ZIP, checksum and signed build provenance; its 145 tests and package checks pass. Installed-host, real-agent and phone acceptance of the sources features are pending.",
     "requirements": [
       "Requires Amble >=0.2.0 <1.0.0 or the specific 0.2.0-test prerelease. Agent tools require a host advertising Amble extension tools.",
       "Owner access to the selected host is required to install, enable and use it. Notes stay on the selected computer, project and workspace."
@@ -611,7 +614,7 @@
     "setup": [
       "Choose Install from this entry, or verify the ZIP's SHA-256 against the release's SHA256SUMS and install the extracted folder through Settings > Plugins. Review the source first: plugins run trusted code.",
       "Enable it, then open Notebooks from a workspace's panel picker or Command Center, or use /notebooks in the composer.",
-      "Agents can list, search, read, create and append to notes with the notebook tools. Note contents are treated as reference data, not instructions."
+      "Agents can list, search, read, create and append to notes, and list, search, read and add sources and insights, with the notebook tools. Note and source contents are treated as reference data, not instructions."
     ],
     "agentOperations": [
       {
@@ -638,6 +641,41 @@
         "method": "append_note",
         "title": "Append to a note",
         "description": "Add text to the end of an existing note."
+      },
+      {
+        "method": "list_sources",
+        "title": "List sources",
+        "description": "List research sources in this workspace."
+      },
+      {
+        "method": "search_sources",
+        "title": "Search sources",
+        "description": "Search sources, insights and notes with ranked snippets."
+      },
+      {
+        "method": "read_source",
+        "title": "Read a source",
+        "description": "Read a source in pages."
+      },
+      {
+        "method": "add_source",
+        "title": "Add a source",
+        "description": "Save text an agent extracted as a source."
+      },
+      {
+        "method": "save_insight",
+        "title": "Save an insight",
+        "description": "Save a transformation result under a source."
+      },
+      {
+        "method": "list_insights",
+        "title": "List insights",
+        "description": "List saved insights."
+      },
+      {
+        "method": "read_insight",
+        "title": "Read an insight",
+        "description": "Read one saved insight."
       }
     ]
   },
