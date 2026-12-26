@@ -103,7 +103,7 @@
       "reviewedAt": "2026-12-19T07:41:55Z",
       "updatedAt": "2026-12-19T07:41:55Z",
       "publishedAt": "2026-12-19T07:41:55Z",
-      "installs": 45
+      "installs": 175
     },
     {
       "id": "amble/terminal-appearance",
@@ -146,7 +146,7 @@
       "reviewedAt": "2026-12-18T21:31:39Z",
       "updatedAt": "2026-12-18T21:31:39Z",
       "publishedAt": "2026-12-18T21:31:39Z",
-      "installs": 46
+      "installs": 161
     },
     {
       "id": "amble/github-panel",
@@ -189,7 +189,7 @@
       "reviewedAt": "2026-12-18T21:35:52Z",
       "updatedAt": "2026-12-18T21:35:52Z",
       "publishedAt": "2026-12-18T21:35:52Z",
-      "installs": 45
+      "installs": 160
     },
     {
       "id": "amble/vscodium-ide",
@@ -232,7 +232,7 @@
       "reviewedAt": "2026-12-18T22:47:00Z",
       "updatedAt": "2026-12-18T22:47:00Z",
       "publishedAt": "2026-12-18T22:47:00Z",
-      "installs": 46
+      "installs": 90
     },
     {
       "id": "amble/research-marimo",
@@ -275,7 +275,7 @@
       "reviewedAt": "2026-12-19T01:21:05Z",
       "updatedAt": "2026-12-19T01:21:05Z",
       "publishedAt": "2026-12-19T01:21:05Z",
-      "installs": 50
+      "installs": 165
     },
     {
       "id": "amble/video-editor",
@@ -318,7 +318,7 @@
       "reviewedAt": "2026-12-19T06:03:37Z",
       "updatedAt": "2026-12-19T06:03:37Z",
       "publishedAt": "2026-12-19T06:03:37Z",
-      "installs": 78
+      "installs": 197
     },
     {
       "id": "amble/amble-design",
@@ -361,7 +361,7 @@
       "reviewedAt": "2026-12-19T04:54:42Z",
       "updatedAt": "2026-12-19T04:54:42Z",
       "publishedAt": "2026-12-19T04:54:42Z",
-      "installs": 77
+      "installs": 197
     },
     {
       "id": "amble/amble-notebooks",
@@ -404,7 +404,7 @@
       "reviewedAt": "2026-12-24T19:49:44Z",
       "updatedAt": "2026-12-24T19:49:44Z",
       "publishedAt": "2026-12-24T19:49:44Z",
-      "installs": 45
+      "installs": 162
     },
     {
       "id": "amble/craft-anything",
@@ -447,7 +447,7 @@
       "reviewedAt": "2026-12-23T11:34:46Z",
       "updatedAt": "2026-12-23T11:34:46Z",
       "publishedAt": "2026-12-23T11:34:46Z",
-      "installs": 48
+      "installs": 166
     }
   ],
   "generatedAt": "2026-11-17T00:00:00.000Z"
