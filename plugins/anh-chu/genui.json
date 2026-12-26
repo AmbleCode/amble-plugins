@@ -1,0 +1,33 @@
+{
+  "id": "anh-chu/genui",
+  "name": "Generative UI",
+  "description": "Agents answer with charts, diagrams, maps, plans and forms in the chat; fetching photos, places and map tiles from the web is on by default.",
+  "license": "Apache-2.0",
+  "categories": [
+    "utils"
+  ],
+  "author": {
+    "github": "anh-chu"
+  },
+  "repository": {
+    "url": "https://github.com/anh-chu/paseo-plugin-genui",
+    "commit": "65bf5f6d371a957cf7849054396d96470c1c894e"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/anh-chu/paseo-plugin-genui.git",
+    "commit": "65bf5f6d371a957cf7849054396d96470c1c894e"
+  },
+  "media": [],
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/anh-chu/paseo-plugin-genui"
+    }
+  ],
+  "submittedAt": "2026-12-26T20:15:20Z",
+  "reviewedAt": "2026-12-26T20:15:20Z",
+  "updatedAt": "2026-12-26T20:15:20Z",
+  "publishedAt": "2026-12-26T20:15:20Z",
+  "readme": "Agents and Bots answer with interactive charts, diagrams, maps, plans, tables and forms drawn in the chat. Sliders, toggles and tables update on your device without another model call. Buttons and forms send your choice back as your next message.\n\nBy anh-chu, ported from ComicBit's bb-plugin-genui (both Apache-2.0). Made for Paseo; its own screens and commands may use that name.\n\n## Setup\n\nInstall it on the computer that runs your agents. New agents and Bots then get the component reference automatically. For a chat that already exists, run `/genui`. `/genui-gallery` shows every component.\n\n## What it can reach\n\n- **Files**: reads data, log and image files in the agent's workspace, its own scratch folder, `/tmp` and any folders you add in the plugin's settings.\n- **Git and GitHub**: cards that show changes, commits or a pull request run `git` and `gh` on your computer with your sign-in.\n- **Web**: on by default. Your computer searches Wikimedia Commons for photos, Photon for places, loads OpenStreetMap tiles, and fetches any public `https` image address an agent writes, without asking first. An agent or Bot that has read untrusted content could be tricked into putting private text in such an address. Turn off **Web lookups** in the plugin's settings to stop these requests.\n- **Automatic follow-ups**: when a card fails to draw, it sends the agent one message asking for a fix, which uses a model turn. It also approves its own `render_ui` tool.\n\nNo account, subscription or API key is needed.\n\n## Limits\n\nSandboxed mini-apps need the desktop or web app; phones show their source.\n"
+}

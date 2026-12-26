@@ -448,6 +448,38 @@
       "updatedAt": "2026-12-23T11:34:46Z",
       "publishedAt": "2026-12-23T11:34:46Z",
       "installs": 48
+    },
+    {
+      "id": "anh-chu/genui",
+      "name": "Generative UI",
+      "description": "Agents answer with charts, diagrams, maps, plans and forms in the chat; fetching photos, places and map tiles from the web is on by default.",
+      "license": "Apache-2.0",
+      "categories": [
+        "utils"
+      ],
+      "author": {
+        "github": "anh-chu"
+      },
+      "repository": {
+        "url": "https://github.com/anh-chu/paseo-plugin-genui",
+        "commit": "65bf5f6d371a957cf7849054396d96470c1c894e"
+      },
+      "artifact": {
+        "kind": "git",
+        "remote": "https://github.com/anh-chu/paseo-plugin-genui.git",
+        "commit": "65bf5f6d371a957cf7849054396d96470c1c894e"
+      },
+      "media": [],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/anh-chu/paseo-plugin-genui"
+        }
+      ],
+      "submittedAt": "2026-12-26T20:15:20Z",
+      "reviewedAt": "2026-12-26T20:15:20Z",
+      "updatedAt": "2026-12-26T20:15:20Z",
+      "publishedAt": "2026-12-26T20:15:20Z"
     }
   ],
   "generatedAt": "2026-11-17T00:00:00.000Z"
