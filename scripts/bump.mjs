@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { addPlugin } from "./add.mjs";
 import { readCommunity } from "./lib/records.mjs";
+import { findBehind, update } from "./release-pins.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const run = (command, args) => execFileSync(command, args, { cwd: root, encoding: "utf8" }).trim();
@@ -31,6 +32,28 @@ for (const { id, record } of readCommunity(root)) {
       `Proposes \`${name}@${latest}\`. Review the changes between the two packages under REVIEW.md before merging.`]);
   } catch (error) {
     console.error(`${id}: ${error.message}`);
+    process.exitCode = 1;
+    run("git", ["reset", "--hard"]);
+  }
+}
+
+// Amble's own plugins: one pull request for each release that is newer than its pin.
+for (const item of findBehind(root)) {
+  const { id, from, to } = item;
+  const branch = `bump/amble-${id}-${to}`;
+  try {
+    if (JSON.parse(run("gh", ["pr", "list", "--head", branch, "--state", "all", "--json", "number"])).length) continue;
+    run("git", ["checkout", "-B", branch, "origin/main"]);
+    update(root, item);
+    run("node", ["scripts/build.mjs"]);
+    run("node", ["scripts/validate.mjs"]);
+    run("git", ["add", "addons.json", "sources.json", "plugins", "index.json"]);
+    run("git", ["commit", "-m", `feat(registry): pin amble/${id} ${to}`]);
+    run("git", ["push", "--force-with-lease", "--set-upstream", "origin", branch]);
+    run("gh", ["pr", "create", "--head", branch, "--base", "main", "--label", "bump", "--title", `Update amble/${id} ${from} -> ${to}`, "--body",
+      `Pins release \`v${to}\`, checked against its checksum file and listed licence. Before merging, review the package under REVIEW.md, and update the listing's reason, demo and README version, which still describe ${from}.`]);
+  } catch (error) {
+    console.error(`amble/${id}: ${error.message}`);
     process.exitCode = 1;
     run("git", ["reset", "--hard"]);
   }
