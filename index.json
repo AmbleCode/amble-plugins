@@ -334,18 +334,18 @@
       },
       "repository": {
         "url": "https://github.com/AmbleCode/amble-design",
-        "commit": "4637fe891220090f5f2d951665c9acde0702eddc"
+        "commit": "bd4b06c2d4139da540679c8b8c32236c53da172d"
       },
       "artifact": {
         "kind": "release",
         "repository": "https://github.com/AmbleCode/amble-design",
-        "version": "0.2.1",
-        "tag": "v0.2.1",
-        "asset": "amble-design-0.2.1.zip",
+        "version": "0.2.2",
+        "tag": "v0.2.2",
+        "asset": "amble-design-0.2.2.zip",
         "checksums": "SHA256SUMS-amble-design.txt",
-        "sha256": "4da8c98d824ceabddb8c02ea434bf99e07c04f4d37e202898772ba5c10902a7f"
+        "sha256": "056f69d04f7469d5b34bcddcece0bc03036c6d416a463f1c05861f19da0ad791"
       },
-      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-design/4637fe891220090f5f2d951665c9acde0702eddc/assets/icon.png",
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-design/bd4b06c2d4139da540679c8b8c32236c53da172d/assets/icon.png",
       "links": [
         {
           "label": "Source",
@@ -357,10 +357,10 @@
         "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/examples.png",
         "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-design/export.png"
       ],
-      "submittedAt": "2026-12-19T04:54:42Z",
-      "reviewedAt": "2026-12-19T04:54:42Z",
-      "updatedAt": "2026-12-19T04:54:42Z",
-      "publishedAt": "2026-12-19T04:54:42Z",
+      "submittedAt": "2026-12-22T06:55:57Z",
+      "reviewedAt": "2026-12-22T06:55:57Z",
+      "updatedAt": "2026-12-22T06:55:57Z",
+      "publishedAt": "2026-12-22T06:55:57Z",
       "installs": 77
     },
     {
