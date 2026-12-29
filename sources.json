@@ -9,14 +9,14 @@
     ],
     "featured": true,
     "release": {
-      "version": "0.2.1",
-      "tag": "v0.2.1",
-      "asset": "amble-design-0.2.1.zip",
+      "version": "0.2.3",
+      "tag": "v0.2.3",
+      "asset": "amble-design-0.2.3.zip",
       "checksums": "SHA256SUMS-amble-design.txt",
-      "sha256": "4da8c98d824ceabddb8c02ea434bf99e07c04f4d37e202898772ba5c10902a7f",
-      "bytes": 18881004,
-      "commit": "4637fe891220090f5f2d951665c9acde0702eddc",
-      "publishedAt": "2026-12-19T04:54:42Z"
+      "sha256": "fca302b70fc8848f9c04a52efed9ee5788973e1ad430fa7096babdd68a228a6c",
+      "bytes": 23315364,
+      "commit": "f58a70930d3112ad4b0b3f5e5a3e65e0aacdecfc",
+      "publishedAt": "2026-12-28T03:12:48Z"
     }
   },
   "video-editor": {
@@ -29,14 +29,14 @@
     ],
     "featured": true,
     "release": {
-      "version": "0.2.1",
-      "tag": "v0.2.1",
-      "asset": "video-editor-0.2.1.zip",
+      "version": "0.2.3",
+      "tag": "v0.2.3",
+      "asset": "video-editor-0.2.3.zip",
       "checksums": "SHA256SUMS-video-editor.txt",
-      "sha256": "fe6356dd6fa3b6c9985b88c106110b80cf3d8a0f9f29d208aaa228eed2224549",
-      "bytes": 101530210,
-      "commit": "5c1f372be96b1ecfdbad25a52360d0ab51f713c2",
-      "publishedAt": "2026-12-19T06:03:37Z"
+      "sha256": "e374de8689e9a09949a51cc6fbb48a31802b9acb6e95c72ad1cf3e15929c65eb",
+      "bytes": 101547010,
+      "commit": "3dd9988f33a43c0e212ce231df7a5ac9a0875404",
+      "publishedAt": "2026-12-27T22:21:49Z"
     }
   },
   "amble-teams": {
@@ -48,14 +48,14 @@
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-teams/team-map.png"
     ],
     "release": {
-      "version": "0.1.0-preview.6",
-      "tag": "v0.1.0-preview.6",
-      "asset": "amble-teams-0.1.0-preview.6.zip",
+      "version": "0.1.0-preview.7",
+      "tag": "v0.1.0-preview.7",
+      "asset": "amble-teams-0.1.0-preview.7.zip",
       "checksums": "SHA256SUMS-amble-teams.txt",
-      "sha256": "babc45f6a88e64a07dba2a68f6b24d5b69231696d9df0be290d030855aaf76fe",
-      "bytes": 227426,
-      "commit": "a24d972229964b7cfab534fe156e36c535a8bdee",
-      "publishedAt": "2026-12-19T07:41:55Z"
+      "sha256": "f4b4033a9d477fbe32bbb9bc9ed2b84712e3424874f56687d5f251f03f7b6bf6",
+      "bytes": 193492,
+      "commit": "f142f27d4c8d34c393e10bb266eef1e420abd2fe",
+      "publishedAt": "2026-12-22T05:57:12Z"
     }
   },
   "terminal-appearance": {
@@ -67,28 +67,28 @@
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/applied-terminal.png"
     ],
     "release": {
-      "version": "0.1.0-preview.3",
-      "tag": "v0.1.0-preview.3",
-      "asset": "terminal-appearance-0.1.0-preview.3.zip",
+      "version": "0.1.0-preview.4",
+      "tag": "v0.1.0-preview.4",
+      "asset": "terminal-appearance-0.1.0-preview.4.zip",
       "checksums": "SHA256SUMS-terminal-appearance.txt",
-      "sha256": "d55f587d3c6e87dedb82a1c7602fb25397cd39d4caac5bd1a18c80ca5a16c7b0",
-      "bytes": 62612,
-      "commit": "560cbc21389fc7330e7e288f243740097ca2324f",
-      "publishedAt": "2026-12-18T21:31:39Z"
+      "sha256": "aeb677a198287ee6d0edcb6c6677e41242fef2a63c8d6de8ee067e16061aeec2",
+      "bytes": 47515,
+      "commit": "819410360d975d417b1c2a482181733918621023",
+      "publishedAt": "2026-12-22T05:59:50Z"
     }
   },
   "github-panel": {
     "repository": "https://github.com/AmbleCode/amble-github-panel",
     "icon": "assets/icon.png",
     "release": {
-      "version": "0.1.0-preview.2",
-      "tag": "v0.1.0-preview.2",
-      "asset": "github-panel-0.1.0-preview.2.zip",
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "asset": "github-panel-0.1.1.zip",
       "checksums": "SHA256SUMS-github-panel.txt",
-      "sha256": "7e8de0321c5edffd89e03193e2d4afa7dcbdc8421209aa2116a60d015781cde0",
-      "bytes": 17563,
-      "commit": "f1c9c44eb200b9d46109aba89999eae6a7464b22",
-      "publishedAt": "2026-12-18T21:35:52Z"
+      "sha256": "12c949850311634100cd5bd973de0755d83b68957059fa92c34ed79fe760fa52",
+      "bytes": 12277,
+      "commit": "eaa3ea3cce958a3dac01fc34088c8bfc25e2d133",
+      "publishedAt": "2026-12-22T06:59:58Z"
     },
     "media": [
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/changes-diff.png",
@@ -138,14 +138,14 @@
     "repository": "https://github.com/AmbleCode/amble-craft-anything",
     "icon": "assets/icon.png",
     "release": {
-      "version": "0.2.9",
-      "tag": "v0.2.9",
-      "asset": "craft-anything-0.2.9.zip",
+      "version": "0.2.11",
+      "tag": "v0.2.11",
+      "asset": "craft-anything-0.2.11.zip",
       "checksums": "SHA256SUMS-craft-anything.txt",
-      "sha256": "3d3564f2c9ea1de752847cf3e830fe543274ff5d2fec293e1154d4ff9771d96f",
-      "bytes": 126119,
-      "commit": "c1168d860a1a77a82fbd5c962b4a81ab21f75c6a",
-      "publishedAt": "2026-12-23T11:34:46Z"
+      "sha256": "e0ce9d32760a8677c5b509bd389fab0ac9a14d119168a4f369fe08dde3bbca6d",
+      "bytes": 126171,
+      "commit": "23daa82cbdc0b3e25e7e72b6500748cce0d8b99b",
+      "publishedAt": "2026-12-29T10:20:04Z"
     },
     "media": [
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/home.png",
@@ -157,19 +157,33 @@
     "repository": "https://github.com/AmbleCode/amble-research-marimo",
     "icon": "assets/icon.png",
     "release": {
-      "version": "0.1.4",
-      "tag": "v0.1.4",
-      "asset": "research-marimo-0.1.4.zip",
+      "version": "0.1.6",
+      "tag": "v0.1.6",
+      "asset": "research-marimo-0.1.6.zip",
       "checksums": "SHA256SUMS-research-marimo.txt",
-      "sha256": "ab5aeeca3bf5a97181caa47a68e28a0375f0d0a7ed796be91272042096ad4e19",
-      "bytes": 652891,
-      "commit": "3229a17ff0bdbeb36c1c7c743ab514fb5ec75f0e",
-      "publishedAt": "2026-12-19T01:21:05Z"
+      "sha256": "fb02ba430f5aae4fa8c5043e2a112e5417c78c6e02089707a00d26d52bcacec4",
+      "bytes": 664575,
+      "commit": "0b8570d3e013bc8e3d1e47880cd2cfa55e0603d8",
+      "publishedAt": "2026-12-27T17:26:43Z"
     },
     "media": [
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/running.png",
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/found.png",
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/running-light.png"
     ]
+  },
+  "amble-organization": {
+    "repository": "https://github.com/AmbleCode/amble-organization",
+    "icon": "assets/icon.png",
+    "release": {
+      "version": "0.1.0-preview.3",
+      "tag": "v0.1.0-preview.3",
+      "asset": "amble-organization-0.1.0-preview.3.zip",
+      "checksums": "SHA256SUMS-amble-organization.txt",
+      "sha256": "512118acffb7edad6ab779154215e86e0e2223bd52af89df7c44577c8015dd60",
+      "bytes": 48032,
+      "commit": "370db6e1bdaeaf6fb0aba9cf71920a58133b4551",
+      "publishedAt": "2026-12-22T05:50:39Z"
+    }
   }
 }
