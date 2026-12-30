@@ -4,6 +4,12 @@ A plugin version ships only when its exact package passes this suite inside Ambl
 `sources.json` that moves is checked by `.github/workflows/plugin-suite.yml`; a failed pin is not
 merged, so users stay on the last good version.
 
+## Which plugins
+
+The suite is for Amble's own plugins: the pins in `sources.json`. Community plugins (`community/`) are
+never run by it, are not held back for having no test scripts, and are never reported as tested. Their
+review and pin checks (`scripts/validate.mjs`) are unchanged.
+
 ## Two verdicts
 
 | Verdict | Covers | Effect now |
@@ -11,7 +17,7 @@ merged, so users stay on the last good version.
 | Required | Install, damaged update keeps the previous version, update, Amble tools reaching the agent, and every agent tool the plugin offers. | Fails the run. |
 | Coverage | Every upstream feature in the inventory, panel checks, upstream drift. | Reported. `--require-coverage` makes it fail the run; turn that on in the workflow once the gaps are closed. |
 
-A plugin with no `validation/` folder is still installed and updated. If it offers agents any tool,
+An Amble plugin with no `validation/` folder is still installed and updated. If it offers agents any tool,
 the run fails until scenarios call it.
 
 ## Run it

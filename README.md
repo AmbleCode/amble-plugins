@@ -6,6 +6,20 @@ been reviewed. Each entry pins one exact artifact, and Amble verifies it before 
 **[Submit a plugin](https://github.com/AmbleCode/amble-plugins/issues/new?template=submit-plugin.yml)**
 · [Request a plugin](https://github.com/AmbleCode/amble-plugins/issues/new?template=request-plugin.yml)
 
+## Amble and Community plugins
+
+Every listing is one or the other, shown in its `publisher` field.
+
+| | Amble (`"publisher": "amble"`) | Community (`"publisher": "community"`) |
+| --- | --- | --- |
+| Who builds it | Amble | Its author |
+| Listed from | `addons.json` and `sources.json`, in `AmbleCode` repositories | `community/` |
+| Tested in Amble before an update | Yes, the [plugin suite](suite/README.md) | **No.** Amble does not build or test it |
+| Checks before listing | The suite, release checksum and pin | Review under [REVIEW.md](REVIEW.md), exact artifact pin |
+
+Which list an entry is in decides this. Nothing in a plugin's manifest or record can claim Amble, and
+a listing with no `publisher` is not Amble's.
+
 ## Submit a plugin
 
 1. Open the [submission form](https://github.com/AmbleCode/amble-plugins/issues/new?template=submit-plugin.yml)

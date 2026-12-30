@@ -8,6 +8,9 @@ Use the [submission form](https://github.com/AmbleCode/amble-plugins/issues/new?
 No pull request is needed. Reviewers follow [REVIEW.md](REVIEW.md). To ask for a plugin instead, use
 the [request form](https://github.com/AmbleCode/amble-plugins/issues/new?template=request-plugin.yml).
 
+A community record cannot name Amble as author, use an `AmbleCode` repository or an `@amble` npm
+scope, or set `publisher`. CI rejects it.
+
 ## Changing the registry
 
 Run `node --test "scripts/*.test.mjs"` and `node scripts/validate.mjs` before you open a pull request.
