@@ -134,8 +134,7 @@ try {
     await wait(10000);
     await shot(`use-${id}-1`);
     const drag = async (x1, y1, x2, y2) => { await page.mouse.move(x1, y1); await page.mouse.down(); await page.mouse.move(x2, y2, { steps: 8 }); await page.mouse.up(); await wait(400); };
-    const clip = { x: 320, y: 36, width: 1120, height: 864 };
-    const listing = async (n) => { await page.mouse.move(1439, 899); await wait(2500); await page.screenshot({ path: join(out, `${id}-${n}.png`), clip }); };
+    const listing = async (n) => { await page.mouse.move(1439, 899); await wait(2500); await page.screenshot({ path: join(out, `${id}-${n}.png`) }); };
     const key = async (k) => { await page.keyboard.press(k); await wait(500); };
     if (id === "excalidraw") {
       await page.mouse.click(900, 700);
