@@ -6,7 +6,7 @@ Requires Amble 0.2.8 or later and git on the computer it is installed on. Instal
 
 ## Data access and limits
 
-The song is stored on that computer. MIDI devices are used only when you choose them. Plugins run as trusted, unsandboxed code with the host user's access.
+The song is stored on that computer. Playback uses a small built-in synth; MIDI devices and `.mid` file import or export are not connected. Plugins run as trusted, unsandboxed code with the host user's access.
 
 ## Agent tools
 

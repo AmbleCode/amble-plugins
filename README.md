@@ -38,11 +38,10 @@ Want something that does not exist yet? Open a
 | **Amble Teams** | Coordinate agents and people in one workspace panel. | Apache-2.0 | 0.1.0-preview.7 | [AmbleCode/amble-teams](https://github.com/AmbleCode/amble-teams) |
 | **Terminal Appearance** | Customise terminal fonts and colours, preview changes and import a Ghostty appearance. | Apache-2.0 | 0.1.0-preview.4 | [AmbleCode/amble-terminal-appearance](https://github.com/AmbleCode/amble-terminal-appearance) |
 | **GitHub panel** | Worktree changes, history, branches, compare and Git tools in the workspace Explorer. | Apache-2.0 | 0.1.1 | [AmbleCode/amble-github-panel](https://github.com/AmbleCode/amble-github-panel) |
-| **VSCodium** | The VSCodium IDE surface in the workspace launcher and file routing. | MIT | 0.1.0-preview.1 | [AmbleCode/amble-vscodium-ide](https://github.com/AmbleCode/amble-vscodium-ide) |
+| **VSCodium** | Open and edit project files in VSCodium inside the Amble desktop app. VSCodium itself is a separate download. | MIT | 0.1.0-preview.1 | [AmbleCode/amble-vscodium-ide](https://github.com/AmbleCode/amble-vscodium-ide) |
 | **Amble Notebooks** | Write local Markdown notes in a workspace panel and reference them from your Amble agents. | Apache-2.0 | 0.1.0-preview.4 | [AmbleCode/amble-notebooks](https://github.com/AmbleCode/amble-notebooks) |
 | **Amble Craft Anything** | Study how a website, app or game works with real inspection tools, then have your connected agent build your own version. | Apache-2.0 | 0.2.11 | [AmbleCode/amble-craft-anything](https://github.com/AmbleCode/amble-craft-anything) |
 | **marimo Notebooks** | Find reactive Python notebooks and open the marimo editor on the host desktop. | Apache-2.0 | 0.1.6 | [AmbleCode/amble-research-marimo](https://github.com/AmbleCode/amble-research-marimo) |
-| **Amble Organization** | Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets. | Apache-2.0 | 0.1.0-preview.3 | [AmbleCode/amble-organization](https://github.com/AmbleCode/amble-organization) |
 | **Whiteboard** | Sketch diagrams in a workspace panel, with Amble agents drawing on the same board. | Apache-2.0 | 0.1.1 | [AmbleCode/amble-excalidraw](https://github.com/AmbleCode/amble-excalidraw) |
 | **Music Control** | Write and edit multitrack MIDI songs, with Amble agents editing the same song. | Apache-2.0 | 0.1.0 | [AmbleCode/amble-music-control](https://github.com/AmbleCode/amble-music-control) |
 
