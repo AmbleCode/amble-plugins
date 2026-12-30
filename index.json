@@ -520,7 +520,9 @@
         }
       ],
       "media": [
-        "https://raw.githubusercontent.com/AmbleCode/amble-excalidraw/4808689b0069a0c3adbed04fcc5409f918496d06/assets/demo/panel.png"
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/excalidraw/excalidraw-flow.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/excalidraw/excalidraw-board.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/excalidraw/excalidraw-edit.png"
       ],
       "submittedAt": "2026-12-23T02:04:37Z",
       "reviewedAt": "2026-12-23T02:04:37Z",
@@ -541,20 +543,25 @@
       },
       "repository": {
         "url": "https://github.com/AmbleCode/amble-music-control",
-        "commit": "e385f85163f5f81333d93b0708bef90993215fdc"
+        "commit": "9f4deb9de9711cbdd8abe9526f2f09f99fd39216"
       },
       "artifact": {
         "kind": "git",
         "remote": "https://github.com/AmbleCode/amble-music-control",
-        "commit": "e385f85163f5f81333d93b0708bef90993215fdc"
+        "commit": "9f4deb9de9711cbdd8abe9526f2f09f99fd39216"
       },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-music-control/9f4deb9de9711cbdd8abe9526f2f09f99fd39216/assets/icon.png",
       "links": [
         {
           "label": "Source",
           "url": "https://github.com/AmbleCode/amble-music-control"
         }
       ],
-      "media": [],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-melody.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-drums.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-select.png"
+      ],
       "submittedAt": "2026-12-22T15:54:07Z",
       "reviewedAt": "2026-12-22T15:54:07Z",
       "updatedAt": "2026-12-22T15:54:07Z",
