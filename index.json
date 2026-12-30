@@ -420,18 +420,18 @@
       },
       "repository": {
         "url": "https://github.com/AmbleCode/amble-craft-anything",
-        "commit": "c1168d860a1a77a82fbd5c962b4a81ab21f75c6a"
+        "commit": "23daa82cbdc0b3e25e7e72b6500748cce0d8b99b"
       },
       "artifact": {
         "kind": "release",
         "repository": "https://github.com/AmbleCode/amble-craft-anything",
-        "version": "0.2.9",
-        "tag": "v0.2.9",
-        "asset": "craft-anything-0.2.9.zip",
+        "version": "0.2.11",
+        "tag": "v0.2.11",
+        "asset": "craft-anything-0.2.11.zip",
         "checksums": "SHA256SUMS-craft-anything.txt",
-        "sha256": "3d3564f2c9ea1de752847cf3e830fe543274ff5d2fec293e1154d4ff9771d96f"
+        "sha256": "e0ce9d32760a8677c5b509bd389fab0ac9a14d119168a4f369fe08dde3bbca6d"
       },
-      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-craft-anything/c1168d860a1a77a82fbd5c962b4a81ab21f75c6a/assets/icon.png",
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-craft-anything/23daa82cbdc0b3e25e7e72b6500748cce0d8b99b/assets/icon.png",
       "links": [
         {
           "label": "Source",
@@ -443,10 +443,10 @@
         "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/project.png",
         "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/craft-anything/workbench.png"
       ],
-      "submittedAt": "2026-12-23T11:34:46Z",
-      "reviewedAt": "2026-12-23T11:34:46Z",
-      "updatedAt": "2026-12-23T11:34:46Z",
-      "publishedAt": "2026-12-23T11:34:46Z",
+      "submittedAt": "2026-12-29T10:20:04Z",
+      "reviewedAt": "2026-12-29T10:20:04Z",
+      "updatedAt": "2026-12-29T10:20:04Z",
+      "publishedAt": "2026-12-29T10:20:04Z",
       "installs": 48
     }
   ],
