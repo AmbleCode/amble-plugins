@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        amble: ["0.2.9"]
-        os: [ubuntu-latest]
+        amble: ["0.2.9", "0.2.8"]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:

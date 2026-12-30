@@ -1,6 +1,6 @@
 // Installs listed plugins on a released Amble host from npm and opens each one in its web app.
-import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { mkdirSync, openSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright";
 
@@ -40,7 +40,12 @@ git("add", "-A");
 git("commit", "-q", "-m", "Add readme");
 writeFileSync(join(project, "README.md"), "# Northwind Coffee\n\nOpening hours: 7 to 4.\n");
 
-results.start = amble("daemon", "start", "--home", home);
+const log = openSync(join(out, "daemon.log"), "a");
+const daemon = spawn(process.execPath, [cli, "daemon", "run", "--home", home], { env, stdio: ["ignore", log, log] });
+for (let i = 0; i < 120; i += 1) {
+  await new Promise((done) => setTimeout(done, 2000));
+  if (await fetch("http://127.0.0.1:6837/").then(() => true, () => false)) break;
+}
 results.version = amble("--version").out.trim();
 for (const [id] of plugins) {
   const install = amble("plugin", "install", `amble/${id}`, "--yes");
@@ -49,6 +54,12 @@ for (const [id] of plugins) {
 }
 await new Promise((done) => setTimeout(done, 15000));
 results.list = amble("plugin", "ls", "--json").out;
+const pins = JSON.parse(readFileSync("sources.json", "utf8"));
+const installed = parse(results.list);
+results.list = installed.map(({ id, status, enabled, addonVersion, agentToolCount }) => ({ id, status, enabled, addonVersion, agentToolCount }));
+results.wrong = plugins.map(([id]) => ({ id, want: pins[id].release.version, got: installed.find((p) => p.id === id) }))
+  .filter(({ want, got }) => got?.addonVersion !== want || got?.status !== "running")
+  .map(({ id, want, got }) => `${id}: want ${want}, got ${got?.addonVersion} ${got?.status}`);
 for (const [id] of plugins) results.plugins[id].logs = amble("plugin", "logs", id).out.slice(-1500);
 results.status = amble("daemon", "status", "--home", home, "--json").out;
 results.workspace = amble("workspace", "create", "--isolation", "local", "--path", project, "--json");
@@ -103,7 +114,9 @@ try {
   await shot("error").catch(() => {});
 } finally {
   await browser.close();
-  results.stop = amble("daemon", "stop", "--home", home).out.slice(-300);
+  daemon.kill();
   save();
 }
 console.log(JSON.stringify(results, null, 2));
+const failed = results.errors.length > 0 || results.wrong?.length !== 0;
+process.exit(failed ? 1 : 0);
