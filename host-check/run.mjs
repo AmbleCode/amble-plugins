@@ -50,6 +50,8 @@ for (const [id] of plugins) {
 }
 await new Promise((done) => setTimeout(done, 15000));
 results.list = amble("plugin", "ls", "--json").out;
+const installed = parse(results.list);
+results.list = installed.map(({ id, status, enabled, addonVersion, agentToolCount }) => ({ id, status, enabled, addonVersion, agentToolCount }));
 results.wrong = plugins.map(([id]) => ({ id, got: installed.find((p) => p.id === id) }))
   .filter(({ got }) => got?.status !== "running")
   .map(({ id, got }) => `${id}: ${got?.status}`);
