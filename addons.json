@@ -3,9 +3,9 @@
     "id": "amble-teams",
     "category": "plugin",
     "name": "Amble Teams",
-    "version": "0.1.0-preview.6",
+    "version": "0.1.0-preview.7",
     "directory": "extensions/amble-teams",
-    "releaseTag": "v0.1.0-preview.6",
+    "releaseTag": "v0.1.0-preview.7",
     "license": "Apache-2.0",
     "summary": "Coordinate agents and people in one workspace panel.",
     "overview": [

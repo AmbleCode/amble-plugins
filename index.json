@@ -76,18 +76,18 @@
       },
       "repository": {
         "url": "https://github.com/AmbleCode/amble-teams",
-        "commit": "a24d972229964b7cfab534fe156e36c535a8bdee"
+        "commit": "f142f27d4c8d34c393e10bb266eef1e420abd2fe"
       },
       "artifact": {
         "kind": "release",
         "repository": "https://github.com/AmbleCode/amble-teams",
-        "version": "0.1.0-preview.6",
-        "tag": "v0.1.0-preview.6",
-        "asset": "amble-teams-0.1.0-preview.6.zip",
+        "version": "0.1.0-preview.7",
+        "tag": "v0.1.0-preview.7",
+        "asset": "amble-teams-0.1.0-preview.7.zip",
         "checksums": "SHA256SUMS-amble-teams.txt",
-        "sha256": "babc45f6a88e64a07dba2a68f6b24d5b69231696d9df0be290d030855aaf76fe"
+        "sha256": "f4b4033a9d477fbe32bbb9bc9ed2b84712e3424874f56687d5f251f03f7b6bf6"
       },
-      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-teams/a24d972229964b7cfab534fe156e36c535a8bdee/assets/icon.png",
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-teams/f142f27d4c8d34c393e10bb266eef1e420abd2fe/assets/icon.png",
       "links": [
         {
           "label": "Source",
@@ -99,10 +99,10 @@
         "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-teams/task-detail.png",
         "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-teams/team-map.png"
       ],
-      "submittedAt": "2026-12-19T07:41:55Z",
-      "reviewedAt": "2026-12-19T07:41:55Z",
-      "updatedAt": "2026-12-19T07:41:55Z",
-      "publishedAt": "2026-12-19T07:41:55Z",
+      "submittedAt": "2026-12-22T05:57:12Z",
+      "reviewedAt": "2026-12-22T05:57:12Z",
+      "updatedAt": "2026-12-22T05:57:12Z",
+      "publishedAt": "2026-12-22T05:57:12Z",
       "installs": 45
     },
     {
