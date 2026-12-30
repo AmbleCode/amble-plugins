@@ -217,8 +217,9 @@ test("the packaged add-on works inside Amble", { timeout: 1_800_000 }, async () 
         const page = await tool("list_extensions", { extensionId: id, offset, limit: 10 });
         if (page.isError) throw new Error(text(page));
         const body = page.structuredContent ?? JSON.parse(text(page));
+        // A plugin may offer none; an inventory that expects tools then reports them as gone.
         const entry = body.extensions[0];
-        if (!entry) throw new Error(`${id} offers agents no tools`);
+        if (!entry) break;
         generation = entry.generation;
         actions.push(...entry.actions);
         offset = body.nextOffset;

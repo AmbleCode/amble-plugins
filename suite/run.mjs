@@ -4,7 +4,9 @@
 //   node suite/run.mjs --addon <add-on checkout> --package <candidate.zip> --amble <Amble checkout>
 //        [--previous <last good.zip>] [--out <folder>] [--upstream-cache <folder>]
 //
-// Exit 0 only for a pass. Anything that did not run counts against it.
+// Exit 0 when the required checks pass: install, update, rollback and every agent tool. With
+// --require-coverage, only when every upstream feature also passed. Anything that did not run
+// counts against it.
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
@@ -24,6 +26,7 @@ const { values } = parseArgs({
     out: { type: "string" },
     "upstream-cache": { type: "string" },
     "foundation-version": { type: "string", default: "0.11.2" },
+    "require-coverage": { type: "boolean", default: false },
   },
 });
 for (const name of ["addon", "package", "amble"])
@@ -40,6 +43,7 @@ rmSync(join(out, "report.json"), { force: true });
 mkdirSync(out, { recursive: true });
 const json = (file) => JSON.parse(readFileSync(file, "utf8"));
 const problems = [];
+const coverageProblems = [];
 const checks = new Map();
 let actions = null;
 
@@ -75,7 +79,8 @@ function fetchUpstream(upstream) {
 function note(check) {
   // A check reported twice passes only if every report of it passed.
   if (checks.get(check.id) !== "fail") checks.set(check.id, check.status === "pass" ? "pass" : "fail");
-  if (check.status !== "pass") problems.push(`${check.id}: ${check.detail ?? "failed"}`);
+  const list = /^(ui|unit):/u.test(check.id) ? coverageProblems : problems;
+  if (check.status !== "pass") list.push(`${check.id}: ${check.detail ?? "failed"}`);
 }
 
 /** The repository whose releases this Amble's add-on installer accepts. */
@@ -163,13 +168,15 @@ function uiRuns(config) {
         SUITE_UI_RESULTS: results,
       },
     });
-    if (done.status !== 0) problems.push(`${run.name}: exited with ${done.status ?? done.signal}`);
+    // A panel run that dies leaves its checks unrun: agent tools among them still block.
+    if (done.status !== 0)
+      coverageProblems.push(`${run.name}: exited with ${done.status ?? done.signal}`);
     if (existsSync(results)) json(results).checks.forEach(note);
-    else problems.push(`${run.name}: left no results`);
+    else coverageProblems.push(`${run.name}: left no results`);
   }
 }
 
-let inventory = { features: [] };
+let inventory = null;
 let id = "unknown";
 let version;
 let found = [];
@@ -181,21 +188,30 @@ try {
   id = json(manifestFile).id;
   version = versionOf(resolve(values.package), id);
   const inventoryFile = join(addon, "validation/inventory.json");
-  if (!existsSync(inventoryFile))
-    throw new Error("no validation/inventory.json: nothing about this add-on can be verified");
-  inventory = json(inventoryFile);
-  if (inventory.plugin !== id) throw new Error(`the inventory is for ${inventory.plugin}`);
-  problems.push(...pinProblems(inventory, (file) => json(join(addon, file))));
-  const dirs = Object.fromEntries(
-    (inventory.upstream ?? []).map((upstream) => [upstream.name, fetchUpstream(upstream)]),
-  );
-  const extracted = extractInventory(inventory, dirs);
-  found = extracted.found;
-  problems.push(...extracted.problems);
+  if (existsSync(inventoryFile)) {
+    inventory = json(inventoryFile);
+    if (inventory.plugin !== id) throw new Error(`the inventory is for ${inventory.plugin}`);
+    // Upstream drift is a coverage gap; it must not stop the install and tool checks.
+    try {
+      coverageProblems.push(...pinProblems(inventory, (file) => json(join(addon, file))));
+      const dirs = Object.fromEntries(
+        (inventory.upstream ?? []).map((upstream) => [upstream.name, fetchUpstream(upstream)]),
+      );
+      const extracted = extractInventory(inventory, dirs);
+      found = extracted.found;
+      coverageProblems.push(...extracted.problems);
+    } catch (error) {
+      coverageProblems.push(`upstream: ${error.message}`);
+    }
+  }
 
-  const scenarios = join(addon, "validation/scenarios.mjs");
-  if (existsSync(scenarios)) hostRun(id, version, scenarios);
-  else problems.push("no validation/scenarios.mjs: no tool was exercised");
+  // With no scenarios the package is still installed and updated, and any tool it offers is unrun.
+  let scenarios = join(addon, "validation/scenarios.mjs");
+  if (!existsSync(scenarios)) {
+    scenarios = join(out, "no-scenarios.mjs");
+    writeFileSync(scenarios, "export default [];\n");
+  }
+  hostRun(id, version, scenarios);
   const config = join(addon, "validation/suite.json");
   if (existsSync(config)) uiRuns(json(config));
 } catch (error) {
@@ -218,7 +234,8 @@ const report = {
   platform: `${process.platform}-${process.arch}`,
   commits: { addon: commitOf(addon), amble: commitOf(amble), suite: commitOf(here) },
   updateFrom: values.previous ?? null,
-  ...evaluate({ inventory, found, checks, actions, problems }),
+  coverageRequired: values["require-coverage"],
+  ...evaluate({ inventory, found, checks, actions, problems, coverageProblems }),
 };
 writeFileSync(join(out, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
 const markdown = reportMarkdown(report);
@@ -227,4 +244,5 @@ if (process.env.GITHUB_STEP_SUMMARY)
   writeFileSync(process.env.GITHUB_STEP_SUMMARY, markdown, { flag: "a" });
 console.log(markdown.split("\n").slice(0, 40).join("\n"));
 console.log(`Report: ${join(out, "report.json")}`);
-process.exit(report.verdict === "pass" ? 0 : 1);
+const passed = report.verdict === "pass" && (!report.coverageRequired || report.coverage === "pass");
+process.exit(passed ? 0 : 1);

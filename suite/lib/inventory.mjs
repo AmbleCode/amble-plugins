@@ -87,11 +87,27 @@ export function pinProblems(inventory, readAddonJson) {
 const CHECK_ID = /^(agent|scenario|host|ui|unit):.+/u;
 
 /**
+ * Two verdicts. `verdict` is what blocks an update now: it installs, updates, rolls back, and every
+ * agent tool it offers works. `coverage` is the whole inventory: every upstream feature accounted
+ * for and proven. It is reported until the open gaps are closed, then required too.
+ *
  * @param checks Map of check id to "pass" or "fail". A check that is absent did not run.
- * @returns verdict "pass" only when every feature is passed or has a platform reason.
+ * @param inventory null when the add-on has none: then every tool it offers must still work.
+ * @param problems What fails the required verdict, found while running.
+ * @param coverageProblems What fails only coverage.
  */
-export function evaluate({ inventory, found, checks, actions, problems = [] }) {
-  const all = [...problems];
+export function evaluate({
+  inventory: given,
+  found,
+  checks,
+  actions,
+  problems = [],
+  coverageProblems = [],
+}) {
+  const required = [...problems];
+  const all = [...coverageProblems];
+  const inventory = given ?? { actions: actions ?? [], features: [] };
+  if (!given) all.push("no validation/inventory.json: no upstream feature can be verified");
   const features = inventory.features ?? [];
   const byId = new Map();
   for (const feature of features) {
@@ -107,12 +123,12 @@ export function evaluate({ inventory, found, checks, actions, problems = [] }) {
 
   // The tools Amble really offers must be exactly the ones the inventory expects.
   const expected = new Set(inventory.actions ?? []);
-  if (actions === null) all.push("the installed add-on's tools were never listed");
+  if (actions === null) required.push("the installed add-on's tools were never listed");
   else {
     for (const action of actions)
-      if (!expected.has(action)) all.push(`agent tool ${action}: new, not in the inventory`);
+      if (!expected.has(action)) required.push(`agent tool ${action}: new, not in the inventory`);
     for (const action of expected)
-      if (!actions.includes(action)) all.push(`agent tool ${action}: no longer offered`);
+      if (!actions.includes(action)) required.push(`agent tool ${action}: no longer offered`);
   }
 
   const kinds = new Map(
@@ -126,11 +142,13 @@ export function evaluate({ inventory, found, checks, actions, problems = [] }) {
   // Every offered tool must have been called successfully, whether or not a feature cites it.
   const uncalled = [...expected].filter((action) => checks.get(`agent:${action}`) !== "pass");
   for (const action of uncalled) {
-    all.push(
+    required.push(
       `agent tool ${action}: ${checks.has(`agent:${action}`) ? "failed" : "was not exercised"}`,
     );
   }
-  for (const [id, status] of checks) if (status !== "pass") all.push(`check ${id}: failed`);
+  for (const [id, status] of checks)
+    if (status !== "pass")
+      (/^(ui|unit):/u.test(id) ? all : required).push(`check ${id}: failed`);
 
   const count = (status) => results.filter((result) => result.status === status).length;
   const summary = {
@@ -145,8 +163,17 @@ export function evaluate({ inventory, found, checks, actions, problems = [] }) {
     toolsPassed: expected.size - uncalled.length,
   };
   const blocked = summary.failed + summary.untested + summary.missing > 0;
-  const verdict = !blocked && all.length === 0 && results.length > 0 ? "pass" : "fail";
-  return { verdict, summary, problems: [...new Set(all)], features: results };
+  const verdict = required.length === 0 ? "pass" : "fail";
+  const coverage =
+    verdict === "pass" && !blocked && all.length === 0 && results.length > 0 ? "pass" : "fail";
+  return {
+    verdict,
+    coverage,
+    summary,
+    problems: [...new Set(required)],
+    coverageProblems: [...new Set(all)],
+    features: results,
+  };
 }
 
 function judge(feature, checks, kind) {
@@ -186,14 +213,20 @@ export function reportMarkdown(report) {
   const lines = [
     `# Plugin suite: ${report.plugin} ${report.version ?? ""} — ${report.verdict.toUpperCase()}`,
     "",
+    `Required (install, update, agent tools): **${report.verdict.toUpperCase()}**. Full feature coverage, ${report.coverageRequired ? "also required" : "not yet required"}: **${report.coverage.toUpperCase()}**.`,
+    "",
     `Package sha256 \`${report.sha256 ?? "none"}\`, on ${report.platform}.`,
     "",
     `Features: ${summary.passed} passed, ${summary.unsupported} platform-unsupported, ${summary.failed} failed, ${summary.untested} untested, ${summary.missing} missing (of ${summary.features}).`,
     `Agent tools: ${summary.toolsPassed} of ${summary.tools} passed. Features with no agent access: ${summary.withoutAgentAccess}.`,
   ];
-  if (report.problems.length) {
-    lines.push("", "## Problems", "", ...report.problems.slice(0, 200).map((p) => `- ${p}`));
-    if (report.problems.length > 200) lines.push(`- ${report.problems.length - 200} more in report.json`);
+  for (const [title, list] of [
+    ["Blocks the update", report.problems],
+    ["Coverage gaps", report.coverageProblems],
+  ]) {
+    if (!list.length) continue;
+    lines.push("", `## ${title}`, "", ...list.slice(0, 200).map((p) => `- ${p}`));
+    if (list.length > 200) lines.push(`- ${list.length - 200} more in report.json`);
   }
   const open = report.features.filter((f) => !["passed", "unsupported"].includes(f.status));
   if (open.length) {

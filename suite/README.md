@@ -4,6 +4,16 @@ A plugin version ships only when its exact package passes this suite inside Ambl
 `sources.json` that moves is checked by `.github/workflows/plugin-suite.yml`; a failed pin is not
 merged, so users stay on the last good version.
 
+## Two verdicts
+
+| Verdict | Covers | Effect now |
+| --- | --- | --- |
+| Required | Install, damaged update keeps the previous version, update, Amble tools reaching the agent, and every agent tool the plugin offers. | Fails the run. |
+| Coverage | Every upstream feature in the inventory, panel checks, upstream drift. | Reported. `--require-coverage` makes it fail the run; turn that on in the workflow once the gaps are closed. |
+
+A plugin with no `validation/` folder is still installed and updated. If it offers agents any tool,
+the run fails until scenarios call it.
+
 ## Run it
 
 ```
@@ -12,7 +22,7 @@ node suite/run.mjs --addon <add-on checkout> --package <dir>/<id>-<version>.zip 
 ```
 
 The Amble checkout needs `npm ci`, `npm run postinstall` and `npm run build:server` in `app/`.
-Exit 0 is a pass. `report.json` and `report.md` in the output folder say what happened. No model
+Exit 0 means the required checks passed. `report.json` and `report.md` in the output folder say what happened. No model
 key is used. From Amble, open this repository as a workspace and ask an agent to run the command,
 or run it in a workspace terminal.
 
@@ -26,8 +36,8 @@ or run it in a workspace terminal.
 3. Creates an agent, takes the Amble MCP server from the session configuration Amble injected, and
    runs the add-on's scenarios through `list_extensions` and `call_extension`.
 4. Runs the add-on's panel checks, if it has any.
-5. Passes only if every feature passed or has a platform reason, and every offered tool was called
-   successfully. Nothing skipped or unrun counts as passed.
+5. Required: every offered tool was called successfully and the install and update steps passed.
+   Coverage: every feature passed or has a platform reason. Nothing skipped or unrun counts as passed.
 
 A scripted model cannot show that a real model picks the right tool, understands the descriptions
 and schemas, or makes something good with them.

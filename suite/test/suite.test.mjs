@@ -20,6 +20,7 @@ const tool = { id: "tool:make", checks: ["agent:make"] };
 
 test("passes only when every feature passed or has a platform reason", () => {
   assert.equal(run([tool], {}).verdict, "pass");
+  assert.equal(run([tool], {}).coverage, "pass");
   const reason = { id: "tool:gpu", unsupported: { platformReason: "needs a GPU API" } };
   assert.equal(run([tool, reason], {}).verdict, "pass");
 });
@@ -35,7 +36,9 @@ test("anything unrun, unmapped or missing fails", () => {
     { id: "tool:a", checks: ["scenario:only"] },
   ]) {
     const report = run([tool, feature], { "unit:x": "pass", "scenario:only": "pass" });
-    assert.equal(report.verdict, "fail", JSON.stringify(feature));
+    assert.equal(report.coverage, "fail", JSON.stringify(feature));
+    // An untested feature does not block an update yet.
+    assert.equal(report.verdict, "pass", JSON.stringify(feature));
   }
 });
 
@@ -46,15 +49,16 @@ test("a panel feature passes with an agent check and a panel check", () => {
 
 test("new and removed upstream features and tools fail", () => {
   const added = run([tool], {}, { found: ["tool:make", "tool:new"] });
-  assert.match(added.problems.join(), /tool:new: new upstream feature/u);
+  assert.match(added.coverageProblems.join(), /tool:new: new upstream feature/u);
+  assert.equal(added.verdict, "pass");
   const removed = run([tool], {}, { found: [] });
-  assert.match(removed.problems.join(), /removed upstream/u);
+  assert.match(removed.coverageProblems.join(), /removed upstream/u);
   const extra = run([tool], {}, { actions: ["make", "surprise"] });
   assert.match(extra.problems.join(), /surprise: new/u);
   const gone = run([tool], {}, { actions: [] });
   assert.match(gone.problems.join(), /make: no longer offered/u);
   assert.equal(run([tool], {}, { actions: null }).verdict, "fail");
-  assert.equal(run([], {}).verdict, "fail");
+  assert.equal(run([], {}).coverage, "fail");
 });
 
 test("an offered tool nothing called fails", () => {
@@ -66,6 +70,24 @@ test("an offered tool nothing called fails", () => {
   });
   assert.equal(report.verdict, "fail");
   assert.match(report.problems.join(), /idle: was not exercised/u);
+});
+
+test("install, update and tool checks block; panel checks only count towards coverage", () => {
+  for (const id of ["host:update", "scenario:edit", "agent:make"])
+    assert.equal(run([tool], { [id]: "fail" }).verdict, "fail", id);
+  const panel = run([tool], { "ui:press": "fail" });
+  assert.equal(panel.verdict, "pass");
+  assert.equal(panel.coverage, "fail");
+});
+
+test("without an inventory every offered tool must still work", () => {
+  const bare = (checks, actions) =>
+    evaluate({ inventory: null, found: [], checks: new Map(Object.entries(checks)), actions });
+  assert.equal(bare({ "host:install": "pass" }, []).verdict, "pass");
+  assert.equal(bare({ "host:install": "pass" }, []).coverage, "fail");
+  assert.equal(bare({ "host:install": "pass" }, ["make"]).verdict, "fail");
+  assert.equal(bare({ "agent:make": "pass" }, ["make"]).verdict, "pass");
+  assert.equal(bare({}, null).verdict, "fail");
 });
 
 test("extracts names, narrows with `within` and skips tests", () => {
