@@ -2,12 +2,14 @@
 // It installs the candidate package the way a person does, then uses its tools the way an agent
 // does: through the MCP server Amble injects into the agent's session.
 import { createHash } from "node:crypto";
+import { appendFileSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import pino from "pino";
 import { expect, test, vi } from "vitest";
 import { DaemonClient } from "../test-utils/daemon-client.js";
 import { createTestAgentClients } from "../test-utils/fake-agent-client.js";
@@ -32,7 +34,8 @@ interface Release {
 async function release(id: string, file: string, version: string): Promise<Release> {
   const bytes = await readFile(file);
   const sha256 = createHash("sha256").update(bytes).digest("hex");
-  const base = `https://github.com/AmbleCode/amble-releases/releases/download/${id}-v${version}/`;
+  // Where this Amble's installer accepts add-on releases from; run.mjs reads it from the installer.
+  const base = `https://github.com/${env("SUITE_RELEASES")}/releases/download/${id}-v${version}/`;
   return {
     version,
     sha256,
@@ -117,6 +120,9 @@ test("the packaged add-on works inside Amble", { timeout: 1_800_000 }, async () 
     await save();
   };
 
+  // Written synchronously, so a crash of the host still shows the step it happened in.
+  const trace = (line: string) =>
+    appendFileSync(`${out}.trace.log`, `${new Date().toISOString()} ${line}\n`);
   const root = await mkdtemp(path.join(tmpdir(), "plugin-suite-"));
   const workspaceDirectory = path.join(root, "workspace");
   await mkdir(workspaceDirectory);
@@ -126,6 +132,10 @@ test("the packaged add-on works inside Amble", { timeout: 1_800_000 }, async () 
     daemonVersion: env("SUITE_AMBLE_VERSION"),
     foundationVersion: env("SUITE_FOUNDATION_VERSION"),
     pluginsEnabled: true,
+    logger: pino(
+      { level: "info" },
+      pino.destination({ dest: `${out}.daemon.log`, sync: true }),
+    ),
     agentClients: createTestAgentClients({
       beforeCreateSession: async (config) => {
         session = config;
@@ -223,6 +233,13 @@ test("the packaged add-on works inside Amble", { timeout: 1_800_000 }, async () 
 
     const passed = new Set<string>();
     const failed = new Map<string, string>();
+    // Rewritten after each scenario, so results so far survive a later crash.
+    const recordTools = () => {
+      for (let index = checks.length - 1; index >= 0; index -= 1)
+        if (checks[index]!.id.startsWith("agent:")) checks.splice(index, 1);
+      for (const action of new Set([...passed, ...failed.keys()]))
+        record(`agent:${action}`, failed.get(action));
+    };
     for (const scenario of scenarios.default as Array<{
       name: string;
       run: (context: unknown) => Promise<void>;
@@ -231,6 +248,7 @@ test("the packaged add-on works inside Amble", { timeout: 1_800_000 }, async () 
       const invoke = async (action: string, args: Record<string, unknown>) => {
         results.calls += 1;
         called.add(action);
+        trace(`${scenario.name} ${action}`);
         return tool("call_extension", { extensionId: id, action, generation, arguments: args });
       };
       try {
@@ -256,11 +274,9 @@ test("the packaged add-on works inside Amble", { timeout: 1_800_000 }, async () 
         for (const action of called) failed.set(action, `${scenario.name}: ${String(error)}`);
         record(`scenario:${scenario.name}`, error);
       }
+      recordTools();
       await save();
     }
-    for (const action of new Set([...passed, ...failed.keys()]))
-      record(`agent:${action}`, failed.get(action));
-    await save();
   } finally {
     await save();
     await mcp.close().catch(() => undefined);

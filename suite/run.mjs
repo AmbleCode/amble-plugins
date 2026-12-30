@@ -77,11 +77,25 @@ function note(check) {
   if (check.status !== "pass") problems.push(`${check.id}: ${check.detail ?? "failed"}`);
 }
 
+/** The repository whose releases this Amble's add-on installer accepts. */
+function releaseRepository() {
+  const installer = join(
+    amble,
+    "app/packages/server/src/features/plugin-inventory/addon-download/install.ts",
+  );
+  const found = /github\.com\/(AmbleCode\/[A-Za-z0-9._-]+)\/releases\/download/u.exec(
+    readFileSync(installer, "utf8").replaceAll("\\", ""),
+  );
+  if (!found) throw new Error("cannot tell where this Amble downloads add-ons from");
+  return found[1];
+}
+
 function hostRun(id, version, scenarios) {
   const server = join(amble, "app/packages/server");
   const folder = join(server, "src/server/zz-plugin-suite");
   const results = join(out, "host.json");
-  rmSync(results, { force: true });
+  for (const file of [results, `${results}.trace.log`, `${results}.daemon.log`])
+    rmSync(file, { force: true });
   mkdirSync(folder, { recursive: true });
   try {
     copyFileSync(join(here, "host/plugin-suite.test.ts"), join(folder, "plugin-suite.test.ts"));
@@ -101,6 +115,7 @@ function hostRun(id, version, scenarios) {
         env: {
           ...process.env,
           SUITE_PLUGIN_ID: id,
+          SUITE_RELEASES: releaseRepository(),
           SUITE_VERSION: version,
           SUITE_PACKAGE: resolve(values.package),
           SUITE_SCENARIOS: scenarios,

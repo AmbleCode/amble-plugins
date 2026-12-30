@@ -132,6 +132,7 @@ jobs:
           path: |
             report/*.json
             report/*.md
+            report/*.log
           if-no-files-found: error
 
   gate:
