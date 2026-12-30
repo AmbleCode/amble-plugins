@@ -141,12 +141,12 @@ try {
       await page.mouse.click(900, 700);
       await wait(1500);
       const label = async (x, y, text) => { await page.mouse.dblclick(x, y); await wait(500); await page.keyboard.type(text); await key("Escape"); };
-      const boxes = [["r", 420, "Idea"], ["d", 720, "Review"], ["o", 1020, "Ship"]];
+      const boxes = [["r", 620, "Idea"], ["d", 900, "Review"], ["o", 1180, "Ship"]];
       for (const [k, x, text] of boxes) { await key(k); await drag(x, 330, x + 200, 450); await key("Escape"); await label(x + 100, 390, text); }
-      for (const x of [620, 920]) { await key("a"); await drag(x + 8, 390, x + 92, 390); await key("Escape"); }
+      for (const x of [820, 1100]) { await key("a"); await drag(x + 8, 390, x + 72, 390); await key("Escape"); }
       await listing("board");
-      await key("r"); await drag(720, 560, 920, 660); await key("Escape"); await label(820, 610, "Fix");
-      await key("a"); await drag(820, 458, 820, 552); await key("Escape");
+      await key("r"); await drag(900, 560, 1100, 660); await key("Escape"); await label(1000, 610, "Fix");
+      await key("a"); await drag(1000, 458, 1000, 552); await key("Escape");
       await listing("flow");
       await page.mouse.click(900, 760);
       await key("Control+a");
@@ -156,6 +156,8 @@ try {
       await listing("melody");
       await page.getByText("+ Drums", { exact: true }).click();
       await wait(1500);
+      await page.getByText("Drums", { exact: true }).last().click();
+      await wait(800);
       for (let i = 0; i < 8; i += 1) await drag(612 + i * 96, i % 2 ? 532 : 596, 650 + i * 96, i % 2 ? 532 : 596);
       await listing("drums");
       await page.getByText("Select", { exact: true }).click();
