@@ -171,9 +171,9 @@
     "id": "research-marimo",
     "category": "plugin",
     "name": "marimo Notebooks",
-    "version": "0.1.4",
+    "version": "0.1.6",
     "directory": "plugin-examples/research-marimo",
-    "releaseTag": "v0.1.4",
+    "releaseTag": "v0.1.6",
     "license": "Apache-2.0",
     "summary": "Find reactive Python notebooks and open the marimo editor on the host desktop.",
     "overview": [
