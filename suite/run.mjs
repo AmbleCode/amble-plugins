@@ -7,7 +7,8 @@
 // Exit 0 only for a pass. Anything that did not run counts against it.
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -100,6 +101,9 @@ function hostRun(id, version, scenarios) {
   try {
     copyFileSync(join(here, "host/plugin-suite.test.ts"), join(folder, "plugin-suite.test.ts"));
     const previous = values.previous ? resolve(values.previous) : "";
+    // Windows runners give an 8.3 temporary path (RUNNER~1). Watching a folder by that name
+    // trips a libuv assertion that kills the host, so hand the run the long name.
+    const temporary = realpathSync.native(tmpdir());
     const run = spawnSync(
       process.execPath,
       [
@@ -114,6 +118,8 @@ function hostRun(id, version, scenarios) {
         timeout: 45 * 60_000,
         env: {
           ...process.env,
+          TEMP: temporary,
+          TMP: temporary,
           SUITE_PLUGIN_ID: id,
           SUITE_RELEASES: releaseRepository(),
           SUITE_VERSION: version,
