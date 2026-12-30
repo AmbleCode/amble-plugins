@@ -27,11 +27,13 @@
     }
   ],
   "media": [
-    "https://raw.githubusercontent.com/AmbleCode/amble-excalidraw/4808689b0069a0c3adbed04fcc5409f918496d06/assets/demo/panel.png"
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/excalidraw/excalidraw-flow.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/excalidraw/excalidraw-board.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/excalidraw/excalidraw-edit.png"
   ],
   "submittedAt": "2026-12-23T02:04:37Z",
   "reviewedAt": "2026-12-23T02:04:37Z",
   "updatedAt": "2026-12-23T02:04:37Z",
   "publishedAt": "2026-12-23T02:04:37Z",
-  "readme": "Sketch diagrams and whiteboards in a workspace panel, with Amble agents drawing on the same board.\n\nA person draws in the panel and the workspace's Amble agent draws on the same Excalidraw board through native tools. One stored board per workspace, with one undo history. No second AI chat, model picker or key.\n\n## Setup and settings\n\n- Requires Amble 0.2.8 or later, and git on the computer it is installed on.\n\n- Install and enable it, then open Whiteboard from the Command Center.\n\n## Data access and limits\n\nStores one board per workspace on the computer it is installed on. The drawing surface runs in a sandboxed frame with its fonts built in, so it works offline."
+  "readme": "Whiteboard puts the Excalidraw drawing surface in a workspace panel. You draw by hand and the workspace's Amble agent draws on the same board, with one stored board and one undo history. It adds no AI chat, model picker or key.\n\n## Setup and settings\n\nRequires Amble 0.2.8 or later and git on the computer it is installed on. Install and enable it in Settings > Plugins, then open Whiteboard from the Command Center.\n\n## Data access and limits\n\nOne board per workspace is stored on that computer. The drawing surface runs in a sandboxed frame with its fonts built in, so it works offline. Images on a board are limited to 8 MB, and collaboration, libraries and Mermaid import are not connected. Plugins run as trusted, unsandboxed code with the host user's access.\n\n## Agent tools\n\n- `get_whiteboard` reads the board.\n- `apply_whiteboard_edit` adds, connects, changes and removes elements, or replaces the scene.\n- `undo_whiteboard_edit` and `redo_whiteboard_edit` move through the shared history.\n\n## Credits\n\nBuilt by Amble on [Excalidraw](https://github.com/excalidraw/excalidraw) (MIT). The plugin's THIRD_PARTY_NOTICES.md lists every bundled package and font."
 }
