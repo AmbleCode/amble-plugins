@@ -67,14 +67,14 @@
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/terminal-appearance/applied-terminal.png"
     ],
     "release": {
-      "version": "0.1.0-preview.3",
-      "tag": "v0.1.0-preview.3",
-      "asset": "terminal-appearance-0.1.0-preview.3.zip",
+      "version": "0.1.0-preview.4",
+      "tag": "v0.1.0-preview.4",
+      "asset": "terminal-appearance-0.1.0-preview.4.zip",
       "checksums": "SHA256SUMS-terminal-appearance.txt",
-      "sha256": "d55f587d3c6e87dedb82a1c7602fb25397cd39d4caac5bd1a18c80ca5a16c7b0",
-      "bytes": 62612,
-      "commit": "560cbc21389fc7330e7e288f243740097ca2324f",
-      "publishedAt": "2026-12-18T21:31:39Z"
+      "sha256": "aeb677a198287ee6d0edcb6c6677e41242fef2a63c8d6de8ee067e16061aeec2",
+      "bytes": 47515,
+      "commit": "819410360d975d417b1c2a482181733918621023",
+      "publishedAt": "2026-12-22T05:59:50Z"
     }
   },
   "github-panel": {

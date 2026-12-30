@@ -53,9 +53,9 @@
     "id": "terminal-appearance",
     "category": "plugin",
     "name": "Terminal Appearance",
-    "version": "0.1.0-preview.3",
+    "version": "0.1.0-preview.4",
     "directory": "extensions/terminal-appearance",
-    "releaseTag": "v0.1.0-preview.3",
+    "releaseTag": "v0.1.0-preview.4",
     "license": "Apache-2.0",
     "summary": "Customize terminal fonts and colors, preview changes and import a Ghostty appearance.",
     "overview": [
