@@ -81,14 +81,14 @@
     "repository": "https://github.com/AmbleCode/amble-github-panel",
     "icon": "assets/icon.png",
     "release": {
-      "version": "0.1.0-preview.2",
-      "tag": "v0.1.0-preview.2",
-      "asset": "github-panel-0.1.0-preview.2.zip",
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "asset": "github-panel-0.1.1.zip",
       "checksums": "SHA256SUMS-github-panel.txt",
-      "sha256": "7e8de0321c5edffd89e03193e2d4afa7dcbdc8421209aa2116a60d015781cde0",
-      "bytes": 17563,
-      "commit": "f1c9c44eb200b9d46109aba89999eae6a7464b22",
-      "publishedAt": "2026-12-18T21:35:52Z"
+      "sha256": "12c949850311634100cd5bd973de0755d83b68957059fa92c34ed79fe760fa52",
+      "bytes": 12277,
+      "commit": "eaa3ea3cce958a3dac01fc34088c8bfc25e2d133",
+      "publishedAt": "2026-12-22T06:59:58Z"
     },
     "media": [
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/github-panel/changes-diff.png",

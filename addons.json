@@ -104,9 +104,9 @@
     "id": "github-panel",
     "category": "plugin",
     "name": "GitHub panel",
-    "version": "0.1.0-preview.2",
+    "version": "0.1.1",
     "directory": "extensions/github-panel",
-    "releaseTag": "v0.1.0-preview.2",
+    "releaseTag": "v0.1.1",
     "license": "Apache-2.0",
     "summary": "Worktree changes, history, branches, compare and Git tools in the workspace Explorer.",
     "overview": [
