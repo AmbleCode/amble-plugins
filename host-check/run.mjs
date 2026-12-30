@@ -107,9 +107,13 @@ try {
       if (entry.commands.includes("No matches")) entry.openError = "no command";
       await page.keyboard.press("Enter");
     } else {
-      await page.mouse.click(1423, 18);
+      const explorer = page.getByText("Changes", { exact: true }).filter({ visible: true }).first();
+      if (!(await explorer.isVisible().catch(() => false))) await page.mouse.click(1423, 18);
       await wait(2000);
-      await page.getByText("GitHub", { exact: true }).filter({ visible: true }).first().click({ timeout: 8000 }).catch((e) => (entry.openError = e.message.slice(0, 200)));
+      await page.mouse.click(1388, 18);
+      await wait(2000);
+      entry.menu = await body();
+      await page.getByText(/^GitHub/u).filter({ visible: true }).last().click({ timeout: 8000 }).catch((e) => (entry.openError = e.message.slice(0, 200)));
     }
     await wait(5000);
     const allow = page.getByText("Allow on this device").first();
@@ -122,6 +126,62 @@ try {
     await shot(`plugin-${id}`);
     save();
   }
+
+  // Organization: create a small demo chart, check the core actions and take the listing images.
+  await page.goto(url);
+  await wait(4000);
+  await page.locator('[data-testid$="-dismiss"]').first().click({ timeout: 2000 }).catch(() => {});
+  await page.keyboard.press("Control+k");
+  await page.getByTestId("command-center-input").fill("Organization");
+  await wait(1500);
+  await page.keyboard.press("Enter");
+  await wait(4000);
+  const field = (label) => page.getByLabel(label, { exact: true }).filter({ visible: true }).first();
+  const press = async (label) => { await page.getByRole("button", { name: label, exact: true }).filter({ visible: true }).first().click({ timeout: 10000 }); await wait(1800); };
+  await field("Organization name").fill("Northwind Coffee");
+  await field("CEO Bot id").fill("bot-avery");
+  await press("Create Organization");
+  for (const [kind, title, bot] of [["Coordinator", "Operations lead", "bot-casey"], ["Coordinator", "Marketing lead", "bot-riley"]]) {
+    await press(kind);
+    await field("Role title").fill(title);
+    await field("Bot id").fill(bot);
+    await press("Add to Organization");
+  }
+  await press("Add report to Operations lead");
+  await press("Worker");
+  await field("Role title").fill("Stock keeper");
+  await field("Bot id").fill("bot-sam");
+  await press("Add to Organization");
+  await press("Budget for Operations lead");
+  await field("Token limit per month").fill("2000000");
+  await press("Save budget");
+  for (const [role, goal] of [["Operations lead", "Keep the bean order ahead of weekend demand"], ["Marketing lead", "Draft the spring menu announcement"], ["Stock keeper", "Count the storeroom every Monday"]]) {
+    await press(`Set goal for ${role}`);
+    await field("Goal").fill(goal);
+    await press("Add goal");
+  }
+  await press("Mark Keep the bean order ahead of weekend d as in-progress");
+  await page.reload();
+  await wait(5000);
+  if (!(await page.getByText("Northwind Coffee").filter({ visible: true }).first().isVisible().catch(() => false))) {
+    await page.keyboard.press("Control+k");
+    await page.getByTestId("command-center-input").fill("Organization");
+    await wait(1500);
+    await page.keyboard.press("Enter");
+    await wait(4000);
+  }
+  results.organization = await body();
+  const show = async (text, name) => {
+    await page.getByText(text, { exact: true }).filter({ visible: true }).first().evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await page.mouse.move(1439, 899);
+    await wait(1500);
+    await shot(name);
+  };
+  await show("Amble Organization", "org-chart");
+  await show("ADVISORY BUDGET FOR CEO", "org-budget");
+  await show("GOALS", "org-goals");
+  results.organizationSaved = await page.getByText(/of 2,000,000 tokens/u).count() > 0;
+  if (!results.organizationSaved) results.errors.push("organization budget was not kept");
 } catch (error) {
   results.errors.push(String(error.stack ?? error).slice(0, 1500));
   await shot("error").catch(() => {});
