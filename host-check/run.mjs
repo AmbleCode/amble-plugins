@@ -134,15 +134,34 @@ try {
     await wait(10000);
     await shot(`use-${id}-1`);
     const drag = async (x1, y1, x2, y2) => { await page.mouse.move(x1, y1); await page.mouse.down(); await page.mouse.move(x2, y2, { steps: 8 }); await page.mouse.up(); await wait(400); };
+    const clip = { x: 320, y: 36, width: 1120, height: 864 };
+    const listing = async (n) => { await page.mouse.move(1439, 899); await wait(2500); await page.screenshot({ path: join(out, `${id}-${n}.png`), clip }); };
+    const key = async (k) => { await page.keyboard.press(k); await wait(500); };
     if (id === "excalidraw") {
-      await page.mouse.click(900, 500);
-      for (const [key, x] of [["r", 520], ["d", 780], ["o", 1040]]) { await page.keyboard.press(key); await drag(x, 380, x + 180, 490); }
-      for (const x of [700, 960]) { await page.keyboard.press("a"); await drag(x + 5, 435, x + 75, 435); }
+      await page.mouse.click(900, 700);
+      await wait(1500);
+      const label = async (x, y, text) => { await page.mouse.dblclick(x, y); await wait(500); await page.keyboard.type(text); await key("Escape"); };
+      const boxes = [["r", 420, "Idea"], ["d", 720, "Review"], ["o", 1020, "Ship"]];
+      for (const [k, x, text] of boxes) { await key(k); await drag(x, 330, x + 200, 450); await key("Escape"); await label(x + 100, 390, text); }
+      for (const x of [620, 920]) { await key("a"); await drag(x + 8, 390, x + 92, 390); await key("Escape"); }
+      await listing("board");
+      await key("r"); await drag(720, 560, 920, 660); await key("Escape"); await label(820, 610, "Fix");
+      await key("a"); await drag(820, 458, 820, 552); await key("Escape");
+      await listing("flow");
+      await page.mouse.click(900, 760);
+      await key("Control+a");
+      await listing("edit");
     } else {
-      for (const [i, y] of [620, 590, 560, 590, 530, 500, 530, 560].entries()) await drag(520 + i * 90, y, 590 + i * 90, y);
+      for (const [i, y] of [596, 564, 532, 564, 500, 468, 500, 532].entries()) await drag(612 + i * 96, y, 700 + i * 96, y);
+      await listing("melody");
+      await page.getByText("+ Drums", { exact: true }).click();
+      await wait(1500);
+      for (let i = 0; i < 8; i += 1) await drag(612 + i * 96, i % 2 ? 532 : 596, 650 + i * 96, i % 2 ? 532 : 596);
+      await listing("drums");
+      await page.getByText("Select", { exact: true }).click();
+      await drag(606, 200, 1420, 780);
+      await listing("select");
     }
-    await wait(3000);
-    await shot(`use-${id}-2`);
     results.plugins[id].after = await body();
   }
 } catch (error) {
