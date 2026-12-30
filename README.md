@@ -33,24 +33,24 @@ Want something that does not exist yet? Open a
 
 | Plugin | What it does | Licence | Version | Source |
 | --- | --- | --- | --- | --- |
-| **Amble Design** | Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts. Download it in Amble's first-run add-on menu or from Settings > Plugins. | Apache-2.0 | 0.1.0 | [AmbleCode/amble-design](https://github.com/AmbleCode/amble-design) |
-| **Video editor** | Edit footage in a workspace panel while your Amble agents edit the same project. Download it in Amble's first-run add-on menu or from Settings > Plugins. | Apache-2.0 | 0.1.0 | [AmbleCode/amble-video-editor](https://github.com/AmbleCode/amble-video-editor) |
-| **Amble Teams** | Coordinate agents and people in one workspace panel. | Apache-2.0 | 0.1.0-preview.6 | [AmbleCode/amble-teams](https://github.com/AmbleCode/amble-teams) |
-| **Terminal Appearance** | Customise terminal fonts and colours, preview changes and import a Ghostty appearance. | Apache-2.0 | 0.1.0-preview.2 | [AmbleCode/amble-terminal-appearance](https://github.com/AmbleCode/amble-terminal-appearance) |
-| **GitHub panel** | Worktree changes, history, branches, compare and Git tools in the workspace Explorer. | Apache-2.0 | 0.1.0-preview.1 | [AmbleCode/amble-github-panel](https://github.com/AmbleCode/amble-github-panel) |
+| **Amble Design** | Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts. Download it in Amble's first-run add-on menu or from Settings > Plugins. | Apache-2.0 | 0.2.3 | [AmbleCode/amble-design](https://github.com/AmbleCode/amble-design) |
+| **Video editor** | Edit footage in a workspace panel while your Amble agents edit the same project. Download it in Amble's first-run add-on menu or from Settings > Plugins. | Apache-2.0 | 0.2.3 | [AmbleCode/amble-video-editor](https://github.com/AmbleCode/amble-video-editor) |
+| **Amble Teams** | Coordinate agents and people in one workspace panel. | Apache-2.0 | 0.1.0-preview.7 | [AmbleCode/amble-teams](https://github.com/AmbleCode/amble-teams) |
+| **Terminal Appearance** | Customise terminal fonts and colours, preview changes and import a Ghostty appearance. | Apache-2.0 | 0.1.0-preview.4 | [AmbleCode/amble-terminal-appearance](https://github.com/AmbleCode/amble-terminal-appearance) |
+| **GitHub panel** | Worktree changes, history, branches, compare and Git tools in the workspace Explorer. | Apache-2.0 | 0.1.1 | [AmbleCode/amble-github-panel](https://github.com/AmbleCode/amble-github-panel) |
 | **VSCodium** | The VSCodium IDE surface in the workspace launcher and file routing. | MIT | 0.1.0-preview.1 | [AmbleCode/amble-vscodium-ide](https://github.com/AmbleCode/amble-vscodium-ide) |
-| **Amble Notebooks** | Write local Markdown notes in a workspace panel and reference them from your Amble agents. | Apache-2.0 | 0.1.0-preview.1 | [AmbleCode/amble-notebooks](https://github.com/AmbleCode/amble-notebooks) |
-| **Amble Craft Anything** | Study how a website, app or game works with real inspection tools, then have your connected agent build your own version. | Apache-2.0 | 0.2.9 | [AmbleCode/amble-craft-anything](https://github.com/AmbleCode/amble-craft-anything) |
-| **marimo Notebooks** | Find reactive Python notebooks and open the marimo editor on the host desktop. | Apache-2.0 | 0.1.1 | [AmbleCode/amble-research-marimo](https://github.com/AmbleCode/amble-research-marimo) |
+| **Amble Notebooks** | Write local Markdown notes in a workspace panel and reference them from your Amble agents. | Apache-2.0 | 0.1.0-preview.4 | [AmbleCode/amble-notebooks](https://github.com/AmbleCode/amble-notebooks) |
+| **Amble Craft Anything** | Study how a website, app or game works with real inspection tools, then have your connected agent build your own version. | Apache-2.0 | 0.2.11 | [AmbleCode/amble-craft-anything](https://github.com/AmbleCode/amble-craft-anything) |
+| **marimo Notebooks** | Find reactive Python notebooks and open the marimo editor on the host desktop. | Apache-2.0 | 0.1.6 | [AmbleCode/amble-research-marimo](https://github.com/AmbleCode/amble-research-marimo) |
+| **Amble Organization** | Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets. | Apache-2.0 | 0.1.0-preview.3 | [AmbleCode/amble-organization](https://github.com/AmbleCode/amble-organization) |
 
 Each release package is published from the plugin's own repository, one `v<version>` release per
 version. Amble reads this repository as its plugin registry; the same records are the install pins.
 
 ## Install
 
-Amble includes its own plugins under **Settings > Plugins**. To also browse the community listings
-here, start the Amble host with
-`AMBLE_PLUGIN_REGISTRY=https://raw.githubusercontent.com/AmbleCode/amble-plugins/main`. Choose a plugin, review its source and trust notice, and
+Amble reads this list and shows it under **Settings > Plugins**. To use a different list, start the
+Amble host with `AMBLE_PLUGIN_REGISTRY` set to its address. Choose a plugin, review its source and trust notice, and
 install it on the computer that will run it. Plugins run trusted code with the host user's access.
 Listing a plugin installs nothing: nothing is downloaded, enabled or run until you confirm on that
 computer.

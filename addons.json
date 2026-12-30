@@ -3,9 +3,9 @@
     "id": "amble-teams",
     "category": "plugin",
     "name": "Amble Teams",
-    "version": "0.1.0-preview.6",
+    "version": "0.1.0-preview.7",
     "directory": "extensions/amble-teams",
-    "releaseTag": "v0.1.0-preview.6",
+    "releaseTag": "v0.1.0-preview.7",
     "license": "Apache-2.0",
     "summary": "Coordinate agents and people in one workspace panel.",
     "overview": [
@@ -53,9 +53,9 @@
     "id": "terminal-appearance",
     "category": "plugin",
     "name": "Terminal Appearance",
-    "version": "0.1.0-preview.3",
+    "version": "0.1.0-preview.4",
     "directory": "extensions/terminal-appearance",
-    "releaseTag": "v0.1.0-preview.3",
+    "releaseTag": "v0.1.0-preview.4",
     "license": "Apache-2.0",
     "summary": "Customize terminal fonts and colors, preview changes and import a Ghostty appearance.",
     "overview": [
@@ -104,9 +104,9 @@
     "id": "github-panel",
     "category": "plugin",
     "name": "GitHub panel",
-    "version": "0.1.0-preview.2",
+    "version": "0.1.1",
     "directory": "extensions/github-panel",
-    "releaseTag": "v0.1.0-preview.2",
+    "releaseTag": "v0.1.1",
     "license": "Apache-2.0",
     "summary": "Worktree changes, history, branches, compare and Git tools in the workspace Explorer.",
     "overview": [
@@ -171,9 +171,9 @@
     "id": "research-marimo",
     "category": "plugin",
     "name": "marimo Notebooks",
-    "version": "0.1.4",
+    "version": "0.1.6",
     "directory": "plugin-examples/research-marimo",
-    "releaseTag": "v0.1.4",
+    "releaseTag": "v0.1.6",
     "license": "Apache-2.0",
     "summary": "Find reactive Python notebooks and open the marimo editor on the host desktop.",
     "overview": [
@@ -205,9 +205,9 @@
     "id": "video-editor",
     "category": "addon",
     "name": "Video editor",
-    "version": "0.2.1",
+    "version": "0.2.3",
     "directory": "extensions/video-editor",
-    "releaseTag": "v0.2.1",
+    "releaseTag": "v0.2.3",
     "license": "Apache-2.0",
     "summary": "Edit footage in a main workspace panel while your Amble agents edit the same project.",
     "overview": [
@@ -370,9 +370,9 @@
     "id": "amble-design",
     "category": "addon",
     "name": "Amble Design",
-    "version": "0.2.1",
+    "version": "0.2.3",
     "directory": "extensions/amble-design",
-    "releaseTag": "v0.2.1",
+    "releaseTag": "v0.2.3",
     "license": "Apache-2.0",
     "summary": "Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts.",
     "overview": [
@@ -686,9 +686,9 @@
     "demoUnavailable": "No demo available yet",
     "id": "craft-anything",
     "name": "Amble Craft Anything",
-    "version": "0.2.9",
+    "version": "0.2.11",
     "directory": "extensions/craft-anything",
-    "releaseTag": "v0.2.9",
+    "releaseTag": "v0.2.11",
     "summary": "Study how a website, app or game works with real inspection tools, then have your connected agent build your own version.",
     "overview": [
       "Study how a website, app or game works with real inspection tools, then have your Amble agent build your own version. The native Amble panel covers Home and pinned builds, Make, the project page with Study, Build, Check and Ready stages, approval cards and questions, Game files, Settings and an inspection workbench.",
@@ -710,6 +710,39 @@
       "Choose Install from this entry, or verify the ZIP's SHA-256 against the release's SHA256SUMS and install the extracted folder through Settings > Plugins. Review the source first: plugins run trusted code.",
       "Enable it, open its panel and press Download and install to fetch the Craft Anything runtime. Nothing is downloaded before that.",
       "Choose a ready Amble agent under Agent. Clean room is the default; Deep mode and tools that run code or change a device stay off until you choose them."
+    ]
+  },
+  {
+    "category": "plugin",
+    "license": "Apache-2.0",
+    "status": "source",
+    "demoUnavailable": "No demo available yet",
+    "id": "amble-organization",
+    "name": "Amble Organization",
+    "version": "0.1.0-preview.3",
+    "directory": "extensions/amble-organization",
+    "releaseTag": "v0.1.0-preview.3",
+    "summary": "Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.",
+    "overview": [
+      "Gives your Bots a company structure: one CEO, coordinators under it and workers under them. Each role is an existing Bot, with goals and an advisory monthly token budget per role.",
+      "Pick an autonomy level: Approve key actions tells Bots to ask you before spending, posting, hiring or using a connected account; Autonomous within budget lets them work until an advisory budget is over."
+    ],
+    "dataAccess": [
+      "Roles grant nothing. A Bot keeps its own computer, tools, projects and permissions, and delegation still goes through the host-enforced hand-off limits.",
+      "Budgets are advisory: usage comes from each provider's reported usage after a turn, a missing cost shows as unpriced rather than zero, and a limit warns without stopping a Bot. The plugin stores one organizations.json file on the computer and cannot edit Bots or Bots projects."
+    ],
+    "credits": [
+      "Built by Amble."
+    ],
+    "reason": "Release 0.1.0-preview.3 is published from AmbleCode/amble-organization. Real Bots using its tools, live usage recording and phone layout are not verified.",
+    "requirements": [
+      "Requires Amble >=0.2.0 <1.0.0. Agent tools require a host advertising Amble extension tools and a provider with Amble tools enabled.",
+      "Owner access to the selected host is required to install, enable and use it. Roles and goals stay on that computer and grant no permissions."
+    ],
+    "setup": [
+      "Install it from Settings > Plugins and review the source first: plugins run trusted code.",
+      "Enable it, then open Amble Organization from the Command Center. Create an Organization and give an existing Bot the CEO role by its Bot id.",
+      "Add coordinators and workers under it. The CEO and coordinators get tools to read the chart, set goals and report; every Bot keeps its own computer, tools and grants."
     ]
   }
 ]

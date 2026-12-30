@@ -1,0 +1,43 @@
+{
+  "id": "amble/amble-organization",
+  "name": "Amble Organization",
+  "description": "Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.",
+  "license": "Apache-2.0",
+  "categories": [
+    "amble"
+  ],
+  "author": {
+    "github": "AmbleCode",
+    "name": "Amble"
+  },
+  "repository": {
+    "url": "https://github.com/AmbleCode/amble-organization",
+    "commit": "370db6e1bdaeaf6fb0aba9cf71920a58133b4551"
+  },
+  "artifact": {
+    "kind": "release",
+    "repository": "https://github.com/AmbleCode/amble-organization",
+    "version": "0.1.0-preview.3",
+    "tag": "v0.1.0-preview.3",
+    "asset": "amble-organization-0.1.0-preview.3.zip",
+    "checksums": "SHA256SUMS-amble-organization.txt",
+    "sha256": "512118acffb7edad6ab779154215e86e0e2223bd52af89df7c44577c8015dd60"
+  },
+  "icon": "https://raw.githubusercontent.com/AmbleCode/amble-organization/370db6e1bdaeaf6fb0aba9cf71920a58133b4551/assets/icon.png",
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/AmbleCode/amble-organization"
+    }
+  ],
+  "media": [
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/chart.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/goals.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/create.png"
+  ],
+  "submittedAt": "2026-12-22T05:50:39Z",
+  "reviewedAt": "2026-12-22T05:50:39Z",
+  "updatedAt": "2026-12-22T05:50:39Z",
+  "publishedAt": "2026-12-22T05:50:39Z",
+  "readme": "Amble Organization gives your Bots a company structure: one CEO, coordinators under it and workers under them. Each role is an existing Bot, with goals and an advisory monthly token budget per role.\n\nPick an autonomy level. Approve key actions tells Bots to ask you before spending, posting, hiring or using a connected account. Autonomous within budget lets them work until an advisory budget is over.\n\n## Setup and settings\n\nRequires Amble 0.2.0 or later below 1.0.0. Agent tools require a host advertising Amble extension tools and a provider with Amble tools enabled. Open Amble Organization from the Command Center, create an organization and give an existing Bot the CEO role by its Bot id, then add coordinators and workers under it.\n\n## Data access and limits\n\nRoles grant nothing. A Bot keeps its own computer, tools, projects and permissions, and hand-offs still follow the host's limits. The plugin stores one `organizations.json` file on the computer and cannot edit Bots or Bots projects.\n\nBudgets are advisory. Usage comes from each provider's reported usage after a turn, a missing cost shows as unpriced rather than zero, and reaching a limit warns without stopping a Bot. The chart does not show whether a Bot's computer is online. Plugins run as trusted, unsandboxed code with the host user's access.\n\n## Agent tools\n\nThe CEO and coordinators get `org_get_chart`, `org_update_goal`, `org_add_goal` and `org_register_role`, limited to their own reporting line. Workers get `org_get_chart` and `org_update_goal`. Tools attach when a chat opens interactively."
+}
