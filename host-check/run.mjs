@@ -48,7 +48,7 @@ for (let i = 0; i < 120; i += 1) {
 }
 results.version = amble("--version").out.trim();
 for (const [id] of plugins) {
-  const install = amble("plugin", "install", `amble/${id}`, "--yes");
+  const install = amble("plugin", "install", `amble/${id}`, ...(results.version === "0.2.8" ? [] : ["--yes"]));
   results.plugins[id] = { install };
   save();
 }
@@ -85,6 +85,16 @@ try {
   await page.goto(url);
   await wait(6000);
   await shot("01-workspace");
+  results.allowed = 0;
+  for (let i = 0; i < 20; i += 1) {
+    const button = page.getByRole("button", { name: "Allow", exact: true }).or(page.getByText("Allow", { exact: true })).first();
+    if (!(await button.isVisible().catch(() => false))) break;
+    await button.click();
+    results.allowed += 1;
+    await wait(2500);
+  }
+  await wait(5000);
+  await shot("02-allowed");
   for (const [id, title] of plugins) {
     const entry = results.plugins[id];
     await page.goto(url);
@@ -94,9 +104,12 @@ try {
       await page.getByTestId("command-center-input").fill(title);
       await wait(1500);
       entry.commands = (await page.getByTestId("command-center-panel").innerText().catch(() => "")).slice(0, 600);
+      if (entry.commands.includes("No matches")) entry.openError = "no command";
       await page.keyboard.press("Enter");
     } else {
-      await page.getByText("GitHub", { exact: false }).first().click({ timeout: 5000 }).catch((e) => (entry.openError = e.message.slice(0, 200)));
+      await page.mouse.click(1423, 18);
+      await wait(2000);
+      await page.getByText("GitHub", { exact: true }).filter({ visible: true }).first().click({ timeout: 8000 }).catch((e) => (entry.openError = e.message.slice(0, 200)));
     }
     await wait(5000);
     const allow = page.getByText("Allow on this device").first();
@@ -118,5 +131,5 @@ try {
   save();
 }
 console.log(JSON.stringify(results, null, 2));
-const failed = results.errors.length > 0 || results.wrong?.length !== 0;
+const failed = results.errors.length > 0 || results.wrong?.length !== 0 || Object.values(results.plugins).some((p) => p.openError);
 process.exit(failed ? 1 : 0);
