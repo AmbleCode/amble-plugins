@@ -160,7 +160,8 @@ try {
     await field("Goal").fill(goal);
     await press("Add goal");
   }
-  await press("Mark Keep the bean order ahead of weekend d as in-progress");
+  await page.getByRole("button", { name: /^Mark Keep the bean .* as in-progress$/u }).first().click();
+  await wait(1800);
   await page.reload();
   await wait(5000);
   if (!(await page.getByText("Northwind Coffee").filter({ visible: true }).first().isVisible().catch(() => false))) {
