@@ -29,14 +29,14 @@
     ],
     "featured": true,
     "release": {
-      "version": "0.2.1",
-      "tag": "v0.2.1",
-      "asset": "video-editor-0.2.1.zip",
+      "version": "0.2.3",
+      "tag": "v0.2.3",
+      "asset": "video-editor-0.2.3.zip",
       "checksums": "SHA256SUMS-video-editor.txt",
-      "sha256": "fe6356dd6fa3b6c9985b88c106110b80cf3d8a0f9f29d208aaa228eed2224549",
-      "bytes": 101530210,
-      "commit": "5c1f372be96b1ecfdbad25a52360d0ab51f713c2",
-      "publishedAt": "2026-12-19T06:03:37Z"
+      "sha256": "e374de8689e9a09949a51cc6fbb48a31802b9acb6e95c72ad1cf3e15929c65eb",
+      "bytes": 101547010,
+      "commit": "3dd9988f33a43c0e212ce231df7a5ac9a0875404",
+      "publishedAt": "2026-12-27T22:21:49Z"
     }
   },
   "amble-teams": {
