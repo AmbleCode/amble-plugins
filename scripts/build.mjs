@@ -68,6 +68,7 @@ function readOverview(id) {
 
 function hasRelease(entry) {
   const source = sources[entry.id];
+  if (source?.git) return hasCommitPin(entry, source);
   const release = source?.release;
   return Boolean(
     ID.test(entry.id) &&
@@ -81,11 +82,22 @@ function hasRelease(entry) {
       /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/u.test(source.repository),
   );
 }
+// A plugin with no release ZIP is pinned to one commit of its repository. Shipped Amble hosts install
+// release ZIPs only from a fixed set of repositories, but install a Git pin from any.
+function hasCommitPin(entry, source) {
+  return Boolean(
+    ID.test(entry.id) &&
+      entry.status !== "held" &&
+      PERMISSIVE.has(entry.license) &&
+      /^[0-9a-f]{40}$/u.test(source.git.commit ?? "") &&
+      GITHUB_REPOSITORY.test(source.repository ?? ""),
+  );
+}
 const listable = addons.filter(hasRelease);
 
 function listing(entry) {
   const source = sources[entry.id];
-  const release = source.release;
+  const release = source.release ?? source.git;
   const date = release.publishedAt ?? DATE;
   const icon = source.icon ? assetUrl(source.repository, release.commit, source.icon) : undefined;
   const media = (source.media ?? []).map((asset) =>
@@ -99,15 +111,17 @@ function listing(entry) {
     categories: ["amble"],
     author: { github: "AmbleCode", name: "Amble" },
     repository: { url: source.repository, commit: release.commit },
-    artifact: {
-      kind: "release",
-      repository: source.repository,
-      version: release.version,
-      tag: release.tag,
-      asset: release.asset,
-      checksums: release.checksums,
-      sha256: release.sha256,
-    },
+    artifact: source.git
+      ? { kind: "git", remote: source.repository, commit: release.commit }
+      : {
+          kind: "release",
+          repository: source.repository,
+          version: release.version,
+          tag: release.tag,
+          asset: release.asset,
+          checksums: release.checksums,
+          sha256: release.sha256,
+        },
     ...(icon ? { icon } : {}),
     links: [{ label: "Source", url: source.repository }],
     media,

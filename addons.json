@@ -744,5 +744,59 @@
       "Enable it, then open Amble Organization from the Command Center. Create an Organization and give an existing Bot the CEO role by its Bot id.",
       "Add coordinators and workers under it. The CEO and coordinators get tools to read the chart, set goals and report; every Bot keeps its own computer, tools and grants."
     ]
+  },
+  {
+    "category": "plugin",
+    "license": "Apache-2.0",
+    "status": "source",
+    "demoUnavailable": "No demo available yet",
+    "id": "excalidraw",
+    "name": "Whiteboard",
+    "version": "0.1.1",
+    "directory": "extensions/excalidraw",
+    "summary": "Sketch diagrams and whiteboards in a workspace panel, with Amble agents drawing on the same board.",
+    "overview": [
+      "A person draws in the panel and the workspace's Amble agent draws on the same Excalidraw board through native tools. One stored board per workspace, with one undo history. No second AI chat, model picker or key."
+    ],
+    "dataAccess": [
+      "Stores one board per workspace on the computer it is installed on. The drawing surface runs in a sandboxed frame with its fonts built in, so it works offline."
+    ],
+    "credits": [
+      "Built by Amble on Excalidraw (MIT). See the package's THIRD_PARTY_NOTICES.md."
+    ],
+    "reason": "Installs from a pinned commit of AmbleCode/amble-excalidraw.",
+    "requirements": [
+      "Requires Amble 0.2.8 or later, and git on the computer it is installed on."
+    ],
+    "setup": [
+      "Install and enable it, then open Whiteboard from the Command Center."
+    ]
+  },
+  {
+    "category": "plugin",
+    "license": "Apache-2.0",
+    "status": "source",
+    "demoUnavailable": "No demo available yet",
+    "id": "music-control",
+    "name": "Music Control",
+    "version": "0.1.0",
+    "directory": "extensions/music-control",
+    "summary": "Write and edit multitrack MIDI songs in a workspace panel, with Amble agents editing the same song.",
+    "overview": [
+      "A multitrack MIDI editor in a workspace panel. The workspace's Amble agent edits the same song through native tools. No AI chat, model picker or provider key."
+    ],
+    "dataAccess": [
+      "Stores the song on the computer it is installed on. MIDI devices are only used when you choose them."
+    ],
+    "credits": [
+      "Built by Amble. The panel layout is adapted from Signal (MIT); see NOTICE.md."
+    ],
+    "reason": "Installs from a pinned commit of AmbleCode/amble-music-control.",
+    "requirements": [
+      "Requires Amble 0.2.8 or later, and git on the computer it is installed on."
+    ],
+    "setup": [
+      "Install and enable it, then open Music Control from the Command Center."
+    ]
   }
 ]

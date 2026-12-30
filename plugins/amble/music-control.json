@@ -1,0 +1,34 @@
+{
+  "id": "amble/music-control",
+  "name": "Music Control",
+  "description": "Write and edit multitrack MIDI songs in a workspace panel, with Amble agents editing the same song.",
+  "license": "Apache-2.0",
+  "categories": [
+    "amble"
+  ],
+  "author": {
+    "github": "AmbleCode",
+    "name": "Amble"
+  },
+  "repository": {
+    "url": "https://github.com/AmbleCode/amble-music-control",
+    "commit": "e385f85163f5f81333d93b0708bef90993215fdc"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/AmbleCode/amble-music-control",
+    "commit": "e385f85163f5f81333d93b0708bef90993215fdc"
+  },
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/AmbleCode/amble-music-control"
+    }
+  ],
+  "media": [],
+  "submittedAt": "2026-12-22T15:54:07Z",
+  "reviewedAt": "2026-12-22T15:54:07Z",
+  "updatedAt": "2026-12-22T15:54:07Z",
+  "publishedAt": "2026-12-22T15:54:07Z",
+  "readme": "Write and edit multitrack MIDI songs in a workspace panel, with Amble agents editing the same song.\n\nA multitrack MIDI editor in a workspace panel. The workspace's Amble agent edits the same song through native tools. No AI chat, model picker or provider key.\n\n## Setup and settings\n\n- Requires Amble 0.2.8 or later, and git on the computer it is installed on.\n\n- Install and enable it, then open Music Control from the Command Center.\n\n## Data access and limits\n\nStores the song on the computer it is installed on. MIDI devices are only used when you choose them."
+}

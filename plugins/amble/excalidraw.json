@@ -1,0 +1,37 @@
+{
+  "id": "amble/excalidraw",
+  "name": "Whiteboard",
+  "description": "Sketch diagrams and whiteboards in a workspace panel, with Amble agents drawing on the same board.",
+  "license": "Apache-2.0",
+  "categories": [
+    "amble"
+  ],
+  "author": {
+    "github": "AmbleCode",
+    "name": "Amble"
+  },
+  "repository": {
+    "url": "https://github.com/AmbleCode/amble-excalidraw",
+    "commit": "4808689b0069a0c3adbed04fcc5409f918496d06"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/AmbleCode/amble-excalidraw",
+    "commit": "4808689b0069a0c3adbed04fcc5409f918496d06"
+  },
+  "icon": "https://raw.githubusercontent.com/AmbleCode/amble-excalidraw/4808689b0069a0c3adbed04fcc5409f918496d06/assets/icon.png",
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/AmbleCode/amble-excalidraw"
+    }
+  ],
+  "media": [
+    "https://raw.githubusercontent.com/AmbleCode/amble-excalidraw/4808689b0069a0c3adbed04fcc5409f918496d06/assets/demo/panel.png"
+  ],
+  "submittedAt": "2026-12-23T02:04:37Z",
+  "reviewedAt": "2026-12-23T02:04:37Z",
+  "updatedAt": "2026-12-23T02:04:37Z",
+  "publishedAt": "2026-12-23T02:04:37Z",
+  "readme": "Sketch diagrams and whiteboards in a workspace panel, with Amble agents drawing on the same board.\n\nA person draws in the panel and the workspace's Amble agent draws on the same Excalidraw board through native tools. One stored board per workspace, with one undo history. No second AI chat, model picker or key.\n\n## Setup and settings\n\n- Requires Amble 0.2.8 or later, and git on the computer it is installed on.\n\n- Install and enable it, then open Whiteboard from the Command Center.\n\n## Data access and limits\n\nStores one board per workspace on the computer it is installed on. The drawing surface runs in a sandboxed frame with its fonts built in, so it works offline."
+}

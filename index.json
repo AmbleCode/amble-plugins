@@ -490,6 +490,75 @@
       "reviewedAt": "2026-12-22T05:50:39Z",
       "updatedAt": "2026-12-22T05:50:39Z",
       "publishedAt": "2026-12-22T05:50:39Z"
+    },
+    {
+      "id": "amble/excalidraw",
+      "name": "Whiteboard",
+      "description": "Sketch diagrams and whiteboards in a workspace panel, with Amble agents drawing on the same board.",
+      "license": "Apache-2.0",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-excalidraw",
+        "commit": "4808689b0069a0c3adbed04fcc5409f918496d06"
+      },
+      "artifact": {
+        "kind": "git",
+        "remote": "https://github.com/AmbleCode/amble-excalidraw",
+        "commit": "4808689b0069a0c3adbed04fcc5409f918496d06"
+      },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-excalidraw/4808689b0069a0c3adbed04fcc5409f918496d06/assets/icon.png",
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-excalidraw"
+        }
+      ],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-excalidraw/4808689b0069a0c3adbed04fcc5409f918496d06/assets/demo/panel.png"
+      ],
+      "submittedAt": "2026-12-23T02:04:37Z",
+      "reviewedAt": "2026-12-23T02:04:37Z",
+      "updatedAt": "2026-12-23T02:04:37Z",
+      "publishedAt": "2026-12-23T02:04:37Z"
+    },
+    {
+      "id": "amble/music-control",
+      "name": "Music Control",
+      "description": "Write and edit multitrack MIDI songs in a workspace panel, with Amble agents editing the same song.",
+      "license": "Apache-2.0",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-music-control",
+        "commit": "e385f85163f5f81333d93b0708bef90993215fdc"
+      },
+      "artifact": {
+        "kind": "git",
+        "remote": "https://github.com/AmbleCode/amble-music-control",
+        "commit": "e385f85163f5f81333d93b0708bef90993215fdc"
+      },
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-music-control"
+        }
+      ],
+      "media": [],
+      "submittedAt": "2026-12-22T15:54:07Z",
+      "reviewedAt": "2026-12-22T15:54:07Z",
+      "updatedAt": "2026-12-22T15:54:07Z",
+      "publishedAt": "2026-12-22T15:54:07Z"
     }
   ],
   "generatedAt": "2026-11-17T00:00:00.000Z"

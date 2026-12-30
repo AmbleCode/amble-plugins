@@ -190,5 +190,23 @@
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/goals.png",
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-organization/create.png"
     ]
+  },
+  "excalidraw": {
+    "repository": "https://github.com/AmbleCode/amble-excalidraw",
+    "icon": "assets/icon.png",
+    "media": [
+      "assets/demo/panel.png"
+    ],
+    "git": {
+      "commit": "4808689b0069a0c3adbed04fcc5409f918496d06",
+      "publishedAt": "2026-12-23T02:04:37Z"
+    }
+  },
+  "music-control": {
+    "repository": "https://github.com/AmbleCode/amble-music-control",
+    "git": {
+      "commit": "e385f85163f5f81333d93b0708bef90993215fdc",
+      "publishedAt": "2026-12-22T15:54:07Z"
+    }
   }
 }
