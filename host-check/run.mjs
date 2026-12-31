@@ -61,6 +61,8 @@ try {
   // Opens a plugin and sizes the window so its panel is exactly width x height.
   const openPanel = async (title, anchor, width, height) => {
     await page.goto(url);
+    await wait(6000);
+    await allowAll();
     await wait(5000);
     await page.locator('[data-testid$="-dismiss"]').first().click({ timeout: 2000 }).catch(() => {});
     await page.keyboard.press("Control+k");
@@ -173,14 +175,16 @@ try {
   await pickTrack(2);
   await pickTrack(0);
   await exact("Select").click();
-  const y0 = await c4();
-  await drag(gridLeft() + 16 * eighth - 4, y0 - 14 * 16, gridLeft() + 32 * eighth + 8, y0 + 2);
+  await page.keyboard.press("Control+a");
+  await page.evaluate(() => globalThis.getSelection().removeAllRanges());
   await shot("music-control-select");
   await page.screenshot({ path: join(out, "99-full.png") });
 
   // Whiteboard: the same kind of capture at 1200x750, 1.2x.
   const board = await browser.newPage({ viewport: { width: 1520, height: 866 }, deviceScaleFactor: 1.2, colorScheme: "dark" });
   page = board;
+  await page.goto(base);
+  await wait(8000);
   box = await openPanel("Whiteboard", "Library", 1200, 750);
   const at = (x, y) => [box.x + x, box.y + y];
   const key = async (k) => { await page.keyboard.press(k); await wait(500); };
