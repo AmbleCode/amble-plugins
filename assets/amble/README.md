@@ -6,6 +6,7 @@ They come from Amble's plugin release test runs.
 
 Files are 1440x900 PNGs (16:10) for the gallery media strip and featured card. Each image is
 cropped to the plugin interface without the surrounding workspace sidebar or project chrome.
+Keep the whole panel: where its shape is not 16:10, repeat its edge pixels instead of cutting it.
 A set has three images: the main screen first, then two other views or states.
 
 | Plugin | Images | States |
