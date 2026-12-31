@@ -30,7 +30,7 @@ for (let i = 0; i < 120; i += 1) {
   await new Promise((done) => setTimeout(done, 2000));
   if (await fetch("http://127.0.0.1:6837/").then(() => true, () => false)) break;
 }
-console.log(amble("plugin", "install", "amble/music-control", "--yes"));
+for (const id of ["music-control", "excalidraw"]) console.log(amble("plugin", "install", `amble/${id}`, "--yes"));
 await new Promise((done) => setTimeout(done, 15000));
 console.log(amble("plugin", "ls"));
 const serverId = /srv_[A-Za-z0-9_-]+/u.exec(amble("daemon", "status", "--home", home, "--json"))[0];
@@ -38,7 +38,7 @@ const workspaceId = /wks_[A-Za-z0-9_-]+/u.exec(amble("workspace", "create", "--i
 
 // The panel is laid out at about 960x600 and captured at 1.5x, giving a sharp 1440x900 image.
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 672 }, deviceScaleFactor: 1.5, colorScheme: "dark" });
+let page = await browser.newPage({ viewport: { width: 1280, height: 672 }, deviceScaleFactor: 1.5, colorScheme: "dark" });
 const wait = (ms) => page.waitForTimeout(ms);
 const exact = (text) => page.getByText(text, { exact: true }).filter({ visible: true });
 try {
@@ -58,29 +58,35 @@ try {
   };
   await allowAll();
   await page.locator('[data-testid$="-dismiss"]').first().click({ timeout: 2000 }).catch(() => {});
-  await page.keyboard.press("Control+k");
-  await page.getByTestId("command-center-input").fill("Music Control");
-  await wait(1500);
-  await page.keyboard.press("Enter");
-  await wait(8000);
-  await allowAll();
-  await exact("+ Drums").waitFor({ timeout: 30000 });
+  // Opens a plugin and sizes the window so its panel is exactly width x height.
+  const openPanel = async (title, anchor, width, height) => {
+    await page.goto(url);
+    await wait(5000);
+    await page.locator('[data-testid$="-dismiss"]').first().click({ timeout: 2000 }).catch(() => {});
+    await page.keyboard.press("Control+k");
+    await page.getByTestId("command-center-input").fill(title);
+    await wait(1500);
+    await page.keyboard.press("Enter");
+    await wait(10000);
+    await allowAll();
+    await exact(anchor).first().waitFor({ timeout: 60000 });
+    // The panel is the largest ancestor of the anchor that holds no host tab or header text.
+    const panel = () => exact(anchor).first().evaluate((el) => {
+      let node = el;
+      while (node.parentElement && !/Music Control|Whiteboard|demo-project/u.test(node.parentElement.innerText)) node = node.parentElement;
+      const r = node.getBoundingClientRect();
+      return { x: r.x, y: r.y, width: r.width, height: r.height };
+    });
+    let size = await panel();
+    const view = page.viewportSize();
+    await page.setViewportSize({ width: Math.round(view.width + width - size.width), height: Math.round(view.height + height - size.height) });
+    await wait(3000);
+    size = await panel();
+    console.log(title, "panel", size, page.viewportSize());
+    return size;
+  };
+  let box = await openPanel("Music Control", "+ Drums", 960, 600);
   await page.screenshot({ path: join(out, "00-full.png") });
-
-  // The panel is the largest ancestor of the track list that holds no host tab or header text.
-  const panel = async () => exact("+ Drums").evaluate((el) => {
-    let node = el;
-    while (node.parentElement && !/Music Control|demo-project/u.test(node.parentElement.innerText)) node = node.parentElement;
-    const r = node.getBoundingClientRect();
-    return { x: r.x, y: r.y, width: r.width, height: r.height };
-  });
-  let box = await panel();
-  // Resize the window so the panel itself is exactly 960x600.
-  const view = page.viewportSize();
-  await page.setViewportSize({ width: Math.round(view.width + 960 - box.width), height: Math.round(view.height + 600 - box.height) });
-  await wait(3000);
-  box = await panel();
-  console.log("panel", box, page.viewportSize());
 
   const settle = async () => { await wait(1800); };
   const field = async (value, next) => {
@@ -171,6 +177,28 @@ try {
   await drag(gridLeft() + 16 * eighth - 4, y0 - 14 * 16, gridLeft() + 32 * eighth + 8, y0 + 2);
   await shot("music-control-select");
   await page.screenshot({ path: join(out, "99-full.png") });
+
+  // Whiteboard: the same kind of capture at 1200x750, 1.2x.
+  const board = await browser.newPage({ viewport: { width: 1520, height: 866 }, deviceScaleFactor: 1.2, colorScheme: "dark" });
+  page = board;
+  box = await openPanel("Whiteboard", "Library", 1200, 750);
+  const at = (x, y) => [box.x + x, box.y + y];
+  const key = async (k) => { await page.keyboard.press(k); await wait(500); };
+  const line = async (a, b) => drag(...at(...a), ...at(...b));
+  const label = async (x, y, text) => { await page.mouse.dblclick(...at(x, y)); await wait(500); await page.keyboard.type(text); await key("Escape"); };
+  await page.mouse.click(...at(600, 600));
+  await wait(1500);
+  for (const [k, x, text] of [["r", 240, "Idea"], ["d", 520, "Review"], ["o", 800, "Ship"]]) {
+    await key(k); await line([x, 220], [x + 200, 340]); await key("Escape"); await label(x + 100, 280, text);
+  }
+  for (const x of [440, 720]) { await key("a"); await line([x + 8, 280], [x + 72, 280]); await key("Escape"); }
+  await shot("excalidraw-board");
+  await key("r"); await line([520, 460], [720, 560]); await key("Escape"); await label(620, 510, "Fix");
+  await key("a"); await line([620, 348], [620, 452]); await key("Escape");
+  await shot("excalidraw-flow");
+  await page.mouse.click(...at(1100, 640));
+  await key("Control+a");
+  await shot("excalidraw-edit");
 } catch (error) {
   console.error(error);
   await page.screenshot({ path: join(out, "error.png") }).catch(() => {});
