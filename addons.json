@@ -141,7 +141,7 @@
     "directory": "extensions/vscodium-ide",
     "releaseTag": "v0.1.0-preview.1",
     "license": "MIT",
-    "summary": "The VSCodium IDE surface in the workspace launcher and file routing.",
+    "summary": "Open and edit project files in VSCodium inside the Amble desktop app. VSCodium itself is a separate download.",
     "overview": [
       "Turns on the workspace's VSCodium tab and the existing open-in-IDE file routing. VSCodium itself is still the desktop IDE the person installs separately; the panel explains when it is missing.",
       "This is an activation plugin: the panel, webview host and desktop bridge are bundled in the Amble client. The plugin turns the surface on for the selected computer and holds no data or permissions."
@@ -717,32 +717,53 @@
     "license": "Apache-2.0",
     "status": "source",
     "demoUnavailable": "No demo available yet",
-    "id": "amble-organization",
-    "name": "Amble Organization",
-    "version": "0.1.0-preview.3",
-    "directory": "extensions/amble-organization",
-    "releaseTag": "v0.1.0-preview.3",
-    "summary": "Give your Bots a company structure: a CEO, coordinators and workers with goals and advisory budgets.",
+    "id": "excalidraw",
+    "name": "Whiteboard",
+    "version": "0.1.1",
+    "directory": "extensions/excalidraw",
+    "summary": "Sketch diagrams and whiteboards in a workspace panel, with Amble agents drawing on the same board.",
     "overview": [
-      "Gives your Bots a company structure: one CEO, coordinators under it and workers under them. Each role is an existing Bot, with goals and an advisory monthly token budget per role.",
-      "Pick an autonomy level: Approve key actions tells Bots to ask you before spending, posting, hiring or using a connected account; Autonomous within budget lets them work until an advisory budget is over."
+      "A person draws in the panel and the workspace's Amble agent draws on the same Excalidraw board through native tools. One stored board per workspace, with one undo history. No second AI chat, model picker or key."
     ],
     "dataAccess": [
-      "Roles grant nothing. A Bot keeps its own computer, tools, projects and permissions, and delegation still goes through the host-enforced hand-off limits.",
-      "Budgets are advisory: usage comes from each provider's reported usage after a turn, a missing cost shows as unpriced rather than zero, and a limit warns without stopping a Bot. The plugin stores one organizations.json file on the computer and cannot edit Bots or Bots projects."
+      "Stores one board per workspace on the computer it is installed on. The drawing surface runs in a sandboxed frame with its fonts built in, so it works offline."
     ],
     "credits": [
-      "Built by Amble."
+      "Built by Amble on Excalidraw (MIT). See the package's THIRD_PARTY_NOTICES.md."
     ],
-    "reason": "Release 0.1.0-preview.3 is published from AmbleCode/amble-organization. Real Bots using its tools, live usage recording and phone layout are not verified.",
+    "reason": "Installs from a pinned commit of AmbleCode/amble-excalidraw.",
     "requirements": [
-      "Requires Amble >=0.2.0 <1.0.0. Agent tools require a host advertising Amble extension tools and a provider with Amble tools enabled.",
-      "Owner access to the selected host is required to install, enable and use it. Roles and goals stay on that computer and grant no permissions."
+      "Requires Amble 0.2.8 or later, and git on the computer it is installed on."
     ],
     "setup": [
-      "Install it from Settings > Plugins and review the source first: plugins run trusted code.",
-      "Enable it, then open Amble Organization from the Command Center. Create an Organization and give an existing Bot the CEO role by its Bot id.",
-      "Add coordinators and workers under it. The CEO and coordinators get tools to read the chart, set goals and report; every Bot keeps its own computer, tools and grants."
+      "Install and enable it, then open Whiteboard from the Command Center."
+    ]
+  },
+  {
+    "category": "plugin",
+    "license": "Apache-2.0",
+    "status": "source",
+    "demoUnavailable": "No demo available yet",
+    "id": "music-control",
+    "name": "Music Control",
+    "version": "0.1.0",
+    "directory": "extensions/music-control",
+    "summary": "Write and edit multitrack MIDI songs in a workspace panel, with Amble agents editing the same song.",
+    "overview": [
+      "A multitrack MIDI editor in a workspace panel. The workspace's Amble agent edits the same song through native tools. No AI chat, model picker or provider key."
+    ],
+    "dataAccess": [
+      "Stores the song on the computer it is installed on. Playback uses a small built-in synth. MIDI devices and .mid file import or export are not connected."
+    ],
+    "credits": [
+      "Built by Amble. The panel layout is adapted from Signal (MIT); see NOTICE.md."
+    ],
+    "reason": "Installs from a pinned commit of AmbleCode/amble-music-control.",
+    "requirements": [
+      "Requires Amble 0.2.8 or later, and git on the computer it is installed on."
+    ],
+    "setup": [
+      "Install and enable it, then open Music Control from the Command Center."
     ]
   }
 ]

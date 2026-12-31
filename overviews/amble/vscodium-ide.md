@@ -1,4 +1,4 @@
-VSCodium turns on the workspace's VSCodium surface: the VSCodium tab in the workspace launcher and the existing file routing to the IDE. It does not install VSCodium itself. When the desktop IDE is missing, the panel explains that and does not pretend to open it.
+Adds a VSCodium tab to the workspace launcher and opens project files in it. It does not include VSCodium itself: the desktop IDE is a separate download, and the panel says when it is missing.
 
 The plugin is an activation marker. The panel, webview host, file routing and desktop bridge ship in the Amble client, and enabling the plugin turns the surface on for the selected computer. An installed VSCodium desktop IDE still shows the surface without this plugin through the existing detection; the plugin is additive.
 
