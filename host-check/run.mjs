@@ -185,7 +185,7 @@ try {
   page = board;
   await page.goto(base);
   await wait(8000);
-  box = await openPanel("Whiteboard", "Library", 1200, 750);
+  box = await openPanel("Whiteboard", "Undo", 1200, 750);
   const at = (x, y) => [box.x + x, box.y + y];
   const key = async (k) => { await page.keyboard.press(k); await wait(500); };
   const line = async (a, b) => drag(...at(...a), ...at(...b));
