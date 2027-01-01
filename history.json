@@ -45,6 +45,12 @@
   ],
   "video-editor": [
     {
+      "version": "0.2.5",
+      "tag": "v0.2.5",
+      "publishedAt": "2027-01-01T11:40:05Z",
+      "url": "https://github.com/AmbleCode/amble-video-editor/releases/tag/v0.2.5"
+    },
+    {
       "version": "0.2.4",
       "tag": "v0.2.4",
       "publishedAt": "2027-01-01T08:36:22Z",
