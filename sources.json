@@ -9,14 +9,14 @@
     ],
     "featured": true,
     "release": {
-      "version": "0.2.3",
-      "tag": "v0.2.3",
-      "asset": "amble-design-0.2.3.zip",
+      "version": "0.2.4",
+      "tag": "v0.2.4",
+      "asset": "amble-design-0.2.4.zip",
       "checksums": "SHA256SUMS-amble-design.txt",
-      "sha256": "fca302b70fc8848f9c04a52efed9ee5788973e1ad430fa7096babdd68a228a6c",
-      "bytes": 23315364,
-      "commit": "f58a70930d3112ad4b0b3f5e5a3e65e0aacdecfc",
-      "publishedAt": "2026-12-28T03:12:48Z"
+      "sha256": "623d3fe497678f0edeed468459202c2f111d9e3f13068a3ceab72611a9d51c3b",
+      "bytes": 23327200,
+      "commit": "0c7ae7eab0009fb837488953a61537ca8edbcd99",
+      "publishedAt": "2027-01-01T01:31:46Z"
     }
   },
   "video-editor": {
