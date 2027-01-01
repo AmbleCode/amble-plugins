@@ -291,18 +291,18 @@
       },
       "repository": {
         "url": "https://github.com/AmbleCode/amble-video-editor",
-        "commit": "3dd9988f33a43c0e212ce231df7a5ac9a0875404"
+        "commit": "ed83080906936e71e38476933c039970fd7fc363"
       },
       "artifact": {
         "kind": "release",
         "repository": "https://github.com/AmbleCode/amble-video-editor",
-        "version": "0.2.3",
-        "tag": "v0.2.3",
-        "asset": "video-editor-0.2.3.zip",
+        "version": "0.2.4",
+        "tag": "v0.2.4",
+        "asset": "video-editor-0.2.4.zip",
         "checksums": "SHA256SUMS-video-editor.txt",
-        "sha256": "e374de8689e9a09949a51cc6fbb48a31802b9acb6e95c72ad1cf3e15929c65eb"
+        "sha256": "30730d93b69f5c36ae7e07758a3945e801cc1915ec51b7d1594cc2e0b1ed3012"
       },
-      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-video-editor/3dd9988f33a43c0e212ce231df7a5ac9a0875404/assets/icon.png",
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-video-editor/ed83080906936e71e38476933c039970fd7fc363/assets/icon.png",
       "links": [
         {
           "label": "Source",
@@ -314,10 +314,10 @@
         "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/desktop-export.png",
         "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/video-editor/browser-editor.png"
       ],
-      "submittedAt": "2026-12-27T22:21:49Z",
-      "reviewedAt": "2026-12-27T22:21:49Z",
-      "updatedAt": "2026-12-27T22:21:49Z",
-      "publishedAt": "2026-12-27T22:21:49Z",
+      "submittedAt": "2027-01-01T08:36:22Z",
+      "reviewedAt": "2027-01-01T08:36:22Z",
+      "updatedAt": "2027-01-01T08:36:22Z",
+      "publishedAt": "2027-01-01T08:36:22Z",
       "installs": 78
     },
     {
