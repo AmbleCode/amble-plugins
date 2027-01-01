@@ -157,14 +157,14 @@
     "repository": "https://github.com/AmbleCode/amble-research-marimo",
     "icon": "assets/icon.png",
     "release": {
-      "version": "0.1.6",
-      "tag": "v0.1.6",
-      "asset": "research-marimo-0.1.6.zip",
+      "version": "0.1.7",
+      "tag": "v0.1.7",
+      "asset": "research-marimo-0.1.7.zip",
       "checksums": "SHA256SUMS-research-marimo.txt",
-      "sha256": "fb02ba430f5aae4fa8c5043e2a112e5417c78c6e02089707a00d26d52bcacec4",
-      "bytes": 664575,
-      "commit": "0b8570d3e013bc8e3d1e47880cd2cfa55e0603d8",
-      "publishedAt": "2026-12-27T17:26:43Z"
+      "sha256": "503447c07afe53e50984ebfb48a5629d6b10bdbd0bd3fe9fa8a6d50999d2c7ae",
+      "bytes": 667466,
+      "commit": "5a330de32497998ce1f333b86f2d172011b69e0e",
+      "publishedAt": "2027-01-01T11:14:06Z"
     },
     "media": [
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/research-marimo/running.png",
