@@ -34,6 +34,7 @@ Want something that does not exist yet? Open a
 | Plugin | What it does | Licence | Version | Source |
 | --- | --- | --- | --- | --- |
 | **Amble Design** | Turn a brief into an editable HTML design in a workspace panel while your Amble agents edit the same artifacts. Download it in Amble's first-run add-on menu or from Settings > Plugins. | Apache-2.0 | 0.2.3 | [AmbleCode/amble-design](https://github.com/AmbleCode/amble-design) |
+| **Amble Canvas** | A vector design editor in a workspace panel that your Amble agents can operate. Built on OpenPencil; unofficial. | MIT | 0.1.0 | [AmbleCode/amble-openpencil](https://github.com/AmbleCode/amble-openpencil) |
 | **Video editor** | Edit footage in a workspace panel while your Amble agents edit the same project. Download it in Amble's first-run add-on menu or from Settings > Plugins. | Apache-2.0 | 0.2.3 | [AmbleCode/amble-video-editor](https://github.com/AmbleCode/amble-video-editor) |
 | **Amble Teams** | Coordinate agents and people in one workspace panel. | Apache-2.0 | 0.1.0-preview.7 | [AmbleCode/amble-teams](https://github.com/AmbleCode/amble-teams) |
 | **Terminal Appearance** | Customise terminal fonts and colours, preview changes and import a Ghostty appearance. | Apache-2.0 | 0.1.0-preview.4 | [AmbleCode/amble-terminal-appearance](https://github.com/AmbleCode/amble-terminal-appearance) |
