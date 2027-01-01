@@ -61,7 +61,7 @@ const record = {
 test("a community record is published beside Amble's plugins without changing their pins", () => {
   const copy = mkdtempSync(join(tmpdir(), "registry-"));
   try {
-    for (const name of ["addons.json", "sources.json", "categories.json", "downloads.json", "index.json", "overviews", "plugins", "scripts"])
+    for (const name of ["addons.json", "sources.json", "categories.json", "downloads.json", "history.json", "index.json", "overviews", "plugins", "scripts"])
       cpSync(join(root, name), join(copy, name), { recursive: true });
     const before = JSON.parse(readFileSync(join(copy, "index.json"), "utf8"));
     mkdirSync(join(copy, "community/acme"), { recursive: true });

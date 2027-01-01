@@ -61,6 +61,7 @@ computer.
 | File | What it is |
 | --- | --- |
 | `addons.json` | The add-on catalogue text: summary, overview, data access, credits, requirements, setup steps, agent operations and demo for each plugin. Edit this file. |
+| `history.json` | Earlier releases of Amble's own plugins, shown on each plugin's Updates tab. `release-pins.mjs --write` adds to it. |
 | `sources.json` | Source repository, icon path and listing media URLs, featured flag and the exact published release pin for each plugin. |
 | `assets/amble/<id>/*.png` | Listing screenshots for each plugin, served from this repository. They are real captures of the plugin interface with synthetic demo data. |
 | `overviews/<owner>/<slug>.md` | Published overview for a plugin, used instead of the generated text when present. Amble's own plugins keep their page overviews under `overviews/amble/`. |

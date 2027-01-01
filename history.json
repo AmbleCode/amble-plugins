@@ -1,0 +1,187 @@
+{
+  "amble-design": [
+    {
+      "version": "0.2.3",
+      "tag": "v0.2.3",
+      "publishedAt": "2026-12-28T03:12:48Z",
+      "url": "https://github.com/AmbleCode/amble-design/releases/tag/v0.2.3"
+    },
+    {
+      "version": "0.2.2",
+      "tag": "v0.2.2",
+      "publishedAt": "2026-12-22T06:55:57Z",
+      "url": "https://github.com/AmbleCode/amble-design/releases/tag/v0.2.2"
+    },
+    {
+      "version": "0.2.1",
+      "tag": "v0.2.1",
+      "publishedAt": "2026-12-19T04:54:42Z",
+      "url": "https://github.com/AmbleCode/amble-design/releases/tag/v0.2.1"
+    },
+    {
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "publishedAt": "2026-12-18T21:44:58Z",
+      "url": "https://github.com/AmbleCode/amble-design/releases/tag/v0.2.0"
+    },
+    {
+      "version": "0.1.0",
+      "tag": "amble-design-v0.1.0",
+      "publishedAt": "2026-11-17T15:02:35Z",
+      "url": "https://github.com/AmbleCode/amble-releases/releases/tag/amble-design-v0.1.0"
+    }
+  ],
+  "video-editor": [
+    {
+      "version": "0.2.1",
+      "tag": "v0.2.1",
+      "publishedAt": "2026-12-19T06:03:37Z",
+      "url": "https://github.com/AmbleCode/amble-video-editor/releases/tag/v0.2.1"
+    },
+    {
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "publishedAt": "2026-12-18T22:13:42Z",
+      "url": "https://github.com/AmbleCode/amble-video-editor/releases/tag/v0.2.0"
+    },
+    {
+      "version": "0.1.0",
+      "tag": "video-editor-v0.1.0",
+      "publishedAt": "2026-11-01T19:17:53Z",
+      "url": "https://github.com/AmbleCode/amble-releases/releases/tag/video-editor-v0.1.0"
+    }
+  ],
+  "amble-teams": [
+    {
+      "version": "0.1.0-preview.6",
+      "tag": "v0.1.0-preview.6",
+      "publishedAt": "2026-12-19T07:41:55Z",
+      "url": "https://github.com/AmbleCode/amble-teams/releases/tag/v0.1.0-preview.6"
+    }
+  ],
+  "terminal-appearance": [
+    {
+      "version": "0.1.0-preview.3",
+      "tag": "v0.1.0-preview.3",
+      "publishedAt": "2026-12-18T21:31:39Z",
+      "url": "https://github.com/AmbleCode/amble-terminal-appearance/releases/tag/v0.1.0-preview.3"
+    },
+    {
+      "version": "0.1.0-preview.2",
+      "tag": "terminal-appearance-v0.1.0-preview.2",
+      "publishedAt": "2026-11-01T21:03:36Z",
+      "url": "https://github.com/AmbleCode/amble-releases/releases/tag/terminal-appearance-v0.1.0-preview.2"
+    }
+  ],
+  "github-panel": [
+    {
+      "version": "0.1.0",
+      "tag": "github-panel-v0.1.0",
+      "publishedAt": "2026-11-01T21:03:41Z",
+      "url": "https://github.com/AmbleCode/amble-releases/releases/tag/github-panel-v0.1.0"
+    },
+    {
+      "version": "0.1.0-preview.2",
+      "tag": "v0.1.0-preview.2",
+      "publishedAt": "2026-12-18T21:35:52Z",
+      "url": "https://github.com/AmbleCode/amble-github-panel/releases/tag/v0.1.0-preview.2"
+    },
+    {
+      "version": "0.1.0-preview.1",
+      "tag": "github-panel-v0.1.0-preview.1",
+      "publishedAt": "2026-12-02T21:12:10Z",
+      "url": "https://github.com/AmbleCode/amble-releases/releases/tag/github-panel-v0.1.0-preview.1"
+    }
+  ],
+  "vscodium-ide": [],
+  "amble-notebooks": [
+    {
+      "version": "0.1.0-preview.3",
+      "tag": "v0.1.0-preview.3",
+      "publishedAt": "2026-12-22T06:00:01Z",
+      "url": "https://github.com/AmbleCode/amble-notebooks/releases/tag/v0.1.0-preview.3"
+    },
+    {
+      "version": "0.1.0-preview.2",
+      "tag": "v0.1.0-preview.2",
+      "publishedAt": "2026-12-18T21:39:32Z",
+      "url": "https://github.com/AmbleCode/amble-notebooks/releases/tag/v0.1.0-preview.2"
+    },
+    {
+      "version": "0.1.0-preview.1",
+      "tag": "amble-notebooks-v0.1.0-preview.1",
+      "publishedAt": "2026-11-20T05:57:03Z",
+      "url": "https://github.com/AmbleCode/amble-releases/releases/tag/amble-notebooks-v0.1.0-preview.1"
+    }
+  ],
+  "craft-anything": [
+    {
+      "version": "0.2.10",
+      "tag": "v0.2.10",
+      "publishedAt": "2026-12-27T19:28:43Z",
+      "url": "https://github.com/AmbleCode/amble-craft-anything/releases/tag/v0.2.10"
+    },
+    {
+      "version": "0.2.9",
+      "tag": "v0.2.9",
+      "publishedAt": "2026-12-23T11:34:46Z",
+      "url": "https://github.com/AmbleCode/amble-craft-anything/releases/tag/v0.2.9"
+    },
+    {
+      "version": "0.2.8",
+      "tag": "v0.2.8",
+      "publishedAt": "2026-12-22T07:25:48Z",
+      "url": "https://github.com/AmbleCode/amble-craft-anything/releases/tag/v0.2.8"
+    },
+    {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "publishedAt": "2026-12-22T08:18:54Z",
+      "url": "https://github.com/AmbleCode/amble-craft-anything/releases/tag/v0.1.2"
+    },
+    {
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "publishedAt": "2026-12-18T21:43:19Z",
+      "url": "https://github.com/AmbleCode/amble-craft-anything/releases/tag/v0.1.1"
+    },
+    {
+      "version": "0.1.0",
+      "tag": "craft-anything-v0.1.0",
+      "publishedAt": "2026-11-13T17:49:09Z",
+      "url": "https://github.com/AmbleCode/amble-releases/releases/tag/craft-anything-v0.1.0"
+    }
+  ],
+  "research-marimo": [
+    {
+      "version": "0.1.5",
+      "tag": "v0.1.5",
+      "publishedAt": "2026-12-22T06:04:44Z",
+      "url": "https://github.com/AmbleCode/amble-research-marimo/releases/tag/v0.1.5"
+    },
+    {
+      "version": "0.1.4",
+      "tag": "v0.1.4",
+      "publishedAt": "2026-12-19T01:21:05Z",
+      "url": "https://github.com/AmbleCode/amble-research-marimo/releases/tag/v0.1.4"
+    },
+    {
+      "version": "0.1.3",
+      "tag": "v0.1.3",
+      "publishedAt": "2026-12-19T01:18:11Z",
+      "url": "https://github.com/AmbleCode/amble-research-marimo/releases/tag/v0.1.3"
+    },
+    {
+      "version": "0.1.2",
+      "tag": "v0.1.2",
+      "publishedAt": "2026-12-18T21:27:26Z",
+      "url": "https://github.com/AmbleCode/amble-research-marimo/releases/tag/v0.1.2"
+    },
+    {
+      "version": "0.1.1",
+      "tag": "research-marimo-v0.1.1",
+      "publishedAt": "2026-11-01T21:03:46Z",
+      "url": "https://github.com/AmbleCode/amble-releases/releases/tag/research-marimo-v0.1.1"
+    }
+  ]
+}
