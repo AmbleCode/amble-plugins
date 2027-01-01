@@ -205,9 +205,9 @@
     "id": "video-editor",
     "category": "addon",
     "name": "Video editor",
-    "version": "0.2.4",
+    "version": "0.2.5",
     "directory": "extensions/video-editor",
-    "releaseTag": "v0.2.4",
+    "releaseTag": "v0.2.5",
     "license": "Apache-2.0",
     "summary": "Edit footage in a main workspace panel while your Amble agents edit the same project.",
     "overview": [
