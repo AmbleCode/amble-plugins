@@ -80,6 +80,21 @@ export function writePin(root, id, pin) {
   const addons = read("addons.json");
   const entry = addons.find((a) => a.id === id);
   if (!sources[id]?.release || !entry) throw new Error(`${id} has no pinned release`);
+  // The release being replaced stays in the plugin's version history.
+  const old = sources[id].release;
+  if (old.version !== pin.version) {
+    const history = read("history.json");
+    history[id] = [
+      {
+        version: old.version,
+        tag: old.tag,
+        publishedAt: old.publishedAt,
+        url: `${sources[id].repository}/releases/tag/${old.tag}`,
+      },
+      ...(history[id] ?? []).filter((past) => past.version !== old.version),
+    ];
+    writeFileSync(join(root, "history.json"), json(history));
+  }
   sources[id].release = pin;
   entry.version = pin.version;
   entry.releaseTag = pin.tag;

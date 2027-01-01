@@ -46,7 +46,7 @@ test("a pin needs a matching checksum and the listed licence", () => {
 test("moving a pin changes that plugin only, and the registry still builds", () => {
   const copy = mkdtempSync(join(tmpdir(), "pins-"));
   try {
-    for (const name of ["addons.json", "sources.json"]) cpSync(join(root, name), join(copy, name));
+    for (const name of ["addons.json", "sources.json", "history.json"]) cpSync(join(root, name), join(copy, name));
     const read = (name) => JSON.parse(readFileSync(join(copy, name), "utf8"));
     const before = read("sources.json");
     const id = Object.keys(before).find((key) => before[key].release);
@@ -58,6 +58,7 @@ test("moving a pin changes that plugin only, and the registry still builds", () 
     const entry = read("addons.json").find((a) => a.id === id);
     assert.equal(entry.version, "9.0.0");
     assert.equal(entry.releaseTag, "v9.0.0");
+    assert.equal(read("history.json")[id][0].version, before[id].release.version);
   } finally {
     rmSync(copy, { recursive: true, force: true });
   }

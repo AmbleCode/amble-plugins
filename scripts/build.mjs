@@ -25,6 +25,8 @@ const addons = JSON.parse(readFileSync(join(root, "addons.json"), "utf8"));
 const sources = JSON.parse(readFileSync(join(root, "sources.json"), "utf8"));
 const categories = JSON.parse(readFileSync(join(root, "categories.json"), "utf8"));
 const downloads = readDownloads();
+// Earlier releases of Amble's own plugins, newest first. release-pins.mjs adds to it.
+const history = JSON.parse(readFileSync(join(root, "history.json"), "utf8"));
 
 function readDownloads() {
   const path = join(root, "downloads.json");
@@ -132,6 +134,24 @@ function listing(entry) {
   };
 }
 
+/** What the Updates tab lists: the pinned release first, then every earlier one. */
+function revisions(entry) {
+  const source = sources[entry.id];
+  const release = source.release;
+  if (!release) return undefined;
+  const current = {
+    version: release.version,
+    tag: release.tag,
+    publishedAt: release.publishedAt ?? DATE,
+    url: `${source.repository}/releases/tag/${release.tag}`,
+  };
+  return [current, ...(history[entry.id] ?? [])].map((past) => ({
+    label: past.version,
+    kind: "release",
+    ...past,
+  }));
+}
+
 /** Fallback overview when a plugin has no file in overviews/. */
 function readme(entry) {
   const parts = [entry.summary, ...(entry.overview ?? [])];
@@ -198,7 +218,12 @@ outputs.set(
 for (const entry of listable) {
   const id = `${OWNER}/${entry.id}`;
   const overview = readOverview(id) ?? readme(entry);
-  outputs.set(`plugins/${id}.json`, { ...withDownloads(listing(entry)), readme: overview });
+  const past = revisions(entry);
+  outputs.set(`plugins/${id}.json`, {
+    ...withDownloads(listing(entry)),
+    readme: overview,
+    ...(past ? { history: past } : {}),
+  });
 }
 
 for (const entry of community) {
