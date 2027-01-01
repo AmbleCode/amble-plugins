@@ -787,6 +787,7 @@
     ],
     "status": "source",
     "reason": "Released from AmbleCode/amble-openpencil.",
+    "demoUnavailable": "No demo available yet",
     "requirements": [
       "Requires Amble 0.2.10 or later, on the computer that runs the panel. Phones and remote hosts are not supported."
     ],
