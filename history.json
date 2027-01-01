@@ -172,6 +172,12 @@
   ],
   "research-marimo": [
     {
+      "version": "0.1.6",
+      "tag": "v0.1.6",
+      "publishedAt": "2026-12-27T17:26:43Z",
+      "url": "https://github.com/AmbleCode/amble-research-marimo/releases/tag/v0.1.6"
+    },
+    {
       "version": "0.1.5",
       "tag": "v0.1.5",
       "publishedAt": "2026-12-22T06:04:44Z",
