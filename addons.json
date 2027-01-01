@@ -746,17 +746,17 @@
     "demoUnavailable": "No demo available yet",
     "id": "music-control",
     "name": "Music Control",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "directory": "extensions/music-control",
-    "summary": "Write and edit multitrack MIDI songs in a workspace panel, with Amble agents editing the same song.",
+    "summary": "Compose multitrack MIDI songs in a workspace panel, with Amble agents editing the same song.",
     "overview": [
-      "A multitrack MIDI editor in a workspace panel. The workspace's Amble agent edits the same song through native tools. No AI chat, model picker or provider key."
+      "A multitrack MIDI editor in a workspace panel: piano roll, controller lanes, arrange, tempo and event list views, MIDI file open and save, WAV and MP3 export, MIDI keyboard recording and your own SoundFonts. The workspace's Amble agent edits the same song through native tools. No AI chat, model picker or provider key."
     ],
     "dataAccess": [
-      "Stores the song on the computer it is installed on. Playback uses a small built-in synth. MIDI devices and .mid file import or export are not connected."
+      "Stores the song on the computer it is installed on. SoundFonts you add stay in the browser that added them. MIDI devices are only used when you choose them."
     ],
     "credits": [
-      "Built by Amble. The panel layout is adapted from Signal (MIT); see NOTICE.md."
+      "Built by Amble, with parts copied or adapted from Signal (MIT). MP3 export uses lamejs, a port of the LAME encoder (LGPL-3.0), shipped as unmodified source that you can replace. See the package's NOTICE.md."
     ],
     "reason": "Installs from a pinned commit of AmbleCode/amble-music-control.",
     "requirements": [
