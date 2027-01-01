@@ -122,6 +122,12 @@
   ],
   "craft-anything": [
     {
+      "version": "0.2.11",
+      "tag": "v0.2.11",
+      "publishedAt": "2026-12-29T10:20:04Z",
+      "url": "https://github.com/AmbleCode/amble-craft-anything/releases/tag/v0.2.11"
+    },
+    {
       "version": "0.2.10",
       "tag": "v0.2.10",
       "publishedAt": "2026-12-27T19:28:43Z",
