@@ -1,6 +1,12 @@
 {
   "amble-design": [
     {
+      "version": "0.2.4",
+      "tag": "v0.2.4",
+      "publishedAt": "2027-01-01T01:31:46Z",
+      "url": "https://github.com/AmbleCode/amble-design/releases/tag/v0.2.4"
+    },
+    {
       "version": "0.2.3",
       "tag": "v0.2.3",
       "publishedAt": "2026-12-28T03:12:48Z",
