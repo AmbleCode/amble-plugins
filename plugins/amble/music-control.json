@@ -28,8 +28,8 @@
   ],
   "media": [
     "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-melody.png",
-    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-drums.png",
-    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-select.png"
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-arrange.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-events.png"
   ],
   "submittedAt": "2026-12-22T15:54:07Z",
   "reviewedAt": "2026-12-22T15:54:07Z",

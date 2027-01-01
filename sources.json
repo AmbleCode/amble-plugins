@@ -193,8 +193,8 @@
     },
     "media": [
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-melody.png",
-      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-drums.png",
-      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-select.png"
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-arrange.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-events.png"
     ],
     "icon": "assets/icon.png"
   }
