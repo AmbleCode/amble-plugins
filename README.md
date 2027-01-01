@@ -43,7 +43,7 @@ Want something that does not exist yet? Open a
 | **Amble Craft Anything** | Study how a website, app or game works with real inspection tools, then have your connected agent build your own version. | Apache-2.0 | 0.2.11 | [AmbleCode/amble-craft-anything](https://github.com/AmbleCode/amble-craft-anything) |
 | **marimo Notebooks** | Find reactive Python notebooks and open the marimo editor on the host desktop. | Apache-2.0 | 0.1.6 | [AmbleCode/amble-research-marimo](https://github.com/AmbleCode/amble-research-marimo) |
 | **Whiteboard** | Sketch diagrams in a workspace panel, with Amble agents drawing on the same board. | Apache-2.0 | 0.1.1 | [AmbleCode/amble-excalidraw](https://github.com/AmbleCode/amble-excalidraw) |
-| **Music Control** | Write and edit multitrack MIDI songs, with Amble agents editing the same song. | Apache-2.0 | 0.1.0 | [AmbleCode/amble-music-control](https://github.com/AmbleCode/amble-music-control) |
+| **Music Control** | Write and edit multitrack MIDI songs, with Amble agents editing the same song. | Apache-2.0 | 0.2.0 | [AmbleCode/amble-music-control](https://github.com/AmbleCode/amble-music-control) |
 
 Each release package is published from the plugin's own repository, one `v<version>` release per
 version. Whiteboard and Music Control install from a pinned commit of their repository instead. Amble reads this repository as its plugin registry; the same records are the install pins.
