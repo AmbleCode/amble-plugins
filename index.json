@@ -550,7 +550,7 @@
         "checksums": "SHA256SUMS-amble-canvas.txt",
         "sha256": "a966bfa92edca160b4c9436eca0f0fa27686cd513a6b3bc6454bff00c36d57bb"
       },
-      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-openpencil/73f9034a43617d45643b51fe984614790d610f6c/assets/icon.png",
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-openpencil/4a3fb1c3ebb48b014c4708a0923a3521f232c603/assets/icon.png",
       "links": [
         {
           "label": "Source",

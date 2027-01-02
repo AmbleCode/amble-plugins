@@ -200,7 +200,7 @@
   },
   "amble-canvas": {
     "repository": "https://github.com/AmbleCode/amble-openpencil",
-    "icon": "assets/icon.png",
+    "icon": "https://raw.githubusercontent.com/AmbleCode/amble-openpencil/4a3fb1c3ebb48b014c4708a0923a3521f232c603/assets/icon.png",
     "media": [
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-design.png",
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-code.png",
