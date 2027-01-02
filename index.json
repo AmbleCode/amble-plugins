@@ -103,7 +103,7 @@
       "reviewedAt": "2026-12-22T05:57:12Z",
       "updatedAt": "2026-12-22T05:57:12Z",
       "publishedAt": "2026-12-22T05:57:12Z",
-      "installs": 45
+      "installs": 280
     },
     {
       "id": "amble/terminal-appearance",
@@ -146,7 +146,7 @@
       "reviewedAt": "2026-12-22T05:59:50Z",
       "updatedAt": "2026-12-22T05:59:50Z",
       "publishedAt": "2026-12-22T05:59:50Z",
-      "installs": 46
+      "installs": 266
     },
     {
       "id": "amble/github-panel",
@@ -189,7 +189,7 @@
       "reviewedAt": "2026-12-22T06:59:58Z",
       "updatedAt": "2026-12-22T06:59:58Z",
       "publishedAt": "2026-12-22T06:59:58Z",
-      "installs": 45
+      "installs": 264
     },
     {
       "id": "amble/vscodium-ide",
@@ -232,7 +232,7 @@
       "reviewedAt": "2026-12-18T22:47:00Z",
       "updatedAt": "2026-12-18T22:47:00Z",
       "publishedAt": "2026-12-18T22:47:00Z",
-      "installs": 46
+      "installs": 103
     },
     {
       "id": "amble/research-marimo",
@@ -275,7 +275,7 @@
       "reviewedAt": "2027-01-01T11:14:06Z",
       "updatedAt": "2027-01-01T11:14:06Z",
       "publishedAt": "2027-01-01T11:14:06Z",
-      "installs": 50
+      "installs": 277
     },
     {
       "id": "amble/video-editor",
@@ -318,7 +318,7 @@
       "reviewedAt": "2027-01-01T18:47:54Z",
       "updatedAt": "2027-01-01T18:47:54Z",
       "publishedAt": "2027-01-01T18:47:54Z",
-      "installs": 78
+      "installs": 338
     },
     {
       "id": "amble/amble-design",
@@ -361,7 +361,7 @@
       "reviewedAt": "2027-01-01T16:25:46Z",
       "updatedAt": "2027-01-01T16:25:46Z",
       "publishedAt": "2027-01-01T16:25:46Z",
-      "installs": 77
+      "installs": 342
     },
     {
       "id": "amble/amble-notebooks",
@@ -404,7 +404,7 @@
       "reviewedAt": "2026-12-24T19:49:44Z",
       "updatedAt": "2026-12-24T19:49:44Z",
       "publishedAt": "2026-12-24T19:49:44Z",
-      "installs": 45
+      "installs": 240
     },
     {
       "id": "amble/craft-anything",
@@ -447,7 +447,7 @@
       "reviewedAt": "2027-01-01T08:57:10Z",
       "updatedAt": "2027-01-01T08:57:10Z",
       "publishedAt": "2027-01-01T08:57:10Z",
-      "installs": 48
+      "installs": 300
     },
     {
       "id": "amble/excalidraw",
