@@ -1,0 +1,156 @@
+name: Plugin suite
+
+# A pin moves only after that exact package installs, updates and runs every agent tool inside Amble.
+# Make the `gate` job a required check on main; until then a red result warns but does not block.
+# It runs on every pull request: a required check that a path filter skips would never report.
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Plugin id to check at its current pin
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-suite-${{ github.ref }}-${{ inputs.id }}
+  cancel-in-progress: true
+
+env:
+  # The Amble the add-ons are validated in. Move it with each Amble release.
+  AMBLE_REF: 0123a4a0feeea866e06f1a09cf319b1faeae8696
+  NPM_VERSION: "11.18.0"
+  NODE_OPTIONS: --max-old-space-size=6144
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      pins: ${{ steps.plan.outputs.pins }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: plan
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          ID: ${{ inputs.id }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$ID" ]]; then
+            # A base without this pin plans exactly this one.
+            pins="$(node -e '
+              import("./suite/gate.mjs").then(({ changedPins }) => {
+                const all = require("./sources.json");
+                const one = { [process.env.ID]: all[process.env.ID] };
+                const found = changedPins({}, one);
+                if (found.length !== 1) throw new Error("no pinned release for " + process.env.ID);
+                console.log(JSON.stringify(found));
+              });
+            ')"
+          else
+            pins="$(node suite/gate.mjs plan "$BASE")"
+          fi
+          echo "pins=$pins" >> "$GITHUB_OUTPUT"
+
+  run:
+    name: ${{ matrix.pin.id }} (${{ matrix.os }})
+    needs: plan
+    if: needs.plan.outputs.pins != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        pin: ${{ fromJSON(needs.plan.outputs.pins) }}
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: registry
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ matrix.pin.repository }}
+          ref: ${{ matrix.pin.commit }}
+          path: addon
+          persist-credentials: false
+      - name: Check out Amble
+        run: |
+          git clone --quiet --filter=blob:none https://github.com/AmbleCode/Amble amble
+          git -C amble checkout --quiet --detach "$AMBLE_REF"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: amble/.nvmrc
+      # For add-ons whose panel checks build and drive the desktop app.
+      - name: Install the desktop build tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip xvfb xauth build-essential pkg-config libpipewire-0.3-dev libspa-0.2-dev libei-dev
+      - name: Build the Amble host
+        working-directory: amble/app
+        run: |
+          set -euo pipefail
+          npm install --global npm@${{ env.NPM_VERSION }} --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run postinstall
+          node node_modules/esbuild/install.js
+          node packages/server/node_modules/esbuild/install.js
+          node node_modules/node-pty/scripts/prebuild.js
+          npm run build:server
+      - name: Download the pinned package and the last good one
+        env:
+          REPOSITORY: ${{ matrix.pin.repository }}
+          TAG: ${{ matrix.pin.tag }}
+          ASSET: ${{ matrix.pin.asset }}
+          SHA256: ${{ matrix.pin.sha256 }}
+          PREVIOUS_TAG: ${{ matrix.pin.previousTag }}
+          PREVIOUS_ASSET: ${{ matrix.pin.previousAsset }}
+        run: |
+          set -euo pipefail
+          gh release download "$TAG" --repo "$REPOSITORY" --pattern "$ASSET" --dir candidate
+          echo "$SHA256  candidate/$ASSET" | sha256sum --check
+          if [[ -n "$PREVIOUS_TAG" ]]; then
+            gh release download "$PREVIOUS_TAG" --repo "$REPOSITORY" --pattern "$PREVIOUS_ASSET" --dir previous
+          fi
+      - name: Run the suite
+        env:
+          ASSET: ${{ matrix.pin.asset }}
+          PREVIOUS_ASSET: ${{ matrix.pin.previousAsset }}
+        run: |
+          set -euo pipefail
+          previous=()
+          if [[ -n "$PREVIOUS_ASSET" ]]; then previous=(--previous "previous/$PREVIOUS_ASSET"); fi
+          node registry/suite/run.mjs --addon addon --amble amble \
+            --package "candidate/$ASSET" "${previous[@]}" --out report
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: suite-${{ matrix.pin.id }}-${{ matrix.os }}
+          path: |
+            report/*.json
+            report/*.md
+            report/*.log
+          if-no-files-found: error
+
+  gate:
+    needs: [plan, run]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          PLAN_RESULT: ${{ needs.plan.result }}
+          PINS: ${{ needs.plan.outputs.pins }}
+          RUN_RESULT: ${{ needs.run.result }}
+        run: node suite/gate.mjs verdict "$PLAN_RESULT" "$PINS" "$RUN_RESULT"

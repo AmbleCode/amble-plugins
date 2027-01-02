@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readCommunity, recordProblems } from "./lib/records.mjs";
+import { readCommunity, recordProblems, isAmbleRepository } from "./lib/records.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
@@ -97,6 +97,14 @@ function hasCommitPin(entry, source) {
 }
 const listable = addons.filter(hasRelease);
 
+// sources.json is the list of Amble's own plugins; nothing else belongs in it.
+const foreign = Object.entries(sources).filter(([, source]) => !isAmbleRepository(source.repository));
+if (foreign.length > 0) {
+  for (const [id] of foreign)
+    console.error(`sources.json: ${id} is not in an AmbleCode repository; list it under community/`);
+  process.exit(1);
+}
+
 function listing(entry) {
   const source = sources[entry.id];
   const release = source.release ?? source.git;
@@ -111,6 +119,7 @@ function listing(entry) {
     description: entry.summary,
     license: entry.license,
     categories: ["amble"],
+    publisher: "amble",
     author: { github: "AmbleCode", name: "Amble" },
     repository: { url: source.repository, commit: release.commit },
     artifact: source.git
@@ -183,6 +192,7 @@ function communityListing({ id, record }) {
     ...(record.listing.translations ? { translations: record.listing.translations } : {}),
     ...(record.license ? { license: record.license } : {}),
     categories: record.categories,
+    publisher: "community",
     author: record.author ?? { github: owner },
     repository: record.repository,
     artifact,

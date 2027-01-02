@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test "scripts/*.test.mjs"
+      - run: node --test "scripts/*.test.mjs" "suite/test/*.test.mjs"
       - run: node scripts/validate.mjs --online
         env:
           GITHUB_TOKEN: ${{ github.token }}

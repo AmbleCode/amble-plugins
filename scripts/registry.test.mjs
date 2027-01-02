@@ -154,3 +154,38 @@ test("reserved namespaces and unpinned artifacts are refused", () => {
   const unpinned = { ...record, artifact: { ...record.artifact, commit: "main" } };
   assert.equal(recordProblems({ id: "acme/review", record: unpinned }, categories).length, 1);
 });
+
+test("a community record cannot pass itself off as Amble", () => {
+  const base = {
+    id: "acme/tool",
+    listing: { name: "Tool", description: "Does a thing." },
+    categories: ["git"],
+    repository: { url: "https://github.com/acme/tool" },
+    artifact: { kind: "git", remote: "https://github.com/acme/tool.git", commit: "a".repeat(40) },
+    submittedAt: "2026-01-01T00:00:00Z",
+    publishedAt: "2026-01-01T00:00:00Z",
+    reviewedAt: "2026-01-01T00:00:00Z",
+  };
+  const problems = (change) =>
+    recordProblems({ id: "acme/tool", record: { ...base, ...change } }, categories);
+  assert.deepEqual(problems({}), []);
+  for (const change of [
+    { publisher: "amble" },
+    { author: { github: "AmbleCode" } },
+    { author: { github: "acme", name: "Amble" } },
+    { repository: { url: "https://github.com/AmbleCode/tool" } },
+    { artifact: { ...base.artifact, remote: "git@github.com:amblecode/tool.git" } },
+    { categories: ["amble"] },
+  ])
+    assert.notDeepEqual(problems(change), [], JSON.stringify(change));
+});
+
+test("every listing says who publishes it, from our lists", () => {
+  const sources = JSON.parse(readFileSync(join(root, "sources.json"), "utf8"));
+  const { plugins } = JSON.parse(readFileSync(join(root, "index.json"), "utf8"));
+  for (const plugin of plugins) {
+    const [namespace, slug] = plugin.id.split("/");
+    const ours = namespace === "amble" && Object.hasOwn(sources, slug);
+    assert.equal(plugin.publisher, ours ? "amble" : "community", plugin.id);
+  }
+});

@@ -28,6 +28,30 @@ export function readCommunity(root) {
     .sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 
+// Who publishes a listing comes from which of our lists it is in, never from what it says about
+// itself: addons.json and sources.json are Amble's, community/ is everyone else's.
+const AMBLE_REPOSITORY = /^(?:https:\/\/|git@)(?:www\.)?github\.com[/:]amblecode\//iu;
+
+/** Whether a source repository is one of Amble's own. */
+export function isAmbleRepository(url) {
+  return AMBLE_REPOSITORY.test(url ?? "");
+}
+
+/** Ways a community record could pass itself off as Amble's. */
+function ambleClaims(record) {
+  const author = record.author ?? {};
+  const artifact = record.artifact ?? {};
+  return [
+    record.publisher !== undefined && "publisher is set by the registry, not by a record",
+    (RESERVED.has(String(author.github ?? "").toLowerCase()) ||
+      /^\s*amble(?:code)?\b/iu.test(author.name ?? "")) &&
+      "author must not be Amble",
+    (isAmbleRepository(record.repository?.url) || isAmbleRepository(artifact.remote)) &&
+      "AmbleCode repositories are Amble's own, listed in sources.json",
+    /^@amble(?:code)?\//u.test(artifact.package ?? "") && "the @amble npm scopes are Amble's",
+  ].filter(Boolean);
+}
+
 /** What a record needs before apps can list and install it. Returns the problems. */
 export function recordProblems({ id, record }, categories) {
   const problems = [];
@@ -56,5 +80,6 @@ export function recordProblems({ id, record }, categories) {
   );
   for (const key of ["submittedAt", "publishedAt", "reviewedAt"])
     check(!Number.isNaN(Date.parse(record[key] ?? "")), key);
+  problems.push(...ambleClaims(record));
   return problems.map((problem) => `${id}: ${problem}`);
 }
