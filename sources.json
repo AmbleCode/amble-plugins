@@ -100,14 +100,14 @@
     "repository": "https://github.com/AmbleCode/amble-vscodium-ide",
     "icon": "assets/icon.png",
     "release": {
-      "version": "0.1.0-preview.1",
-      "tag": "v0.1.0-preview.1",
-      "asset": "vscodium-ide-0.1.0-preview.1.zip",
+      "version": "0.1.0-preview.2",
+      "tag": "v0.1.0-preview.2",
+      "asset": "vscodium-ide-0.1.0-preview.2.zip",
       "checksums": "SHA256SUMS-vscodium-ide.txt",
-      "sha256": "3bd66df0e4a9fcb04122f8695dc0f891aad31733279a6ff087a7991338f5704d",
-      "bytes": 17082,
-      "commit": "2343858be11409e5344619ce30c0fa6013019e03",
-      "publishedAt": "2026-12-18T22:47:00Z"
+      "sha256": "f89f5d1c40166833e1b02a6904965716310a82745ff81ec319bd1873cd12baae",
+      "bytes": 16182,
+      "commit": "27ac745c041b5bf8f7c39e79dd4a99435c3456cb",
+      "publishedAt": "2026-12-22T05:59:48Z"
     },
     "media": [
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/vscodium-ide/editor.png",
