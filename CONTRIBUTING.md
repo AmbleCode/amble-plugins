@@ -24,7 +24,7 @@ Run `node --test "scripts/*.test.mjs"` and `node scripts/validate.mjs` before yo
   third-party brand marks.
 - Run `node scripts/downloads.mjs` to refresh `downloads.json`, or let the Downloads workflow do it.
 - A new entry needs a published, checksummed release on
-  [AmbleCode/amble-releases](https://github.com/AmbleCode/amble-releases) and an MIT, Apache-2.0,
+  [AmbleCode/Amble](https://github.com/AmbleCode/Amble) and an MIT, Apache-2.0,
   BSD or ISC licence.
 - Keep listing descriptions short and factual: what the plugin does, what it reads or sends, and its
   requirements. Keep overviews source-backed and avoid installation commands, badges and marketing.
