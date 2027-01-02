@@ -765,5 +765,34 @@
     "setup": [
       "Install and enable it, then open Music Control from the Command Center."
     ]
+  },
+  {
+    "id": "amble-canvas",
+    "category": "addon",
+    "name": "Amble Canvas",
+    "version": "0.1.0",
+    "directory": "extensions/amble-canvas",
+    "releaseTag": "v0.1.0",
+    "license": "MIT",
+    "summary": "A vector design editor in a workspace panel that your Amble agents can operate. Built on OpenPencil.",
+    "overview": [
+      "Open and edit design files from the workspace in a panel: layers and pages, components, variables, code view, slides and boards. Your Amble agents work on the same designs through native tools.",
+      "Built on the open-source OpenPencil editor (MIT). Unofficial: not affiliated with or endorsed by the OpenPencil project. It sits beside Amble Design and does not replace it."
+    ],
+    "dataAccess": [
+      "Opens and saves design files in the workspace. The editor is served to the panel from the host computer. Its AI chat works only if you add your own key; web search, stock photos and generation need the internet or a paid key."
+    ],
+    "credits": [
+      "OpenPencil v0.19.0, Copyright (c) 2026 Danila Poyarkov and OpenPencil contributors, MIT. Full notices are in the package."
+    ],
+    "status": "source",
+    "reason": "Released from AmbleCode/amble-openpencil.",
+    "demoUnavailable": "No demo available yet",
+    "requirements": [
+      "Requires Amble 0.2.10 or later, on the computer that runs the panel. Phones and remote hosts are not supported."
+    ],
+    "setup": [
+      "Install and enable it, then open Canvas from the Command Center."
+    ]
   }
 ]

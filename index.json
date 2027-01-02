@@ -524,6 +524,48 @@
       "reviewedAt": "2027-01-01T19:21:08Z",
       "updatedAt": "2027-01-01T19:21:08Z",
       "publishedAt": "2027-01-01T19:21:08Z"
+    },
+    {
+      "id": "amble/amble-canvas",
+      "name": "Amble Canvas",
+      "description": "A vector design editor in a workspace panel that your Amble agents can operate. Built on OpenPencil.",
+      "license": "MIT",
+      "categories": [
+        "amble"
+      ],
+      "author": {
+        "github": "AmbleCode",
+        "name": "Amble"
+      },
+      "repository": {
+        "url": "https://github.com/AmbleCode/amble-openpencil",
+        "commit": "73f9034a43617d45643b51fe984614790d610f6c"
+      },
+      "artifact": {
+        "kind": "release",
+        "repository": "https://github.com/AmbleCode/amble-openpencil",
+        "version": "0.1.0",
+        "tag": "v0.1.0",
+        "asset": "amble-canvas-0.1.0.zip",
+        "checksums": "SHA256SUMS-amble-canvas.txt",
+        "sha256": "a966bfa92edca160b4c9436eca0f0fa27686cd513a6b3bc6454bff00c36d57bb"
+      },
+      "icon": "https://raw.githubusercontent.com/AmbleCode/amble-openpencil/4a3fb1c3ebb48b014c4708a0923a3521f232c603/assets/icon.png",
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/AmbleCode/amble-openpencil"
+        }
+      ],
+      "media": [
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-design.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-code.png",
+        "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-brand.png"
+      ],
+      "submittedAt": "2027-01-02T03:58:45Z",
+      "reviewedAt": "2027-01-02T03:58:45Z",
+      "updatedAt": "2027-01-02T03:58:45Z",
+      "publishedAt": "2027-01-02T03:58:45Z"
     }
   ],
   "generatedAt": "2026-11-17T00:00:00.000Z"

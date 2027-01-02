@@ -197,5 +197,24 @@
       "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/music-control/music-control-events.png"
     ],
     "icon": "assets/icon.png"
+  },
+  "amble-canvas": {
+    "repository": "https://github.com/AmbleCode/amble-openpencil",
+    "icon": "https://raw.githubusercontent.com/AmbleCode/amble-openpencil/4a3fb1c3ebb48b014c4708a0923a3521f232c603/assets/icon.png",
+    "media": [
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-design.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-code.png",
+      "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-brand.png"
+    ],
+    "release": {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "asset": "amble-canvas-0.1.0.zip",
+      "checksums": "SHA256SUMS-amble-canvas.txt",
+      "sha256": "a966bfa92edca160b4c9436eca0f0fa27686cd513a6b3bc6454bff00c36d57bb",
+      "bytes": 33134102,
+      "commit": "73f9034a43617d45643b51fe984614790d610f6c",
+      "publishedAt": "2027-01-02T03:58:45Z"
+    }
   }
 }
