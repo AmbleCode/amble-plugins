@@ -1,0 +1,53 @@
+{
+  "id": "amble/amble-canvas",
+  "name": "Amble Canvas",
+  "description": "A vector design editor in a workspace panel that your Amble agents can operate. Built on OpenPencil.",
+  "license": "MIT",
+  "categories": [
+    "amble"
+  ],
+  "author": {
+    "github": "AmbleCode",
+    "name": "Amble"
+  },
+  "repository": {
+    "url": "https://github.com/AmbleCode/amble-openpencil",
+    "commit": "73f9034a43617d45643b51fe984614790d610f6c"
+  },
+  "artifact": {
+    "kind": "release",
+    "repository": "https://github.com/AmbleCode/amble-openpencil",
+    "version": "0.1.0",
+    "tag": "v0.1.0",
+    "asset": "amble-canvas-0.1.0.zip",
+    "checksums": "SHA256SUMS-amble-canvas.txt",
+    "sha256": "a966bfa92edca160b4c9436eca0f0fa27686cd513a6b3bc6454bff00c36d57bb"
+  },
+  "icon": "https://raw.githubusercontent.com/AmbleCode/amble-openpencil/73f9034a43617d45643b51fe984614790d610f6c/assets/icon.png",
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/AmbleCode/amble-openpencil"
+    }
+  ],
+  "media": [
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-design.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-code.png",
+    "https://raw.githubusercontent.com/AmbleCode/amble-plugins/main/assets/amble/amble-canvas/amble-canvas-brand.png"
+  ],
+  "submittedAt": "2027-01-02T03:58:45Z",
+  "reviewedAt": "2027-01-02T03:58:45Z",
+  "updatedAt": "2027-01-02T03:58:45Z",
+  "publishedAt": "2027-01-02T03:58:45Z",
+  "readme": "Amble Canvas is a vector design editor in a workspace panel. You edit design files by hand and the workspace's Amble agents work on the same designs.\n\nIt is built on the open-source [OpenPencil](https://github.com/open-pencil/open-pencil) editor (MIT). It is unofficial and not affiliated with or endorsed by the OpenPencil project.\n\n## What you can do\n\n- Open and save design files in the workspace.\n- Work with layers, pages, components, variables and styles.\n- Read the code for a selection, and build slides and boards.\n\n## Setup and settings\n\nRequires Amble 0.2.10 or later. Install and enable it in Settings > Plugins, then open Canvas from the Command Center.\n\n## Data access and limits\n\nThe panel runs on the computer that hosts Amble; phones and remote hosts are not supported. Its AI chat works only with your own key. Collaboration, the OpenPencil Cloud account and the desktop app have not been tested. Plugins run as trusted, unsandboxed code with the host user's access.\n\n## Agent tools\n\n- `canvas.status` reports the panel and open document.\n- `canvas.tools` lists the design tools.\n- `canvas.call` runs one of them, with or without the panel.\n- `canvas.cli` runs the OpenPencil command line.\n\n## Credits\n\nOpenPencil v0.19.0, MIT, Copyright (c) 2026 Danila Poyarkov and OpenPencil contributors. Full notices are in the package.",
+  "history": [
+    {
+      "label": "0.1.0",
+      "kind": "release",
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "publishedAt": "2027-01-02T03:58:45Z",
+      "url": "https://github.com/AmbleCode/amble-openpencil/releases/tag/v0.1.0"
+    }
+  ]
+}

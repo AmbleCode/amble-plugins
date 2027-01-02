@@ -210,7 +210,11 @@
       "version": "0.1.0",
       "tag": "v0.1.0",
       "asset": "amble-canvas-0.1.0.zip",
-      "checksums": "SHA256SUMS-amble-canvas.txt"
+      "checksums": "SHA256SUMS-amble-canvas.txt",
+      "sha256": "a966bfa92edca160b4c9436eca0f0fa27686cd513a6b3bc6454bff00c36d57bb",
+      "bytes": 33134102,
+      "commit": "73f9034a43617d45643b51fe984614790d610f6c",
+      "publishedAt": "2027-01-02T03:58:45Z"
     }
   }
 }
